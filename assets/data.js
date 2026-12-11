@@ -7071,7 +7071,7 @@ const HOSTTOOLS = {
   key: "hosttools",
   name: "Host Tools",
   fullName: { en: "TOR - Host Tools", de: "TOR - Host Tools" },
-  version: "1.1.2",
+  version: "1.1.3",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/TOR-Host-Fix",
   download: "https://github.com/DaUnknown-0/TOR-Host-Fix/releases/latest",
@@ -7096,8 +7096,8 @@ const HOSTTOOLS = {
       id: "fixes",
       title: { en: "Fixes", de: "Fixes" },
       intro: {
-        en: "Four host-side repairs that run quietly in the background. They need no setup.",
-        de: "Vier host-seitige Reparaturen, die still im Hintergrund laufen. Sie brauchen keine Einrichtung."
+        en: "Five host-side repairs that run quietly in the background. They need no setup.",
+        de: "Fünf host-seitige Reparaturen, die still im Hintergrund laufen. Sie brauchen keine Einrichtung."
       },
       entries: [
         {
@@ -7146,6 +7146,18 @@ const HOSTTOOLS = {
           body: {
             en: "<p>An evil host was missing from the Snitch list in the meeting, because the host's room reached every client before TOR's reset. The host now sends the room again after the meeting starts. Config: <code>[Fixes] SnitchHostRoom</code> (on by default).</p>",
             de: "<p>Ein böser Host fehlte in der Snitch-Liste im Meeting, weil sein Raum bei jedem Client vor TORs Reset ankam. Der Host schickt seinen Raum jetzt nach dem Meeting-Start erneut. Config: <code>[Fixes] SnitchHostRoom</code> (standardmäßig an).</p>"
+          }
+        },
+        {
+          id: "settings-resync",
+          title: { en: "Settings sync on start", de: "Einstellungen beim Start abgleichen" },
+          summary: {
+            en: "When Start is pressed, the host sends every setting to all players once more.",
+            de: "Beim Druck auf Start sendet der Host alle Einstellungen noch einmal an alle."
+          },
+          body: {
+            en: "<p>The Other Roles shares all options only when a player joins and afterwards just single changes. A player who missed a packet in a wave of joins kept wrong values and played the round with other settings than the host. Since 1.1.3 the host sends everything once more during the start countdown.</p><ul><li><strong>Spread out:</strong> 200 options and 900 bytes per packet, 0.15 seconds apart. About 850 options take some 3 seconds, so nobody is flooded.</li><li><strong>Countdown waits:</strong> The countdown cannot end before the last packet is out, also when it is skipped or shortened.</li><li><strong>With Forgotten Fixes:</strong> Its paced queue sends the sync. Without it Host Tools paces it the same way. The vanilla options go along.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (on by default).</p><p class='note'>It cannot repair a guest who lacks one of the host's mods: TOR's receiver stops at the first option it does not know.</p>",
+            de: "<p>The Other Roles teilt alle Optionen nur, wenn ein Spieler beitritt, danach nur noch einzelne Änderungen. Wer in einer Beitrittswelle ein Paket verpasst hat, behielt falsche Werte und spielte die Runde mit anderen Einstellungen als der Host. Seit 1.1.3 sendet der Host im Start-Countdown alles noch einmal.</p><ul><li><strong>Verteilt:</strong> 200 Optionen und 900 Bytes je Paket, 0,15 Sekunden Abstand. Rund 850 Optionen brauchen etwa 3 Sekunden, niemand wird überflutet.</li><li><strong>Countdown wartet:</strong> Der Countdown kann nicht enden, bevor das letzte Paket draußen ist, auch wenn er übersprungen oder verkürzt wird.</li><li><strong>Mit Forgotten Fixes:</strong> Dessen getaktete Warteschlange übernimmt den Abgleich. Ohne taktet Host Tools genauso selbst. Die Vanilla-Optionen gehen mit.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (standardmäßig an).</p><p class='note'>Einen Gast, dem eine Mod des Hosts fehlt, repariert das nicht: TORs Empfänger bricht bei der ersten unbekannten Option ab.</p>"
           }
         }
       ]
