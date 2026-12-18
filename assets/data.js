@@ -14,6 +14,7 @@ const UI = {
     nav_nightfall: "Nightfall",
     nav_atlas: "Atlas",
     nav_halloween: "Halloween",
+    nav_coldcase: "Cold Case",
     nav_smokescreen: "Smokescreen",
     search_placeholder: "Search features…",
     search_none: "No entries match your search.",
@@ -48,6 +49,7 @@ const UI = {
     nav_nightfall: "Nightfall",
     nav_atlas: "Atlas",
     nav_halloween: "Halloween",
+    nav_coldcase: "Cold Case",
     nav_smokescreen: "Smokescreen",
     search_placeholder: "Features durchsuchen…",
     search_none: "Keine Einträge passen zu deiner Suche.",
@@ -169,17 +171,17 @@ const CHANCE = {
   key: "chance",
   name: "Chance Modifier",
   fullName: { en: "TOR — Unknown Chaos (Chance Modifier)", de: "TOR — Unknown Chaos (Chance Modifier)" },
-  version: "1.3.1",
+  version: "1.4.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/TOR-Chance",
   download: "https://github.com/DaUnknown-0/TOR-Chance/releases/latest",
   tagline: {
-    en: "Affected players get randomized speed, cooldown, vision, tasks, votes — and a per-kill success chance. Everything about them is random.",
-    de: "Betroffene Spieler bekommen zufällige Geschwindigkeit, Cooldown, Sicht, Aufgaben, Stimmen — und eine Kill-Erfolgschance. Alles an ihnen ist Zufall."
+    en: "Affected players get randomized speed, cooldown, vision, tasks, votes and a per-kill success chance. Since 1.4.0 the whole lobby can also get Chaos Events, Meeting Twists and Chance Crates.",
+    de: "Betroffene Spieler bekommen zufällige Geschwindigkeit, Cooldown, Sicht, Aufgaben, Stimmen und eine Kill-Erfolgschance. Seit 1.4.0 gibt es außerdem Chaos Events, Meeting Twists und Chance Crates für die ganze Lobby."
   },
   intro: {
-    en: "ChanceMod adds two independent features, both configured under the <strong>Modifier</strong> settings tab: the <strong>Chance modifier</strong> (random stats for marked players) and <strong>Chaos Mode</strong> (roles re-rolled after every meeting).",
-    de: "ChanceMod fügt zwei unabhängige Features hinzu, beide im <strong>Modifier</strong>-Tab konfigurierbar: den <strong>Chance-Modifier</strong> (zufällige Stats für markierte Spieler) und den <strong>Chaos Mode</strong> (Rollen werden nach jedem Meeting neu ausgelost)."
+    en: "ChanceMod adds two independent features, both configured under the <strong>Modifier</strong> settings tab: the <strong>Chance modifier</strong> (random stats for marked players) and <strong>Chaos Mode</strong> (roles re-rolled after every meeting). Since 1.4.0 the same tab also holds three extras for the whole lobby: <strong>Chaos Events</strong>, <strong>Meeting Twists</strong> and <strong>Chance Crates</strong>, all off by default.",
+    de: "ChanceMod fügt zwei unabhängige Features hinzu, beide im <strong>Modifier</strong>-Tab konfigurierbar: den <strong>Chance-Modifier</strong> (zufällige Stats für markierte Spieler) und den <strong>Chaos Mode</strong> (Rollen werden nach jedem Meeting neu ausgelost). Seit 1.4.0 liegen im selben Tab außerdem drei Extras für die ganze Lobby: <strong>Chaos Events</strong>, <strong>Meeting Twists</strong> und <strong>Chance Crates</strong>, alle standardmäßig aus."
   },
   install: {
     en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download the latest <code>TOR-ChanceModifier.dll</code> from the releases page.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code>.</li><li>Start the game — the host enables it under the <strong>Modifier</strong> tab (look for <code>Chance</code>).</li></ol><p>After the first install, the in-game auto-updater checks GitHub on the main menu and offers an update button — manual downloads are only needed for the initial setup.</p>",
@@ -373,9 +375,126 @@ const CHANCE = {
       ]
     },
     {
+      id: "lobby-extras",
+      title: { en: "Lobby extras (1.4.0)", de: "Lobby-Extras (1.4.0)" },
+      intro: {
+        en: "Three host options for the whole lobby in the <strong>Modifier</strong> tab, all <strong>off by default</strong>. Switched off, nothing changes. They are independent of the Chance modifier and of Chaos Mode.",
+        de: "Drei Host-Optionen für die ganze Lobby im <strong>Modifier</strong>-Tab, alle <strong>standardmäßig aus</strong>. Ausgeschaltet ändert sich nichts. Sie sind unabhängig vom Chance-Modifier und vom Chaos Mode."
+      },
+      entries: [
+        {
+          id: "chaos-events",
+          title: { en: "Chaos Events", de: "Chaos Events" },
+          badges: [{ en: "Host option", de: "Host-Option" }],
+          summary: {
+            en: "At the start of the round and after every meeting the host may roll one event that lasts until the next meeting.",
+            de: "Zu Rundenbeginn und nach jedem Meeting kann der Host ein Ereignis auslosen, das bis zum nächsten Meeting gilt."
+          },
+          body: {
+            en: "<p>Everyone sees a big banner and then a small reminder line just above the room name. The next meeting ends the event.</p>" + tbl(["Event", "What happens"], [
+              ["Sugar Rush", "Everyone moves 1.4 times as fast."],
+              ["Slow Motion", "Everyone moves at 0.65 times the speed."],
+              ["Thick Fog", "Everyone sees half as far."],
+              ["Floodlights", "Everyone sees 1.75 times as far."],
+              ["Musical Chairs", "After a 3 second countdown every living player lands where someone else stood."],
+              ["Masquerade", "No names above anyone until the next meeting."]
+            ]) + tbl(["Option", "Default", "What it does"], [
+              ["Chaos Events", "Off", "Switches the events on."],
+              ["Chaos Event Chance %", "60", "Chance that an event is rolled (10 to 100)."]
+            ]),
+            de: "<p>Alle sehen ein großes Banner und danach eine kleine Erinnerungszeile direkt über dem Raumnamen. Das nächste Meeting beendet das Ereignis.</p>" + tbl(["Event", "Was passiert"], [
+              ["Sugar Rush", "Alle laufen 1,4-mal so schnell."],
+              ["Slow Motion", "Alle laufen mit 0,65-fachem Tempo."],
+              ["Thick Fog", "Alle sehen nur halb so weit."],
+              ["Floodlights", "Alle sehen 1,75-mal so weit."],
+              ["Musical Chairs", "Nach einem Countdown von 3 Sekunden landet jeder Lebende dort, wo ein anderer stand."],
+              ["Masquerade", "Bis zum nächsten Meeting stehen über niemandem Namen."]
+            ]) + tbl(["Option", "Standard", "Funktion"], [
+              ["Chaos Events", "Off", "Schaltet die Ereignisse ein."],
+              ["Chaos Event Chance %", "60", "Chance, dass ein Ereignis ausgelost wird (10 bis 100)."]
+            ])
+          }
+        },
+        {
+          id: "meeting-twists",
+          title: { en: "Meeting Twists", de: "Meeting Twists" },
+          badges: [{ en: "Host option", de: "Host-Option" }],
+          summary: {
+            en: "When a meeting opens, the host may roll one twist for that meeting.",
+            de: "Beim Öffnen eines Meetings kann der Host einen Twist für dieses Meeting auslosen."
+          },
+          body: {
+            en: "<p>The twist is shown as a banner over the meeting and as a reminder line under the title.</p>" + tbl(["Twist", "What happens"], [
+              ["Secret Ballot", "Votes are anonymous (grey vote icons)."],
+              ["Overtime", "30 seconds more on the meeting clock."],
+              ["Lightning Round", "The meeting is 40 % shorter (only with a voting time limit)."],
+              ["Musical Plates", "The vote plates are shuffled, every plate moves."],
+              ["Mystery Plates", "No names on the plates, only colours."]
+            ]) + tbl(["Option", "Default", "What it does"], [
+              ["Meeting Twists", "Off", "Switches the twists on."],
+              ["Meeting Twist Chance %", "50", "Chance that a meeting gets a twist (10 to 100)."]
+            ]),
+            de: "<p>Der Twist erscheint als Banner über dem Meeting und als Erinnerungszeile unter dem Titel.</p>" + tbl(["Twist", "Was passiert"], [
+              ["Secret Ballot", "Die Stimmen sind anonym (graue Stimm-Symbole)."],
+              ["Overtime", "30 Sekunden mehr auf der Meeting-Uhr."],
+              ["Lightning Round", "Das Meeting ist 40 % kürzer (nur mit einer Abstimmungszeit-Grenze)."],
+              ["Musical Plates", "Die Wahlkacheln werden gemischt, jede Kachel wechselt den Platz."],
+              ["Mystery Plates", "Keine Namen auf den Kacheln, nur Farben."]
+            ]) + tbl(["Option", "Standard", "Funktion"], [
+              ["Meeting Twists", "Off", "Schaltet die Twists ein."],
+              ["Meeting Twist Chance %", "50", "Chance, dass ein Meeting einen Twist bekommt (10 bis 100)."]
+            ])
+          }
+        },
+        {
+          id: "chance-crates",
+          title: { en: "Chance Crates", de: "Chance Crates" },
+          badges: [{ en: "Host option", de: "Host-Option" }],
+          summary: {
+            en: "Once per round a glowing \"?\" crate appears on a random vent. The first living player to walk into it opens it.",
+            de: "Einmal pro Runde erscheint eine leuchtende \"?\"-Kiste auf einem zufälligen Vent. Der erste Lebende, der hineinläuft, öffnet sie."
+          },
+          body: {
+            en: "<p>A short note says that a crate appeared, and when it is opened everyone reads who got what. The notes sit in the lower middle of the screen. If two players grab the crate at almost the same time, the host decides and exactly one of them gets it. A meeting removes an unopened crate.</p>" + tbl(["Prize", "What it does"], [
+              ["Sprint", "1.5 times the speed for 10 seconds."],
+              ["Night Owl", "1.8 times the vision for 15 seconds."],
+              ["Blink", "Off to a random vent."],
+              ["Confetti", "Nothing, but a party."],
+              ["Snail", "0.6 times the speed for 8 seconds."]
+            ]) + tbl(["Option", "Default", "What it does"], [
+              ["Chance Crates", "Off", "Switches the crates on."],
+              ["Chance Crate Delay", "20 s", "Seconds after the round starts until the crate appears (10 to 60)."]
+            ]),
+            de: "<p>Ein kurzer Hinweis meldet, dass eine Kiste aufgetaucht ist, und beim Öffnen lesen alle, wer was bekommen hat. Die Hinweise stehen unten in der Bildschirmmitte. Greifen zwei Spieler fast gleichzeitig zu, entscheidet der Host, und genau einer bekommt sie. Ein Meeting entfernt eine ungeöffnete Kiste.</p>" + tbl(["Gewinn", "Wirkung"], [
+              ["Sprint", "10 Sekunden lang 1,5-faches Tempo."],
+              ["Night Owl", "15 Sekunden lang 1,8-fache Sicht."],
+              ["Blink", "Ab zu einem zufälligen Vent."],
+              ["Confetti", "Nichts, aber eine Party."],
+              ["Snail", "8 Sekunden lang 0,6-faches Tempo."]
+            ]) + tbl(["Option", "Standard", "Funktion"], [
+              ["Chance Crates", "Off", "Schaltet die Kisten ein."],
+              ["Chance Crate Delay", "20 s", "Sekunden nach Rundenbeginn, bis die Kiste erscheint (10 bis 60)."]
+            ])
+          }
+        }
+      ]
+    },
+    {
       id: "security",
       title: { en: "Security & internals", de: "Sicherheit & Interna" },
       entries: [
+        {
+          id: "guest-defaults",
+          title: { en: "Guests start on default settings", de: "Gäste starten mit Standardwerten" },
+          summary: {
+            en: "Joining as a guest puts the options of this mod on their defaults, then the host's values arrive.",
+            de: "Wer als Gast beitritt, hat die Optionen dieser Mod zuerst auf Standard, dann kommen die Werte des Hosts."
+          },
+          body: {
+            en: "<p>Before, a guest could keep playing with a value from their own config if the host never sent that option (mod missing on the host, an older version, a lost packet). Now joining as a guest puts every option of this mod on its default, in memory only: nothing is saved or sent, and the host's sync overwrites them as usual.</p><ul><li>Hosting your own lobby or freeplay reads your config again.</li><li>If you become host of the same online lobby through a host change, the current values stay.</li></ul>",
+            de: "<p>Bisher konnte ein Gast mit einem Wert aus der eigenen Config weiterspielen, wenn der Host diese Option nie geschickt hat (Mod beim Host nicht vorhanden, ältere Version, verlorenes Paket). Jetzt setzt der Beitritt als Gast jede Option dieser Mod auf ihren Standardwert, nur im Arbeitsspeicher: Nichts wird gespeichert oder gesendet, und der Abgleich des Hosts überschreibt die Werte wie gewohnt.</p><ul><li>Wer selbst eine Lobby hostet oder Freeplay startet, hat wieder die eigene Config.</li><li>Wird man in derselben Online-Lobby durch einen Host-Wechsel Host, bleiben die aktuellen Werte.</li></ul>"
+          }
+        },
         {
           id: "rpc-validation",
           title: { en: "Host-authoritative RPC validation", de: "Host-autoritative RPC-Validierung" },
@@ -401,7 +520,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "1.7.10",
+  version: "1.8.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/Useful-TOR-stuff",
   download: "https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest",
@@ -410,8 +529,8 @@ const USEFUL = {
     de: "Ein Bündel aus Komfort-Fixes und neuen Rollen-Optionen für TOR 4.8.0, plus ein Mod-übergreifender Mod Manager, eine 25-Sprachen-Lokalisierung, Mod-Abgleich, ein Newcomer-Kill-Schild, ein Browser-Einstellungs-Editor, Musik pro Spieler, Feedback-Notizen im Spiel und eigene Haustiere."
   },
   intro: {
-    en: "TOR - Forgotten Fixes (formerly Useful TOR Stuff) adds new options to TOR 4.8.0 and fixes bugs without touching TOR's source. It resolves TOR types via reflection, so every patch degrades to a no-op (with a log warning) rather than crashing if TOR's internals change. Most win-checks and meeting overrides are host-authoritative: they apply regardless of who has the mod. Recent releases added a localization engine for the whole mod family, a meeting map ping, mod sync in the lobby, a kill shield for session newcomers, a random Impostor count, Multi-Jester, true modifier chances, the WebConfig browser settings page and a fairness gate for hosts without the mod. Since 1.5 it also brings per-player music for the Role Draft, menus, lobby, meetings and the reactor, settings presets without a limit, role history on the end screen, built-in feedback notes, an intro film and custom pets. 1.7.7 adds a trust check for incoming network messages and works around dozens of TOR bugs found in a full code audit.",
-    de: "TOR - Forgotten Fixes (früher Useful TOR Stuff) fügt TOR 4.8.0 neue Optionen hinzu und behebt Bugs ohne Änderung an TORs Quellcode. Es löst TOR-Typen per Reflection auf, sodass jeder Patch zu einem No-Op (mit Log-Warnung) degradiert, statt abzustürzen, wenn sich TORs Interna ändern. Die meisten Win-Checks und Meeting-Overrides sind host-autoritativ: sie wirken unabhängig davon, wer den Mod hat. Die letzten Releases brachten eine Lokalisierungs-Engine für die ganze Mod-Familie, einen Meeting-Map-Ping, Mod-Abgleich in der Lobby, ein Kill-Schild für Session-Neulinge, eine zufällige Impostor-Anzahl, Multi-Jester, echte Modifier-Chancen, die WebConfig-Browser-Einstellungsseite und ein Fairness-Gate für Hosts ohne den Mod. Seit 1.5 kommen Musik pro Spieler für Role Draft, Menüs, Lobby, Meetings und Reaktor, Settings-Presets ohne Limit, ein Rollenverlauf auf dem Endbildschirm, eingebaute Feedback-Notizen, ein Intro-Film und eigene Haustiere dazu. 1.7.7 bringt eine Vertrauensprüfung für eingehende Netzwerknachrichten und umgeht Dutzende TOR-Fehler aus einer vollständigen Code-Prüfung."
+    en: "TOR - Forgotten Fixes (formerly Useful TOR Stuff) adds new options to TOR 4.8.0 and fixes bugs without touching TOR's source. It resolves TOR types via reflection, so every patch degrades to a no-op (with a log warning) rather than crashing if TOR's internals change. Most win-checks and meeting overrides are host-authoritative: they apply regardless of who has the mod. Recent releases added a localization engine for the whole mod family, a meeting map ping, mod sync in the lobby, a kill shield for session newcomers, a random Impostor count, Multi-Jester, true modifier chances, the WebConfig browser settings page and a fairness gate for hosts without the mod. Since 1.5 it also brings per-player music for the Role Draft, menus, lobby, meetings and the reactor, settings presets without a limit, role history on the end screen, built-in feedback notes, an intro film and custom pets. 1.7.7 adds a trust check for incoming network messages and works around dozens of TOR bugs found in a full code audit. 1.8.0 adds an optional hard-proof rule for the Sheriff, Fresh Deaths, Meeting Notes, Chat Mention and the Task Compass.",
+    de: "TOR - Forgotten Fixes (früher Useful TOR Stuff) fügt TOR 4.8.0 neue Optionen hinzu und behebt Bugs ohne Änderung an TORs Quellcode. Es löst TOR-Typen per Reflection auf, sodass jeder Patch zu einem No-Op (mit Log-Warnung) degradiert, statt abzustürzen, wenn sich TORs Interna ändern. Die meisten Win-Checks und Meeting-Overrides sind host-autoritativ: sie wirken unabhängig davon, wer den Mod hat. Die letzten Releases brachten eine Lokalisierungs-Engine für die ganze Mod-Familie, einen Meeting-Map-Ping, Mod-Abgleich in der Lobby, ein Kill-Schild für Session-Neulinge, eine zufällige Impostor-Anzahl, Multi-Jester, echte Modifier-Chancen, die WebConfig-Browser-Einstellungsseite und ein Fairness-Gate für Hosts ohne den Mod. Seit 1.5 kommen Musik pro Spieler für Role Draft, Menüs, Lobby, Meetings und Reaktor, Settings-Presets ohne Limit, ein Rollenverlauf auf dem Endbildschirm, eingebaute Feedback-Notizen, ein Intro-Film und eigene Haustiere dazu. 1.7.7 bringt eine Vertrauensprüfung für eingehende Netzwerknachrichten und umgeht Dutzende TOR-Fehler aus einer vollständigen Code-Prüfung. 1.8.0 bringt eine abschaltbare Beweispflicht für den Sheriff, Fresh Deaths, Meeting Notes, Chat Mention und den Task Compass."
   },
   install: {
     en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download the latest <code>UsefulTORStuff.dll</code> from the releases page.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code>.</li><li>Start the game.</li></ol><p>An in-game auto-updater checks GitHub on the main menu and offers an update button.</p>",
@@ -623,6 +742,27 @@ const USEFUL = {
               ["Sheriff Prevents Killer Parity Win", "Off / On", "Unterdrückt den Impostor/Jackal-Parity-Win, solange der Sheriff lebt."],
               ["Parity Win Block Mode", "At Exact Parity Only / Always While Sheriff Alive", "„Exact“: nur bei Gleichstand unterdrücken. „Always“: immer, solange der Sheriff lebt."]
             ]) + "<p class='note'>Host-autoritativ — wirkt für alle, wenn aktiv; der Host wird in der Lobby gewarnt, falls nicht alle den Mod haben.</p>"
+          }
+        },
+        {
+          id: "sheriff-hard-proof",
+          title: { en: "Sheriff needs hard proof before the first meeting", de: "Sheriff braucht harte Beweise vor dem ersten Meeting" },
+          badges: [{ en: "Crewmate → Sheriff", de: "Crewmate → Sheriff" }, { en: "Host option", de: "Host-Option" }],
+          summary: {
+            en: "Until the first meeting the Sheriff can only shoot a player he caught at hard proof. Off by default.",
+            de: "Bis zum ersten Meeting kann der Sheriff nur Spieler erschießen, die er bei einem harten Beweis erwischt hat. Standardmäßig aus."
+          },
+          body: {
+            en: "<p><strong>Hard proof</strong> is: a kill, morphing or turning back, the Ninja's jump, the Yoyo's blink, a body cleaned away or eaten, a Werewolf in wolf form, the Skinwalker putting on a skin, a fake body appearing, a raised thrall, the Copycat's copied morph, a body falling with exactly one living player next to it, or the Maniac's bomb handed to him when only one player was in reach.</p><p><strong>Caught</strong> means: in his own light radius with nothing solid in between, on the security cameras, or seen by his Lover. Venting, the Trickster box, camouflage, standing at a body, fake tasking, the Vampire's bite and the Warlock's curse kill do not count.</p><p>Without proof the shot is refused on his own screen before anything is sent: nobody dies, a short chat line explains why, and the button gets a short cooldown. After the first meeting he shoots as usual. Refused shots go to the host only and are listed in the lobby chat after the round, never during it.</p>" + tbl(["Option", "Default", "What it does"], [
+              ["Sheriff Needs Hard Proof Before The First Meeting", "Off", "Switches the rule on."],
+              ["Cooldown After A Refused Shot", "8 s", "Short cooldown after a refused shot (5 to 10)."],
+              ["Also For The Thief", "Off", "Puts the Thief's shot under the same rule."]
+            ]) + "<p class='note'>The check runs on the Sheriff's own game, so a Sheriff without Forgotten Fixes is not checked.</p>",
+            de: "<p><strong>Harte Beweise</strong> sind: ein Kill, Morphen oder Zurückverwandeln, der Sprung des Ninja, der Blink des Yoyo, eine weggeputzte oder gefressene Leiche, ein Werewolf in Wolfsgestalt, ein Skinwalker, der eine Haut anlegt, das Auftauchen einer falschen Leiche, ein erweckter Knecht, der kopierte Morph des Copycat, eine Leiche, die fällt, während genau ein Lebender daneben steht, oder die Bombe des Maniac, die ihm übergeben wird, während nur ein Spieler in Reichweite war.</p><p><strong>Erwischt</strong> heißt: in seinem eigenen Sichtkreis ohne festes Hindernis dazwischen, auf den Überwachungskameras oder von seinem Lover gesehen. Venten, die Trickster-Box, Tarnung, an einer Leiche stehen, vorgetäuschte Tasks, der Biss des Vampire und der Fluch-Kill des Warlock zählen nicht.</p><p>Ohne Beweis wird der Schuss auf seinem eigenen Bildschirm abgelehnt, bevor irgendetwas gesendet wird: Niemand stirbt, eine kurze Chat-Zeile erklärt warum, und der Knopf bekommt einen kurzen Cooldown. Nach dem ersten Meeting schießt er wie gewohnt. Abgelehnte Schüsse gehen nur an den Host und stehen nach der Runde im Lobby-Chat, nie während der Runde.</p>" + tbl(["Option", "Standard", "Funktion"], [
+              ["Sheriff Needs Hard Proof Before The First Meeting", "Off", "Schaltet die Regel ein."],
+              ["Cooldown After A Refused Shot", "8 s", "Kurzer Cooldown nach einem abgelehnten Schuss (5 bis 10)."],
+              ["Also For The Thief", "Off", "Stellt den Schuss des Thief unter dieselbe Regel."]
+            ]) + "<p class='note'>Die Prüfung läuft im Spiel des Sheriffs selbst, ein Sheriff ohne Forgotten Fixes wird also nicht geprüft.</p>"
           }
         },
         {
@@ -1484,8 +1624,8 @@ const USEFUL = {
             de: "Ein Lobby-Button erscheint, wenn der Host Mods hat, die dir fehlen (oder neuere Versionen); ein Klick installiert alles Unkritische, Einzelklicks den Rest."
           },
           body: {
-            en: "<p>Every client with the mod reports its installed companion mods (missing / active / disabled, exact version) in the lobby. Non-hosts compare their inventory against the <strong>host's</strong> and get a button in the lower left, only when there is something actionable: install what is missing, upgrade what is older, a hint when a mod is merely disabled, and an info line for things you have that the host lacks. A collect button runs all uncritical actions in one go; after downloads a restart applies them. The catalog covers the family mods (Forgotten Fixes, Chance, Unknown's Collection, TOR - Hostfix, Nightfall, Unknown's Atlas) and Submerged, pinned to v2025.1.30.</p>",
-            de: "<p>Jeder Client mit dem Mod meldet in der Lobby seine installierten Begleit-Mods (fehlend / aktiv / deaktiviert, exakte Version). Nicht-Hosts vergleichen ihr Inventar mit dem des <strong>Hosts</strong> und bekommen unten links einen Button, nur wenn es etwas zu tun gibt: Fehlendes installieren, Älteres aktualisieren, ein Hinweis, wenn ein Mod nur deaktiviert ist, und eine Info-Zeile für Dinge, die du hast und der Host nicht. Ein Sammel-Button führt alle unkritischen Aktionen in einem Rutsch aus; nach Downloads übernimmt ein Neustart sie. Der Katalog deckt die Familien-Mods ab (Forgotten Fixes, Chance, Unknown's Collection, TOR - Hostfix, Nightfall, Unknown's Atlas) und Submerged, festgelegt auf v2025.1.30.</p>"
+            en: "<p>Every client with the mod reports its installed companion mods (missing / active / disabled, exact version) in the lobby. Non-hosts compare their inventory against the <strong>host's</strong> and get a button in the lower left, only when there is something actionable: install what is missing, upgrade what is older, a hint when a mod is merely disabled, and an info line for things you have that the host lacks. A collect button runs all uncritical actions in one go; after downloads a restart applies them. The catalog covers the family mods (Forgotten Fixes, Chance, Unknown's Collection, TOR - Hostfix, Nightfall, Unknown's Atlas) and Submerged, pinned to v2025.1.30.</p><p><strong>Unknown's Cold Case (1.8.0).</strong> The winter add-on for Unknown's Collection is part of the catalog (ID 10). The Mod Manager lists, installs and updates it, shows its version and patch notes, switches between test and stable versions, and deleting it also removes its own folders. It counts as part of the shared lobby setup: the host's Mod-Check reports guests who do not have it, Mod Sync offers it to them and host modpacks include it.</p>",
+            de: "<p>Jeder Client mit dem Mod meldet in der Lobby seine installierten Begleit-Mods (fehlend / aktiv / deaktiviert, exakte Version). Nicht-Hosts vergleichen ihr Inventar mit dem des <strong>Hosts</strong> und bekommen unten links einen Button, nur wenn es etwas zu tun gibt: Fehlendes installieren, Älteres aktualisieren, ein Hinweis, wenn ein Mod nur deaktiviert ist, und eine Info-Zeile für Dinge, die du hast und der Host nicht. Ein Sammel-Button führt alle unkritischen Aktionen in einem Rutsch aus; nach Downloads übernimmt ein Neustart sie. Der Katalog deckt die Familien-Mods ab (Forgotten Fixes, Chance, Unknown's Collection, TOR - Hostfix, Nightfall, Unknown's Atlas) und Submerged, festgelegt auf v2025.1.30.</p><p><strong>Unknown's Cold Case (1.8.0).</strong> Die Winter-Erweiterung für Unknown's Collection gehört zum Katalog (ID 10). Der Mod Manager listet, installiert und aktualisiert sie, zeigt Version und Patchnotes, wechselt zwischen Test- und Stable-Version, und beim Löschen verschwinden auch ihre eigenen Ordner. Sie zählt zum gemeinsamen Lobby-Setup: Der Mod-Check des Hosts meldet Gäste, denen sie fehlt, der Mod-Abgleich bietet sie ihnen an, und Modpacks des Hosts enthalten sie.</p>"
           }
         },
         {
@@ -2148,6 +2288,77 @@ const USEFUL = {
           }
         }
       ]
+    },
+    {
+      id: "comfort-180",
+      title: { en: "Comfort (1.8.0)", de: "Komfort (1.8.0)" },
+      intro: {
+        en: "Small helpers for meetings and tasks, plus a shorter mod list. They only change what you see on your own screen and reveal nothing about anybody's role.",
+        de: "Kleine Helfer für Meetings und Aufgaben, dazu eine kürzere Mod-Liste. Sie ändern nur, was du auf deinem eigenen Bildschirm siehst, und verraten nichts über die Rolle von irgendwem."
+      },
+      entries: [
+        {
+          id: "fresh-deaths",
+          title: { en: "Fresh Deaths", de: "Fresh Deaths" },
+          summary: {
+            en: "In a meeting, everyone who died since the last meeting is marked NEW, the reported body BODY.",
+            de: "Im Meeting ist jeder, der seit dem letzten Meeting gestorben ist, mit NEW markiert, die gemeldete Leiche mit BODY."
+          },
+          body: {
+            en: "<p>Everyone who died since the last meeting gets an orange <strong>NEW</strong> on their plate, the reported body gets <strong>BODY</strong>, and a line under the title says how many died (\"2 died since the last meeting\"). Deaths everybody saw (a guess or an exile) do not count as new.</p><p>Config: <code>[FreshDeaths] Enabled</code> (on by default).</p>",
+            de: "<p>Wer seit dem letzten Meeting gestorben ist, bekommt ein orangefarbenes <strong>NEW</strong> auf seine Kachel, die gemeldete Leiche <strong>BODY</strong>, und eine Zeile unter dem Titel sagt, wie viele gestorben sind (\"2 died since the last meeting\"). Tode, die alle gesehen haben (ein Guess oder ein Rauswurf), zählen nicht als neu.</p><p>Config: <code>[FreshDeaths] Enabled</code> (standardmäßig an).</p>"
+          }
+        },
+        {
+          id: "meeting-notes",
+          title: { en: "Meeting Notes", de: "Meeting Notes" },
+          summary: {
+            en: "Right-click a player's plate to leave yourself a note: ?, SUS or SAFE.",
+            de: "Rechtsklick auf die Kachel eines Spielers setzt eine eigene Notiz: ?, SUS oder SAFE."
+          },
+          body: {
+            en: "<p>Right-click a player's plate to cycle your own note: <strong>?</strong> (yellow), <strong>SUS</strong> (red), <strong>SAFE</strong> (green), nothing. Notes stay for the whole round and only you see them. A left click still votes as usual.</p><p>Config: <code>[MeetingNotes] Enabled</code> (on by default).</p>",
+            de: "<p>Ein Rechtsklick auf die Kachel eines Spielers schaltet deine eigene Notiz weiter: <strong>?</strong> (gelb), <strong>SUS</strong> (rot), <strong>SAFE</strong> (grün), nichts. Die Notizen bleiben die ganze Runde, und nur du siehst sie. Ein Linksklick stimmt weiter wie gewohnt ab.</p><p>Config: <code>[MeetingNotes] Enabled</code> (standardmäßig an).</p>"
+          }
+        },
+        {
+          id: "chat-mention",
+          title: { en: "Chat Mention", de: "Chat Mention" },
+          summary: {
+            en: "A chat line that names you stands out, with a short sound and an @ on the closed chat button.",
+            de: "Eine Chat-Zeile mit deinem Namen fällt auf, mit kurzem Ton und einem @ auf dem geschlossenen Chat-Knopf."
+          },
+          body: {
+            en: "<p>A chat line that names you (or one of your extra names) is tinted gold and your name is marked. A short higher \"ding\" plays on the SFX volume and never stacks, and the closed chat button shows a gold <strong>@</strong>.</p><p>Config <code>[ChatMention]</code>: <code>Enabled</code> (on), <code>Sound</code> (on) and <code>Extra Names</code> (comma separated nicknames that count as your name).</p>",
+            de: "<p>Eine Chat-Zeile, die dich nennt (oder einen deiner Zusatznamen), wird golden eingefärbt, und dein Name ist markiert. Ein kurzes, höheres \"Ding\" spielt mit der SFX-Lautstärke und stapelt sich nie, und der geschlossene Chat-Knopf zeigt ein goldenes <strong>@</strong>.</p><p>Config <code>[ChatMention]</code>: <code>Enabled</code> (an), <code>Sound</code> (an) und <code>Extra Names</code> (durch Komma getrennte Spitznamen, die als dein Name gelten).</p>"
+          }
+        },
+        {
+          id: "task-compass",
+          title: { en: "Task Compass", de: "Task Compass" },
+          badges: [{ en: "Host option", de: "Host-Option" }],
+          summary: {
+            en: "Press X and yellow arrows point to your unfinished tasks for a few seconds, if the host allows it.",
+            de: "Ein Druck auf X zeigt für ein paar Sekunden gelbe Pfeile zu deinen offenen Aufgaben, wenn der Host es erlaubt."
+          },
+          body: {
+            en: "<p>Press <kbd>X</kbd> and yellow arrows point to your unfinished tasks, each to the console of the task's current step. Nothing is shown in meetings, in the lobby, or with the map, a minigame or the chat open.</p><p>Host option <strong>Task Compass</strong> (General tab, <strong>Off</strong> by default). Each player can change the key and the time in the config: <code>[TaskCompass] Key</code> (X) and <code>Seconds</code> (4, from 1 to 15). The option name is translated to German only; other languages show English.</p>",
+            de: "<p>Ein Druck auf <kbd>X</kbd> zeigt gelbe Pfeile zu deinen offenen Aufgaben, jeweils zur Konsole des aktuellen Schritts. In Meetings, in der Lobby und bei offener Karte, offenem Minispiel oder Chat ist nichts zu sehen.</p><p>Host-Option <strong>Task Compass</strong> (Reiter General, standardmäßig <strong>Off</strong>). Taste und Dauer stellt jeder Spieler selbst in der Config ein: <code>[TaskCompass] Key</code> (X) und <code>Seconds</code> (4, von 1 bis 15). Der Optionsname ist nur ins Deutsche übersetzt, andere Sprachen zeigen Englisch.</p>"
+          }
+        },
+        {
+          id: "collective-list",
+          title: { en: "Unknown's Collective: the mod list folds in the lobby too", de: "Unknown's Collective: Die Mod-Liste klappt auch in der Lobby ein" },
+          summary: {
+            en: "With two or more mods of this family installed, the lobby shows one line instead of a block of version lines.",
+            de: "Sind zwei oder mehr Mods dieser Familie installiert, zeigt die Lobby eine Zeile statt eines Blocks aus Versionszeilen."
+          },
+          body: {
+            en: "<p>With two or more of these mods installed, the lobby used to show every mod's version line under the ping. Now it shows the same single line as a round, <strong>Unknown's Collective (N) &gt;</strong>. Click it to unfold the list and click again to fold it. Folded or unfolded carries over between lobby and round.</p><p class='note'>Mods of the family that are still on an older version may still show the full list.</p>",
+            de: "<p>Mit zwei oder mehr dieser Mods stand in der Lobby bisher jede Versionszeile unter dem Ping. Jetzt steht dort dieselbe einzelne Zeile wie in der Runde, <strong>Unknown's Collective (N) &gt;</strong>. Ein Klick klappt die Liste auf, ein weiterer wieder ein. Auf- oder zugeklappt gilt in Lobby und Runde gleich.</p><p class='note'>Mit Mods der Familie in einer älteren Version kann noch die ganze Liste erscheinen.</p>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -2159,17 +2370,17 @@ const UNKNOWNS = {
   key: "unknowns",
   name: "Unknown's Collection",
   fullName: { en: "Unknown's Collection — custom roles for TOR", de: "Unknown's Collection — eigene Rollen für TOR" },
-  version: "1.5.3",
+  version: "1.6.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsCollection",
   download: "https://github.com/DaUnknown-0/UnknownsCollection/releases/latest",
   tagline: {
-    en: "Brand-new custom roles for The Other Roles, layered on without touching TOR's source. Impostor: The Tesla, The Saboteur, The Silencer, The Poisoner, The Illusionist, The Maniac, The Shade, The Manipulator, The Werewolf, The Auditor, The Hypnotist & The Skinwalker. Crewmate: The Siphoner, The Witness, The Scout, The Beacon, The Hunter, The King, The Paramedic, The Surveyor & The Mixer. Neutral: The Bug, The Follower, The Copycat, The Collector, The Pelican, The Necromancer & The Stalker. Ghost: The Poltergeist. Modifiers: The Gambler, Void, Sleepwalker, Last Words, Sixth Sense, Colorblind & The Giant. Plus kill cutscenes, custom hats (new ones can arrive online without a mod update) and a 26-language role guide.",
-    de: "Brandneue eigene Rollen für The Other Roles, aufgesetzt ohne Änderung an TORs Quellcode. Impostor: The Tesla, The Saboteur, The Silencer, The Poisoner, The Illusionist, The Maniac, The Shade, The Manipulator, The Werewolf, The Auditor, The Hypnotist & The Skinwalker. Crewmate: The Siphoner, The Witness, The Scout, The Beacon, The Hunter, The King, The Paramedic, The Surveyor & The Mixer. Neutral: The Bug, The Follower, The Copycat, The Collector, The Pelican, The Necromancer & The Stalker. Geist: The Poltergeist. Modifier: The Gambler, Void, Sleepwalker, Last Words, Sixth Sense, Colorblind & The Giant. Dazu Kill-Cutscenes, eigene Hüte (neue können online ohne Mod-Update dazukommen) und ein Rollen-Guide in 26 Sprachen."
+    en: "Brand-new custom roles for The Other Roles, layered on without touching TOR's source. Impostor: The Tesla, The Saboteur, The Silencer, The Poisoner, The Illusionist, The Maniac, The Shade, The Manipulator, The Werewolf, The Auditor, The Hypnotist The Skinwalker & The Mistweaver. Crewmate: The Siphoner, The Witness, The Scout, The Beacon, The Hunter, The King, The Paramedic, The Surveyor, The Mixer, The Judge & The Bellringer. Neutral: The Bug, The Follower, The Copycat, The Collector, The Pelican, The Necromancer & The Stalker. Ghost: The Poltergeist. Modifiers: The Gambler, Void, Sleepwalker, Last Words, Sixth Sense, Colorblind, The Giant & Muddy Boots. Plus kill cutscenes, custom hats (new ones can arrive online without a mod update) and a 26-language role guide.",
+    de: "Brandneue eigene Rollen für The Other Roles, aufgesetzt ohne Änderung an TORs Quellcode. Impostor: The Tesla, The Saboteur, The Silencer, The Poisoner, The Illusionist, The Maniac, The Shade, The Manipulator, The Werewolf, The Auditor, The Hypnotist The Skinwalker & The Mistweaver. Crewmate: The Siphoner, The Witness, The Scout, The Beacon, The Hunter, The King, The Paramedic, The Surveyor, The Mixer, The Judge & The Bellringer. Neutral: The Bug, The Follower, The Copycat, The Collector, The Pelican, The Necromancer & The Stalker. Geist: The Poltergeist. Modifier: The Gambler, Void, Sleepwalker, Last Words, Sixth Sense, Colorblind, The Giant & Muddy Boots. Dazu Kill-Cutscenes, eigene Hüte (neue können online ohne Mod-Update dazukommen) und ein Rollen-Guide in 26 Sprachen."
   },
   intro: {
-    en: "Unknown's Collection is a separate plugin that adds <strong>new roles</strong> to TOR 4.8.0 purely through Harmony patches: TOR's source is never modified, and the only hard dependency is The Other Roles. The roles are client-side, so the lobby can only be started when every player runs the same Unknown's Collection version. Current roles: Impostor: <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Hypnotist</strong>, <strong>The Skinwalker</strong> and <strong>The Faker</strong>; Crewmate: <strong>The Siphoner</strong>, <strong>The Witness</strong>, <strong>The Scout</strong>, <strong>The Beacon</strong>, <strong>The Hunter</strong> (a mid-round promotion in Werewolf rounds), <strong>The King</strong>, <strong>The Paramedic</strong>, <strong>The Surveyor</strong> and <strong>The Mixer</strong>; Neutral: <strong>The Bug</strong>, <strong>The Follower</strong>, <strong>The Copycat</strong>, <strong>The Collector</strong>, <strong>The Pelican</strong>, <strong>The Necromancer</strong> and <strong>The Stalker</strong>; plus <strong>The Poltergeist</strong> (a ghost role the first dead player rises into) and seven modifiers: <strong>The Gambler</strong>, <strong>Void</strong>, <strong>Sleepwalker</strong>, <strong>Last Words</strong>, <strong>Sixth Sense</strong>, <strong>Colorblind</strong> and <strong>The Giant</strong>. All Impostor roles, the Collector, the Pelican, the Werewolf, the Paramedic, the Surveyor and the Mixer are pickable in TOR's Role Draft. Beyond roles, 1.2.0 adds custom kill cutscenes, three custom hats and a searchable role guide in 26 languages; since 1.0.1.60 every ability comes with dedicated particle effects and positional stereo sound. Since 1.3.3 the download is much smaller because animations, hats and music load in the background, and since 1.5.0 new hats can arrive online. Since 1.5.2 the role guide plays a small 3D demo for every role and modifier.",
-    de: "Unknown's Collection ist ein eigenständiges Plugin, das TOR 4.8.0 <strong>neue Rollen</strong> rein über Harmony-Patches hinzufügt: TORs Quellcode wird nie verändert, einzige harte Abhängigkeit ist The Other Roles. Die Rollen sind client-seitig, daher kann die Lobby nur gestartet werden, wenn alle Spieler dieselbe Unknown's-Collection-Version haben. Aktuelle Rollen: Impostor: <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Hypnotist</strong>, <strong>The Skinwalker</strong> und <strong>The Faker</strong>; Crewmate: <strong>The Siphoner</strong>, <strong>The Witness</strong>, <strong>The Scout</strong>, <strong>The Beacon</strong>, <strong>The Hunter</strong> (eine Beförderung mitten in Werewolf-Runden), <strong>The King</strong>, <strong>The Paramedic</strong>, <strong>The Surveyor</strong> und <strong>The Mixer</strong>; Neutral: <strong>The Bug</strong>, <strong>The Follower</strong>, <strong>The Copycat</strong>, <strong>The Collector</strong>, <strong>The Pelican</strong>, <strong>The Necromancer</strong> und <strong>The Stalker</strong>; dazu <strong>The Poltergeist</strong> (eine Geist-Rolle, in die der erste Tote aufsteigt) und sieben Modifier: <strong>The Gambler</strong>, <strong>Void</strong>, <strong>Sleepwalker</strong>, <strong>Last Words</strong>, <strong>Sixth Sense</strong>, <strong>Colorblind</strong> und <strong>The Giant</strong>. Alle Impostor-Rollen, der Collector, der Pelican, der Werewolf, der Paramedic, der Surveyor und der Mixer sind im Role Draft von TOR wählbar. Über Rollen hinaus bringt 1.2.0 eigene Kill-Cutscenes, drei eigene Hüte und einen durchsuchbaren Rollen-Guide in 26 Sprachen; seit 1.0.1.60 hat jede Fähigkeit eigene Partikeleffekte und positionalen Stereo-Sound. Seit 1.3.3 ist der Download deutlich kleiner, weil Animationen, Hüte und Musik im Hintergrund nachgeladen werden, und seit 1.5.0 können neue Hüte online dazukommen. Seit 1.5.2 spielt der Rollen-Guide für jede Rolle und jeden Modifier eine kleine 3D-Demo."
+    en: "Unknown's Collection is a separate plugin that adds <strong>new roles</strong> to TOR 4.8.0 purely through Harmony patches: TOR's source is never modified, and the only hard dependency is The Other Roles. The roles are client-side, so the lobby can only be started when every player runs the same Unknown's Collection version. Current roles: Impostor: <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Hypnotist</strong>, <strong>The Skinwalker</strong>, <strong>The Faker</strong> and <strong>The Mistweaver</strong>; Crewmate: <strong>The Siphoner</strong>, <strong>The Witness</strong>, <strong>The Scout</strong>, <strong>The Beacon</strong>, <strong>The Hunter</strong> (a mid-round promotion in Werewolf rounds), <strong>The King</strong>, <strong>The Paramedic</strong>, <strong>The Surveyor</strong>, <strong>The Mixer</strong>, <strong>The Judge</strong> and <strong>The Bellringer</strong>; Neutral: <strong>The Bug</strong>, <strong>The Follower</strong>, <strong>The Copycat</strong>, <strong>The Collector</strong>, <strong>The Pelican</strong>, <strong>The Necromancer</strong> and <strong>The Stalker</strong>; plus <strong>The Poltergeist</strong> (a ghost role the first dead player rises into) and eight modifiers: <strong>The Gambler</strong>, <strong>Void</strong>, <strong>Sleepwalker</strong>, <strong>Last Words</strong>, <strong>Sixth Sense</strong>, <strong>Colorblind</strong>, <strong>The Giant</strong> and <strong>Muddy Boots</strong>. All Impostor roles, the Collector, the Pelican, the Werewolf, the Paramedic, the Surveyor, the Mixer, the Judge and the Bellringer are pickable in TOR's Role Draft. Beyond roles, 1.2.0 adds custom kill cutscenes, three custom hats and a searchable role guide in 26 languages; since 1.0.1.60 every ability comes with dedicated particle effects and positional stereo sound. Since 1.3.3 the download is much smaller because animations, hats and music load in the background, and since 1.5.0 new hats can arrive online. Since 1.5.2 the role guide plays a small 3D demo for every role and modifier.",
+    de: "Unknown's Collection ist ein eigenständiges Plugin, das TOR 4.8.0 <strong>neue Rollen</strong> rein über Harmony-Patches hinzufügt: TORs Quellcode wird nie verändert, einzige harte Abhängigkeit ist The Other Roles. Die Rollen sind client-seitig, daher kann die Lobby nur gestartet werden, wenn alle Spieler dieselbe Unknown's-Collection-Version haben. Aktuelle Rollen: Impostor: <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Hypnotist</strong>, <strong>The Skinwalker</strong>, <strong>The Faker</strong> und <strong>The Mistweaver</strong>; Crewmate: <strong>The Siphoner</strong>, <strong>The Witness</strong>, <strong>The Scout</strong>, <strong>The Beacon</strong>, <strong>The Hunter</strong> (eine Beförderung mitten in Werewolf-Runden), <strong>The King</strong>, <strong>The Paramedic</strong>, <strong>The Surveyor</strong>, <strong>The Mixer</strong>, <strong>The Judge</strong> und <strong>The Bellringer</strong>; Neutral: <strong>The Bug</strong>, <strong>The Follower</strong>, <strong>The Copycat</strong>, <strong>The Collector</strong>, <strong>The Pelican</strong>, <strong>The Necromancer</strong> und <strong>The Stalker</strong>; dazu <strong>The Poltergeist</strong> (eine Geist-Rolle, in die der erste Tote aufsteigt) und acht Modifier: <strong>The Gambler</strong>, <strong>Void</strong>, <strong>Sleepwalker</strong>, <strong>Last Words</strong>, <strong>Sixth Sense</strong>, <strong>Colorblind</strong>, <strong>The Giant</strong> und <strong>Muddy Boots</strong>. Alle Impostor-Rollen, der Collector, der Pelican, der Werewolf, der Paramedic, der Surveyor, der Mixer, der Judge und der Bellringer sind im Role Draft von TOR wählbar. Über Rollen hinaus bringt 1.2.0 eigene Kill-Cutscenes, drei eigene Hüte und einen durchsuchbaren Rollen-Guide in 26 Sprachen; seit 1.0.1.60 hat jede Fähigkeit eigene Partikeleffekte und positionalen Stereo-Sound. Seit 1.3.3 ist der Download deutlich kleiner, weil Animationen, Hüte und Musik im Hintergrund nachgeladen werden, und seit 1.5.0 können neue Hüte online dazukommen. Seit 1.5.2 spielt der Rollen-Guide für jede Rolle und jeden Modifier eine kleine 3D-Demo."
   },
   install: {
     en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download the latest <code>UnknownsCollection.dll</code> from the releases page.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code> (next to <code>TheOtherRoles.dll</code>).</li><li>Start the game. Every player who should see the role needs the mod — same version.</li></ol><p>A channel-aware in-game auto-updater checks GitHub and integrates with the Mod Manager (from Forgotten Fixes).</p>",
@@ -3044,8 +3255,8 @@ const UNKNOWNS = {
             de: "Einmal pro Spiel kann der Bug das nächste Meeting abstürzen lassen: Glitch, Bluescreen, Neustart-Code. Wer scheitert, stimmt Skip."
           },
           body: {
-            en: "<p>The Bug gets a <strong>CRASH</strong> button, usable once per game. It arms the next meeting; nobody learns who did it. A few seconds into that meeting the screen of every living player tears apart, a blue screen follows for three seconds, and then a BIOS asks for a six character recovery code that flickers and briefly swaps characters. Type it before the time runs out (letters and digits, Backspace deletes, a wrong code starts over).</p><p>Whoever does not make it votes <strong>Skip</strong> in that meeting as soon as the voting opens (unless they have voted already); talking is still allowed. If too little voting time is left for the whole show, the crash waits for the next meeting.</p><p><strong>Since 1.5.2</strong> the crash looks like a real one: instead of sliding strips the meeting screen corrupts pixel by pixel (rows slip, pixels smear into long streaks, blocks of broken pixels appear) and sinks into blue until the blue screen takes over. The meeting music and any other music go quiet during the glitch and the blue screen and come back with the reboot screen. If a Maniac bomb defuse and the crash would hit the same meeting, the defuse runs first and the crash moves to the next meeting. The crash has its own icon, and it no longer leaves memory behind.</p><p><strong>Watching instead of typing (1.5.3).</strong> The living Bug no longer types the reboot code. Its screen stays blocked exactly as long as everyone else's, but shows a live list of every crashed player (typing, rebooted, failed) and the running reboot timer. After the result, every screen stays up for a random 0 to 8 extra seconds, a different value for each player, so the order in which players come back does not hint at the Bug. Clicks, votes and chat stay blocked during the result display too.</p>",
-            de: "<p>Der Bug bekommt einen Knopf <strong>CRASH</strong>, einmal pro Spiel. Er legt den Absturz für das nächste Meeting; niemand erfährt, wer es war. Ein paar Sekunden nach Beginn dieses Meetings zerreißt bei allen Lebenden der Bildschirm, drei Sekunden lang folgt ein Bluescreen, dann verlangt ein BIOS einen sechsstelligen Wiederherstellungscode, der flackert und kurz Zeichen vertauscht. Er muss rechtzeitig abgetippt werden (Buchstaben und Ziffern, Rücktaste löscht, ein falscher Code fängt von vorn an).</p><p>Wer es nicht schafft, stimmt in diesem Meeting <strong>Skip</strong>, sobald das Voting offen ist (außer er hat schon gestimmt); reden darf er weiter. Reicht die restliche Votingzeit nicht für den ganzen Ablauf, wartet der Absturz auf das nächste Meeting.</p><p><strong>Seit 1.5.2</strong> sieht der Absturz echt aus: Statt gleitender Streifen zerfällt der Meeting-Bildschirm Pixel für Pixel (Zeilen verrutschen, Pixel verschmieren zu langen Schlieren, Blöcke kaputter Pixel tauchen auf) und versinkt in Blau, bis der Bluescreen übernimmt. Die Meeting-Musik und jede andere Musik verstummen während Glitch und Bluescreen und kommen mit dem Neustart-Bildschirm zurück. Würden eine Entschärfung der Maniac-Bombe und der Absturz dasselbe Meeting treffen, läuft zuerst die Entschärfung, und der Absturz wandert ins nächste Meeting. Der Absturz hat ein eigenes Symbol und hinterlässt keinen Speicher mehr.</p><p><strong>Zuschauen statt tippen (1.5.3).</strong> Der lebende Bug tippt den Reboot-Code nicht mehr. Sein Bildschirm bleibt genauso lange gesperrt wie bei allen anderen, zeigt aber eine Live-Liste aller abgestürzten Spieler (tippt, neu gestartet, gescheitert) und den laufenden Reboot-Timer. Nach dem Ergebnis bleibt jeder Bildschirm zufällige 0 bis 8 Sekunden länger stehen, je Spieler ein eigener Wert. Aus der Reihenfolge der Rückkehr lässt sich so nicht auf den Bug schließen. Klicks, Votes und Chat bleiben auch während der Ergebnis-Anzeige gesperrt.</p>"
+            en: "<p>The Bug gets a <strong>CRASH</strong> button, usable once per game. It arms the next meeting; nobody learns who did it. A few seconds into that meeting the screen of every living player tears apart, a blue screen follows for three seconds, and then a BIOS asks for a six character recovery code that flickers and briefly swaps characters. Type it before the time runs out (letters and digits, Backspace deletes, a wrong code starts over).</p><p>Whoever does not make it votes <strong>Skip</strong> in that meeting as soon as the voting opens (unless they have voted already); talking is still allowed. If too little voting time is left for the whole show, the crash waits for the next meeting.</p><p><strong>Since 1.5.2</strong> the crash looks like a real one: instead of sliding strips the meeting screen corrupts pixel by pixel (rows slip, pixels smear into long streaks, blocks of broken pixels appear) and sinks into blue until the blue screen takes over. The meeting music and any other music go quiet during the glitch and the blue screen and come back with the reboot screen. If a Maniac bomb defuse and the crash would hit the same meeting, the defuse runs first and the crash moves to the next meeting. The crash has its own icon, and it no longer leaves memory behind.</p><p><strong>Watching instead of typing (1.5.3).</strong> The living Bug no longer types the reboot code. Its screen stays blocked too, but shows a live list of every crashed player (typing, rebooted, failed) and the running reboot timer. Clicks, votes and chat stay blocked during the result display too.</p><p><strong>Own reboot time for everyone (1.6.0).</strong> Each player gets the host's reboot time plus their own random 0 to 8 extra seconds, and the timer on screen shows exactly that, so failed reboots and their Skip votes no longer all arrive in the same moment. Typing the code early brings you back early: the screen closes about 2 seconds after your result. The Bug's watch screen runs on the same kind of random time, so it returns like a player who failed, and it still never owes a Skip vote.</p>",
+            de: "<p>Der Bug bekommt einen Knopf <strong>CRASH</strong>, einmal pro Spiel. Er legt den Absturz für das nächste Meeting; niemand erfährt, wer es war. Ein paar Sekunden nach Beginn dieses Meetings zerreißt bei allen Lebenden der Bildschirm, drei Sekunden lang folgt ein Bluescreen, dann verlangt ein BIOS einen sechsstelligen Wiederherstellungscode, der flackert und kurz Zeichen vertauscht. Er muss rechtzeitig abgetippt werden (Buchstaben und Ziffern, Rücktaste löscht, ein falscher Code fängt von vorn an).</p><p>Wer es nicht schafft, stimmt in diesem Meeting <strong>Skip</strong>, sobald das Voting offen ist (außer er hat schon gestimmt); reden darf er weiter. Reicht die restliche Votingzeit nicht für den ganzen Ablauf, wartet der Absturz auf das nächste Meeting.</p><p><strong>Seit 1.5.2</strong> sieht der Absturz echt aus: Statt gleitender Streifen zerfällt der Meeting-Bildschirm Pixel für Pixel (Zeilen verrutschen, Pixel verschmieren zu langen Schlieren, Blöcke kaputter Pixel tauchen auf) und versinkt in Blau, bis der Bluescreen übernimmt. Die Meeting-Musik und jede andere Musik verstummen während Glitch und Bluescreen und kommen mit dem Neustart-Bildschirm zurück. Würden eine Entschärfung der Maniac-Bombe und der Absturz dasselbe Meeting treffen, läuft zuerst die Entschärfung, und der Absturz wandert ins nächste Meeting. Der Absturz hat ein eigenes Symbol und hinterlässt keinen Speicher mehr.</p><p><strong>Zuschauen statt tippen (1.5.3).</strong> Der lebende Bug tippt den Reboot-Code nicht mehr. Sein Bildschirm ist trotzdem gesperrt, zeigt aber eine Live-Liste aller abgestürzten Spieler (tippt, neu gestartet, gescheitert) und den laufenden Reboot-Timer. Klicks, Votes und Chat bleiben auch während der Ergebnis-Anzeige gesperrt.</p><p><strong>Eigene Reboot-Zeit für alle (1.6.0).</strong> Jeder bekommt die Reboot-Zeit des Hosts plus eigene zufällige 0 bis 8 Sekunden, und der Timer auf dem Bildschirm zeigt genau diese Zeit. Gescheiterte Neustarts und ihre Skip-Stimmen kommen so nicht mehr alle im selben Moment. Wer den Code früh eintippt, ist früh zurück: Der Bildschirm schließt etwa 2 Sekunden nach dem eigenen Ergebnis. Der Zuschauer-Bildschirm des Bug läuft mit derselben Art Zufallszeit, er kommt also zurück wie ein gescheiterter Spieler, und eine Skip-Stimme schuldet er weiterhin nie.</p>"
           }
         },
         {
@@ -3060,13 +3271,13 @@ const UNKNOWNS = {
               ["Bug", "Off", "Spawn chance for the role."],
               ["Bug Minimum Players To Spawn", "6", "The role isn't assigned below this lobby size."],
               ["Bug System Crash", "On", "The Bug's CRASH button, once per game (1.5.1)."],
-              ["Bug Reboot Time", "10 s", "Time to type the reboot code (6 to 20 s)."]
+              ["Bug Reboot Time", "10 s", "Base time to type the reboot code (6 to 20 s). Each player gets 0 to 8 random seconds on top (1.6.0)."]
             ]),
             de: tbl(["Option", "Standard", "Funktion"], [
               ["Bug", "Off", "Spawn-Chance der Rolle."],
               ["Bug Minimum Players To Spawn", "6", "Die Rolle wird unter dieser Lobby-Größe nicht vergeben."],
               ["Bug System Crash", "On", "Der Knopf CRASH des Bug, einmal pro Spiel (1.5.1)."],
-              ["Bug Reboot Time", "10 s", "Zeit zum Abtippen des Neustart-Codes (6 bis 20 s)."]
+              ["Bug Reboot Time", "10 s", "Grundzeit zum Abtippen des Neustart-Codes (6 bis 20 s). Jeder Spieler bekommt zufällige 0 bis 8 Sekunden dazu (1.6.0)."]
             ])
           }
         }
@@ -4536,6 +4747,182 @@ const UNKNOWNS = {
       ]
     },
     {
+      id: "judge",
+      title: { en: "The Judge (Crewmate, 1.6.0)", de: "The Judge (Crewmate, 1.6.0)" },
+      intro: {
+        en: "Once per game the Judge can overrule a meeting and eject a player of their choice, no matter how the votes went.",
+        de: "Einmal pro Spiel kann der Judge ein Meeting überstimmen und einen Spieler seiner Wahl rauswerfen, egal wie abgestimmt wurde."
+      },
+      entries: [
+        {
+          id: "judge-overrule",
+          title: { en: "Overruling a meeting", de: "Ein Meeting überstimmen" },
+          summary: {
+            en: "Pick a player on the meeting screen (gavel icon, two clicks): voting ends at once and that player is ejected.",
+            de: "Spieler auf dem Meeting-Bildschirm wählen (Hammer-Symbol, zwei Klicks): Die Abstimmung endet sofort, und dieser Spieler fliegt raus."
+          },
+          body: {
+            en: "<p>The overrule unlocks after the set number of completed tasks (default 3, at most the Judge's own task count). Choosing a player with the gavel takes two clicks.</p><ul><li>The ejection is a normal meeting result: exile screen, Confirm Ejects, Jester, Lovers and the win check work as for any vote. It is not a kill, so shields and the Medic do not matter.</li><li>An overrule beats all votes, including Mayor, Tiebreaker and Swapper. A Swapper who already swapped in that meeting gets the swap back.</li><li>With two Judges the request that reaches the host first wins, the second Judge keeps their overrule.</li><li>A later role change (Mixer, Sidekick, Eraser) takes the office away.</li></ul><p>The Judge appears in the role draft, the Guesser and the help menu (F1).</p>",
+            de: "<p>Freigeschaltet wird das Überstimmen nach der eingestellten Zahl erledigter Tasks (Standard 3, höchstens die eigene Task-Zahl des Judge). Die Wahl mit dem Hammer braucht zwei Klicks.</p><ul><li>Der Rauswurf ist ein normales Meeting-Ergebnis: Rauswurf-Bildschirm, Confirm Ejects, Jester, Lovers und die Siegprüfung laufen wie bei jeder Abstimmung. Es ist kein Kill, Schilde und der Medic spielen also keine Rolle.</li><li>Das Überstimmen schlägt alle Stimmen, auch Mayor, Tiebreaker und Swapper. Ein Swapper, der in diesem Meeting schon getauscht hat, bekommt den Tausch zurück.</li><li>Bei zwei Judges gewinnt die Anfrage, die zuerst beim Host ankommt, der zweite Judge behält sein Recht.</li><li>Ein späterer Rollenwechsel (Mixer, Sidekick, Eraser) nimmt das Amt wieder.</li></ul><p>Der Judge steht im Role Draft, im Guesser und im Hilfemenü (F1).</p>"
+          }
+        },
+        {
+          id: "judge-options",
+          title: { en: "Options (Crewmate tab)", de: "Optionen (Crewmate-Tab)" },
+          summary: { en: "Spawn rate, number of Judges, tasks needed and the overrule mode.", de: "Spawnrate, Anzahl Judges, nötige Tasks und der Überstimm-Modus." },
+          body: {
+            en: tbl(["Option", "Default", "What it does"], [
+              ["Judge", "Off", "Spawn chance of the role."],
+              ["Judge Minimum Players To Spawn", "6", "Not assigned below this lobby size."],
+              ["Number Of Judges", "1", "1 to 3."],
+              ["Tasks Needed To Overrule", "3", "Completed tasks before the overrule unlocks (0 to 10)."],
+              ["Overrule Mode", "Always Eject", "Always Eject: the chosen player is always ejected. Evil Only: if the verdict hits neither an Impostor nor a killing neutral, the Judge is ejected instead."]
+            ]),
+            de: tbl(["Option", "Standard", "Funktion"], [
+              ["Judge", "Off", "Spawn-Chance der Rolle."],
+              ["Judge Minimum Players To Spawn", "6", "Wird unter dieser Lobby-Größe nicht vergeben."],
+              ["Number Of Judges", "1", "1 bis 3."],
+              ["Tasks Needed To Overrule", "3", "Erledigte Tasks, bis das Überstimmen frei ist (0 bis 10)."],
+              ["Overrule Mode", "Always Eject", "Always Eject: Der gewählte Spieler fliegt immer raus. Evil Only: Trifft das Urteil weder einen Impostor noch einen tötenden Neutralen, fliegt stattdessen der Judge."]
+            ])
+          }
+        }
+      ]
+    },
+    {
+      id: "bellringer",
+      title: { en: "The Bellringer (Crewmate, 1.6.0)", de: "The Bellringer (Crewmate, 1.6.0)" },
+      intro: {
+        en: "Hangs small bells around the map that only they can see. A kill near a bell makes it ring: it tells where, never who.",
+        de: "Hängt kleine Glocken auf die Karte, die nur er sieht. Ein Kill in ihrer Nähe lässt sie läuten: Sie verrät wo, nie wer."
+      },
+      entries: [
+        {
+          id: "bellringer-bells",
+          title: { en: "The bells", de: "Die Glocken" },
+          summary: {
+            en: "Up to three bells (BELL button, key F). A kill within range rings and breaks the bell and shows the room.",
+            de: "Bis zu drei Glocken (Knopf BELL, Taste F). Ein Kill in Reichweite lässt die Glocke läuten und zerbrechen und nennt den Raum."
+          },
+          body: {
+            en: "<p>If someone is killed within range of a bell, it rings and breaks: everyone (or only the Bellringer) hears it, reads \"The bell in &lt;room&gt; rang!\" and gets an arrow to the bell for a few seconds.</p><ul><li>Only the host checks kills against the bells. Bells outlive their owner.</li><li>What counts is the moment of the kill: a vanished or cleaned body still gives the place away.</li><li>Fake bodies, suicides, exiles and disconnects ring nothing.</li><li>A bell inside the Mistweaver's fog is muffled (option on the Mistweaver): it breaks, but only the Bellringer hears it quietly and nobody gets the arrow.</li></ul><p>The Bellringer appears in the role draft, the Guesser and the help menu (F1).</p>",
+            de: "<p>Wird jemand in Reichweite einer Glocke getötet, läutet sie und zerbricht: Alle (oder nur der Bellringer) hören es, lesen \"The bell in &lt;room&gt; rang!\" und bekommen für ein paar Sekunden einen Pfeil zur Glocke.</p><ul><li>Nur der Host gleicht Kills mit den Glocken ab. Glocken überleben ihren Besitzer.</li><li>Es zählt der Moment des Kills: Auch eine verschwundene oder weggeputzte Leiche verrät den Ort.</li><li>Falsche Leichen, Selbstmorde, Rauswürfe und Verbindungsabbrüche läuten nichts.</li><li>Eine Glocke im Nebel des Mistweaver ist gedämpft (Option beim Mistweaver): Sie zerbricht, aber nur der Bellringer hört sie leise, und niemand bekommt den Pfeil.</li></ul><p>Der Bellringer steht im Role Draft, im Guesser und im Hilfemenü (F1).</p>"
+          }
+        },
+        {
+          id: "bellringer-options",
+          title: { en: "Options (Crewmate tab)", de: "Optionen (Crewmate-Tab)" },
+          summary: { en: "Spawn rate, number and range of the bells, arrow time and who hears them.", de: "Spawnrate, Zahl und Reichweite der Glocken, Pfeildauer und wer sie hört." },
+          body: {
+            en: tbl(["Option", "Default", "What it does"], [
+              ["Bellringer", "Off", "Spawn chance of the role."],
+              ["Bellringer Minimum Players To Spawn", "6", "Not assigned below this lobby size."],
+              ["Number Of Bells", "3", "1 to 5."],
+              ["Bell Range", "3", "1.5 to 5."],
+              ["Bell Arrow Duration", "5 s", "2 to 10 s."],
+              ["Who Hears The Bell", "Everyone", "Everyone or Bellringer Only."]
+            ]),
+            de: tbl(["Option", "Standard", "Funktion"], [
+              ["Bellringer", "Off", "Spawn-Chance der Rolle."],
+              ["Bellringer Minimum Players To Spawn", "6", "Wird unter dieser Lobby-Größe nicht vergeben."],
+              ["Number Of Bells", "3", "1 bis 5."],
+              ["Bell Range", "3", "1,5 bis 5."],
+              ["Bell Arrow Duration", "5 s", "2 bis 10 s."],
+              ["Who Hears The Bell", "Everyone", "Everyone oder Bellringer Only."]
+            ])
+          }
+        }
+      ]
+    },
+    {
+      id: "mistweaver",
+      title: { en: "The Mistweaver (Impostor, 1.6.0)", de: "The Mistweaver (Impostor, 1.6.0)" },
+      intro: {
+        en: "Weaves a cloud of fog where they stand. Non-Impostors inside see only a fraction of their normal range.",
+        de: "Webt eine Nebelwolke dort, wo er steht. Nicht-Impostoren darin sehen nur einen Bruchteil ihrer normalen Sichtweite."
+      },
+      entries: [
+        {
+          id: "mistweaver-fog",
+          title: { en: "The fog", de: "Der Nebel" },
+          summary: {
+            en: "FOG button, key F: a local cloud that everyone sees from outside and that lifts after its duration or at a meeting.",
+            de: "Knopf FOG, Taste F: eine örtliche Wolke, die alle von außen sehen und die nach ihrer Dauer oder bei einem Meeting verzieht."
+          },
+          body: {
+            en: "<p>Everyone sees the cloud from outside. Non-Impostors inside see only part of their normal range (default 25 %), faded in and out softly. The fog lifts after its duration or when a meeting is called.</p><p>Unlike the lights sabotage it is a place on the map: you can walk out, or wait outside and watch who comes out. Full-vision roles nearby do not lift it. Bells of the Bellringer inside the fog are muffled.</p><p>The Mistweaver appears in the role draft, the Guesser and the help menu (F1).</p>",
+            de: "<p>Die Wolke sieht man von außen. Nicht-Impostoren darin sehen nur einen Teil ihrer normalen Sichtweite (Standard 25 %), weich ein- und ausgeblendet. Der Nebel verzieht nach seiner Dauer oder wenn ein Meeting einberufen wird.</p><p>Anders als die Licht-Sabotage ist er ein Ort auf der Karte: Man kann hinauslaufen oder draußen warten und sehen, wer herauskommt. Rollen mit voller Sicht in der Nähe heben ihn nicht auf. Glocken des Bellringer im Nebel sind gedämpft.</p><p>Der Mistweaver steht im Role Draft, im Guesser und im Hilfemenü (F1).</p>"
+          }
+        },
+        {
+          id: "mistweaver-options",
+          title: { en: "Options (Impostor tab)", de: "Optionen (Impostor-Tab)" },
+          summary: { en: "Spawn rate, cooldown, duration, size, vision inside and muffled bells.", de: "Spawnrate, Cooldown, Dauer, Größe, Sicht darin und gedämpfte Glocken." },
+          body: {
+            en: tbl(["Option", "Default", "What it does"], [
+              ["Mistweaver", "Off", "Spawn chance of the role."],
+              ["Mistweaver Minimum Players To Spawn", "6", "Not assigned below this lobby size."],
+              ["Fog Cooldown", "25 s", "10 to 60 s."],
+              ["Fog Duration", "15 s", "5 to 30 s."],
+              ["Fog Radius", "2.5", "1.5 to 4."],
+              ["Crew Vision In Fog (%)", "25", "10 to 60 %."],
+              ["Fog Muffles Bells", "On", "Bells inside the fog are only heard quietly by the Bellringer."]
+            ]),
+            de: tbl(["Option", "Standard", "Funktion"], [
+              ["Mistweaver", "Off", "Spawn-Chance der Rolle."],
+              ["Mistweaver Minimum Players To Spawn", "6", "Wird unter dieser Lobby-Größe nicht vergeben."],
+              ["Fog Cooldown", "25 s", "10 bis 60 s."],
+              ["Fog Duration", "15 s", "5 bis 30 s."],
+              ["Fog Radius", "2.5", "1,5 bis 4."],
+              ["Crew Vision In Fog (%)", "25", "10 bis 60 %."],
+              ["Fog Muffles Bells", "On", "Glocken im Nebel hört nur noch der Bellringer, leise."]
+            ])
+          }
+        }
+      ]
+    },
+    {
+      id: "muddy-boots",
+      title: { en: "Muddy Boots (Modifier, 1.6.0)", de: "Muddy Boots (Modifier, 1.6.0)" },
+      intro: {
+        en: "The carrier leaves brown boot prints that everyone can see for a few seconds.",
+        de: "Der Träger hinterlässt braune Stiefelabdrücke, die alle für ein paar Sekunden sehen."
+      },
+      entries: [
+        {
+          id: "muddy-boots-how",
+          title: { en: "How it works", de: "So funktioniert es" },
+          summary: {
+            en: "Walking leaves prints: a trail to follow or an alibi.",
+            de: "Beim Laufen bleiben Abdrücke: eine Spur zum Verfolgen oder ein Alibi."
+          },
+          body: {
+            en: "<p>Prints appear while the carrier walks and stay visible to everyone for a few seconds (default 6). For the crew a trail to follow or an alibi; an Impostor with muddy boots has to think about where the trail ends.</p><ul><li>No prints while standing, in a vent, while dead or invisible, or during a meeting. A meeting clears all prints.</li><li>They sit on the same layer as the Detective's footprints, so the shadow hides them outside your own sight.</li></ul><p>Muddy Boots has its own entry in the help menu (F1) and its own option color.</p>",
+            de: "<p>Abdrücke entstehen beim Laufen und bleiben für alle ein paar Sekunden sichtbar (Standard 6). Für die Crew eine Spur zum Verfolgen oder ein Alibi; ein Impostor mit Matschstiefeln muss überlegen, wo seine Spur endet.</p><ul><li>Keine Abdrücke im Stehen, im Vent, tot oder unsichtbar und im Meeting. Ein Meeting räumt alle Abdrücke weg.</li><li>Sie liegen auf derselben Ebene wie die Fußspuren des Detective, der Schatten verdeckt sie also außerhalb der eigenen Sicht.</li></ul><p>Muddy Boots hat einen eigenen Eintrag im Hilfemenü (F1) und eine eigene Optionsfarbe.</p>"
+          }
+        },
+        {
+          id: "muddy-boots-options",
+          title: { en: "Options (Modifier tab)", de: "Optionen (Modifier-Tab)" },
+          summary: { en: "Spawn rate, who can get it and how long the prints stay.", de: "Spawnrate, wer ihn bekommen kann und wie lange die Abdrücke bleiben." },
+          body: {
+            en: tbl(["Option", "Default", "What it does"], [
+              ["Muddy Boots", "Off", "Spawn chance of the modifier."],
+              ["Muddy Boots Minimum Players To Spawn", "4", "Not assigned below this lobby size."],
+              ["Muddy Boots Can Be", "Anyone", "Crew Only, Crew & Impostor or Anyone."],
+              ["Boot Prints Stay For (s)", "6", "2 to 15 s."]
+            ]),
+            de: tbl(["Option", "Standard", "Funktion"], [
+              ["Muddy Boots", "Off", "Spawn-Chance des Modifiers."],
+              ["Muddy Boots Minimum Players To Spawn", "4", "Wird unter dieser Lobby-Größe nicht vergeben."],
+              ["Muddy Boots Can Be", "Anyone", "Crew Only, Crew & Impostor oder Anyone."],
+              ["Boot Prints Stay For (s)", "6", "2 bis 15 s."]
+            ])
+          }
+        }
+      ]
+    },
+    {
       id: "uc-killcutscenes",
       title: { en: "Kill cutscenes", de: "Kill-Cutscenes" },
       intro: {
@@ -4781,21 +5168,21 @@ const UNKNOWNS = {
       id: "uc-roledraft",
       title: { en: "Role Draft support", de: "Role-Draft-Unterstützung" },
       intro: {
-        en: "All Unknown's Collection impostor roles plus the Collector and the Pelican are pickable in TOR's Role Draft — integrated entirely from the plugin without touching TOR's source.",
-        de: "Alle Unknown's-Collection-Impostor-Rollen plus der Collector und der Pelican sind in TORs Role Draft wählbar — komplett aus dem Plugin integriert, ohne TORs Quellcode anzufassen."
+        en: "All Unknown's Collection impostor roles plus the Collector, the Pelican and, since 1.6.0, the Judge and the Bellringer are pickable in TOR's Role Draft, integrated entirely from the plugin without touching TOR's source.",
+        de: "Alle Unknown's-Collection-Impostor-Rollen plus der Collector, der Pelican und seit 1.6.0 der Judge und der Bellringer sind in TORs Role Draft wählbar, komplett aus dem Plugin integriert, ohne TORs Quellcode anzufassen."
       },
       entries: [
         {
           id: "uc-roledraft-pick",
-          title: { en: "All impostor roles + Collector & Pelican draftable", de: "Alle Impostor-Rollen + Collector & Pelican draftbar" },
+          title: { en: "All impostor roles, Collector, Pelican, Judge & Bellringer draftable", de: "Alle Impostor-Rollen, Collector, Pelican, Judge & Bellringer draftbar" },
           badges: [{ en: "Draftable", de: "Draftbar" }],
           summary: {
-            en: "With Role Draft on, all ten Unknown's Collection impostor roles — Tesla, Saboteur, Silencer, Poisoner, Illusionist, Maniac, Shade, Manipulator, Werewolf and Auditor — plus the neutral Collector and Pelican appear as picks instead of being assigned by the usual random promotion.",
-            de: "Mit aktivem Role Draft erscheinen alle zehn Unknown's-Collection-Impostor-Rollen — Tesla, Saboteur, Silencer, Poisoner, Illusionist, Maniac, Shade, Manipulator, Werewolf und Auditor — plus die neutralen Collector und Pelican als Picks, statt über die übliche Zufalls-Beförderung vergeben zu werden."
+            en: "With Role Draft on, the Unknown's Collection impostor roles (Tesla, Saboteur, Silencer, Poisoner, Illusionist, Maniac, Shade, Manipulator, Werewolf, Auditor, Mistweaver and the others), the neutral Collector and Pelican and the crew roles Judge and Bellringer appear as picks instead of being assigned by the usual random promotion.",
+            de: "Mit aktivem Role Draft erscheinen die Impostor-Rollen von Unknown's Collection (Tesla, Saboteur, Silencer, Poisoner, Illusionist, Maniac, Shade, Manipulator, Werewolf, Auditor, Mistweaver und die übrigen), die neutralen Collector und Pelican und die Crew-Rollen Judge und Bellringer als Picks, statt über die übliche Zufalls-Beförderung vergeben zu werden."
           },
           body: {
-            en: "<p>When TOR's <strong>Role Draft</strong> is enabled, all enabled Unknown's Collection impostor roles — <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong> and <strong>The Auditor</strong> — plus the neutral <strong>Collector</strong> and <strong>Pelican</strong> become regular picks (max one each per game), and the random promotion is suppressed so the draft decides. The Poltergeist and the Hunter are deliberately not draftable — neither is a starting role. The integration lives entirely in the plugin via Harmony patches — TOR's source is untouched. (In the draft list the impostor buttons use the impostor red so the faction filter shows them; each role's own colour returns in-game.)</p>",
-            de: "<p>Ist TORs <strong>Role Draft</strong> aktiv, werden alle aktivierten Unknown's-Collection-Impostor-Rollen — <strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong> und <strong>The Auditor</strong> — plus die neutralen <strong>Collector</strong> und <strong>Pelican</strong> zu normalen Picks (max. je einer pro Spiel), und die Zufalls-Beförderung wird unterdrückt, damit der Draft entscheidet. Poltergeist und Hunter sind bewusst nicht draftbar — beides sind keine Startrollen. Die Integration liegt komplett im Plugin via Harmony-Patches — TORs Quellcode bleibt unangetastet. (In der Draft-Liste sind die Impostor-Buttons impostor-rot, damit der Fraktionsfilter sie zeigt; im Spiel kehrt die jeweilige Eigenfarbe zurück.)</p>"
+            en: "<p>When TOR's <strong>Role Draft</strong> is enabled, all enabled Unknown's Collection impostor roles (<strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Mistweaver</strong> and the others), the neutral <strong>Collector</strong> and <strong>Pelican</strong> and the crew roles <strong>The Judge</strong> and <strong>The Bellringer</strong> become regular picks, and the random promotion is suppressed so the draft decides. The Poltergeist and the Hunter are deliberately not draftable: neither is a starting role. The integration lives entirely in the plugin via Harmony patches, TOR's source is untouched. (In the draft list the impostor buttons use the impostor red so the faction filter shows them; each role's own colour returns in-game.)</p>",
+            de: "<p>Ist TORs <strong>Role Draft</strong> aktiv, werden alle aktivierten Unknown's-Collection-Impostor-Rollen (<strong>The Tesla</strong>, <strong>The Saboteur</strong>, <strong>The Silencer</strong>, <strong>The Poisoner</strong>, <strong>The Illusionist</strong>, <strong>The Maniac</strong>, <strong>The Shade</strong>, <strong>The Manipulator</strong>, <strong>The Werewolf</strong>, <strong>The Auditor</strong>, <strong>The Mistweaver</strong> und die übrigen), die neutralen <strong>Collector</strong> und <strong>Pelican</strong> und die Crew-Rollen <strong>The Judge</strong> und <strong>The Bellringer</strong> zu normalen Picks, und die Zufalls-Beförderung wird unterdrückt, damit der Draft entscheidet. Poltergeist und Hunter sind bewusst nicht draftbar: Beides sind keine Startrollen. Die Integration liegt komplett im Plugin via Harmony-Patches, TORs Quellcode bleibt unangetastet. (In der Draft-Liste sind die Impostor-Buttons impostor-rot, damit der Fraktionsfilter sie zeigt; im Spiel kehrt die jeweilige Eigenfarbe zurück.)</p>"
           }
         }
       ]
@@ -4814,6 +5201,18 @@ const UNKNOWNS = {
           body: {
             en: "<p>Until 1.3.3 every update brought the complete DLL again, with all button animations, hats, eject pictures and music, even when only one line of code had changed. These files now live in the public repository <a href='https://github.com/DaUnknown-0/UnknownsCollection-Assets'>UnknownsCollection-Assets</a> and are downloaded in the background, which makes the DLL 5.1 MB instead of 17.4 MB.</p><ul><li>On the first start after the update, about 12 MB are fetched once into <code>BepInEx/uc-assets</code>. Every file is checked against size and SHA-256; later updates of the mod only download files that really changed.</li><li>Moved out: the animated button icons, the hats (Virus, Billboard, Werewolf, Hunter), the Void eject scene, the music (werewolf form, pelican hunt, reactor) and twelve longer sounds such as the Tesla warning and the Collector win.</li><li>Kept inside the DLL: translations, buttons, icons, kill overlays and short sounds, so everything you need right at the start is there immediately.</li><li><strong>Without internet everything still works.</strong> Buttons show their still icon, hats use the copy that is already in <code>TheOtherHats</code>, the Void eject stays plain and the moved sounds are silent. As soon as the download arrives, even later in the session, the pictures appear. If the download keeps failing, the mod writes one warning to the log and stops trying for this session.</li><li>Old files in <code>BepInEx/uc-assets</code> that the current version does not know, files with a wrong checksum and half-finished downloads are deleted. Only that folder is touched.</li></ul>",
             de: "<p>Bis 1.3.3 brachte jedes Update die komplette DLL erneut, mit allen Knopf-Animationen, Hüten, Rauswurf-Bildern und Musik, selbst wenn sich nur eine Codezeile geändert hatte. Diese Dateien liegen jetzt im öffentlichen Repository <a href='https://github.com/DaUnknown-0/UnknownsCollection-Assets'>UnknownsCollection-Assets</a> und werden im Hintergrund geladen, wodurch die DLL 5,1 MB statt 17,4 MB groß ist.</p><ul><li>Beim ersten Start nach dem Update werden einmalig etwa 12 MB nach <code>BepInEx/uc-assets</code> geholt. Jede Datei wird gegen Größe und SHA-256 geprüft; spätere Updates der Mod laden nur Dateien, die sich wirklich geändert haben.</li><li>Ausgelagert: die animierten Knopf-Icons, die Hüte (Virus, Werbetafel, Werewolf, Hunter), die Rauswurfszene des Void, die Musik (Werwolf-Form, Pelikan-Jagd, Reaktor) und zwölf längere Sounds wie die Tesla-Warnung und der Collector-Sieg.</li><li>In der DLL geblieben: Übersetzungen, Knöpfe, Icons, Kill-Overlays und kurze Sounds, alles, was du gleich am Anfang brauchst, ist also sofort da.</li><li><strong>Ohne Internet funktioniert trotzdem alles.</strong> Knöpfe zeigen ihr Standbild, Hüte nutzen die Kopie, die schon in <code>TheOtherHats</code> liegt, der Void-Rauswurf bleibt schlicht und die ausgelagerten Sounds sind stumm. Sobald der Download eintrifft, auch später in der Sitzung, erscheinen die Bilder. Schlägt der Download dauerhaft fehl, schreibt die Mod eine Warnung ins Log und versucht es in dieser Sitzung nicht mehr.</li><li>Alte Dateien in <code>BepInEx/uc-assets</code>, die die aktuelle Version nicht kennt, Dateien mit falscher Prüfsumme und halbfertige Downloads werden gelöscht. Angefasst wird nur dieser Ordner.</li></ul>"
+          }
+        },
+        {
+          id: "uc-guest-defaults",
+          title: { en: "Guests start on default settings", de: "Gäste starten mit Standardwerten" },
+          summary: {
+            en: "Joining as a guest puts this mod's options on their defaults, then the host's values arrive.",
+            de: "Wer als Gast beitritt, hat die Optionen dieser Mod zuerst auf Standard, dann kommen die Werte des Hosts."
+          },
+          body: {
+            en: "<p>Since 1.6.0 a guest no longer plays with a value from their own config if the host never sent that option (mod missing on the host, an older version without it, a lost packet). Joining as a guest puts every option of Unknown's Collection on its default, in memory only: nothing is saved or sent, and the host's sync overwrites them as usual.</p><ul><li>Hosting your own lobby or freeplay reads your config again.</li><li>If you become host of the same online lobby through a host change, the current values stay.</li></ul>",
+            de: "<p>Seit 1.6.0 spielt ein Gast nicht mehr mit einem Wert aus der eigenen Config, wenn der Host diese Option nie geschickt hat (Mod beim Host nicht vorhanden, ältere Version ohne sie, verlorenes Paket). Der Beitritt als Gast setzt jede Option von Unknown's Collection auf ihren Standardwert, nur im Arbeitsspeicher: Nichts wird gespeichert oder gesendet, und der Abgleich des Hosts überschreibt die Werte wie gewohnt.</p><ul><li>Wer selbst eine Lobby hostet oder Freeplay startet, hat wieder die eigene Config.</li><li>Wird man in derselben Online-Lobby durch einen Host-Wechsel Host, bleiben die aktuellen Werte.</li></ul>"
           }
         },
         {
@@ -5176,7 +5575,7 @@ const ATLAS = {
   key: "atlas",
   name: "Unknown's Atlas",
   fullName: { en: "Unknown's Atlas: new maps for Among Us", de: "Unknown's Atlas: neue Karten für Among Us" },
-  version: "1.1.9",
+  version: "1.2.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsAtlas",
   download: "https://github.com/DaUnknown-0/UnknownsAtlas/releases",
@@ -5244,8 +5643,8 @@ const ATLAS = {
           badges: [{ en: "New in 1.1.7", de: "Neu in 1.1.7" }],
           summary: { en: "A research station inside a giant living beehive: wax halls, honey machinery, a rotating bridge over the honey well and, if the host wants, a second floor called the Crown.", de: "Eine Forschungsstation in einem riesigen, lebenden Bienenstock: Wachshallen, Honigmaschinen, eine Drehbrücke über dem Honigbrunnen und, wenn der Host will, eine zweite Etage namens Krone." },
           body: {
-            en: "<p>A beekeeping research station that has grown into a living hive: warm amber light through wax walls, honey running in channels, bees the size of a crewmate's head and, in the centre, the Honey Well. The ground floor measures 42 x 33 m with 14 rooms, 11 vents in four networks and 4 cameras. The emergency button is the Queen's bell in the Mead Hall.</p><ul><li><strong>Rooms:</strong> Mead Hall (spawn and meetings), Queen's Chamber, Jar Cellar, Keeper's Office, Bellows, Brood Nursery, Lamphouse, Wax Foundry, Guard Comb, Waggle Studio, West Press, East Press, Wasp Watch and Sun Compass, linked by corridors and connecting routes around the hive.</li><li><strong>One or two floors.</strong> With <em>Amberhive Floors</em> set to 2 Floors the <strong>Crown</strong> opens above the hive: Sun Deck, Royal Archive and Drone Dock, reached by three stair connections. A <strong>nectar chute</strong> takes you back down in one go, into the ring around the Honey Well. The ground floor is the same in both versions.</li><li><strong>Rotating bridge.</strong> The bridge over the honey lake turns every 22 seconds and connects north to south or west to east in turn. A warning comes 3 seconds before it moves, and nobody can cross while it turns. Bodies on the turning bridge are moved to the shore for everyone.</li><li><strong>Honey floods.</strong> From 40 seconds into the round, every 45 to 65 seconds honey runs into one of the corridors, after a warning. Whoever stands in it walks at 70 % speed until it seeps away about 10 seconds later.</li></ul>" + tbl(["Sabotage", "In the hive"], [["Reactor", "Hive Fever, in the Queen's Chamber"], ["Oxygen", "Stale Air, in the Bellows and the Keeper's Office"], ["Lights", "Glow Fade, in the Lamphouse"], ["Comms", "Dance Jam, in the Waggle Studio"], ["Doors", "Wax comb shutters that slide open and shut"]]) + tbl(["Option", "Default", "What it does"], [["Amberhive Floors (1729)", "1 Floor", "Host option (General tab): 1 Floor or 2 Floors (with the Crown). Without TOR: config <code>[Amberhive] Floors</code>."], ["Amberhive Pollen Trails (1730)", "Off", "Host option: golden pollen footprints behind the players (see Living maps). Without TOR: config <code>[Amberhive] PollenTrails</code>."]]) + "<p class='note'>Amberhive's large images and its intro come from the asset catalog and are downloaded on first use, so the DLL stays at about 3.5 MB.</p>",
-            de: "<p>Eine Imkerei-Forschungsstation, die in einen lebenden Bienenstock hineingewachsen ist: warmes Bernsteinlicht durch Wachswände, Honig in Rinnen, Bienen so groß wie ein Crewmate-Kopf und in der Mitte der Honigbrunnen (Honey Well). Das Erdgeschoss misst 42 x 33 m mit 14 Räumen, 11 Vents in vier Netzen und 4 Kameras. Der Notfallknopf ist die Glocke der Königin in der Mead Hall.</p><ul><li><strong>Räume:</strong> Mead Hall (Spawn und Meetings), Queen's Chamber, Jar Cellar, Keeper's Office, Bellows, Brood Nursery, Lamphouse, Wax Foundry, Guard Comb, Waggle Studio, West Press, East Press, Wasp Watch und Sun Compass, verbunden durch Gänge und Rundwege um den Stock.</li><li><strong>Eine oder zwei Etagen.</strong> Steht <em>Amberhive Floors</em> auf 2 Floors, öffnet sich über dem Stock die <strong>Krone</strong> (Crown): Sun Deck, Royal Archive und Drone Dock, erreichbar über drei Treppenverbindungen. Eine <strong>Nektarrutsche</strong> bringt dich in einem Zug zurück nach unten, in den Ring um den Honigbrunnen. Das Erdgeschoss ist in beiden Fassungen gleich.</li><li><strong>Drehbrücke.</strong> Die Brücke über dem Honigsee dreht sich alle 22 Sekunden und verbindet abwechselnd Nord mit Süd und West mit Ost. 3 Sekunden vorher kommt eine Warnung, und solange sie sich dreht, kommt niemand hinüber. Leichen auf der drehenden Brücke werden für alle ans Ufer gelegt.</li><li><strong>Honigfluten.</strong> Ab 40 Sekunden nach Rundenbeginn läuft alle 45 bis 65 Sekunden nach einer Warnung Honig in einen der Gänge. Wer darin steht, läuft mit 70 % Tempo, bis der Honig nach etwa 10 Sekunden versickert.</li></ul>" + tbl(["Sabotage", "Im Stock"], [["Reaktor", "Hive Fever, in der Queen's Chamber"], ["Sauerstoff", "Stale Air, in den Bellows und im Keeper's Office"], ["Licht", "Glow Fade, im Lamphouse"], ["Comms", "Dance Jam, im Waggle Studio"], ["Türen", "Wabenschotten, die auf- und zugleiten"]]) + tbl(["Option", "Standard", "Funktion"], [["Amberhive Floors (1729)", "1 Floor", "Host-Option (Reiter General): 1 Floor oder 2 Floors (mit der Krone). Ohne TOR: Config <code>[Amberhive] Floors</code>."], ["Amberhive Pollen Trails (1730)", "Off", "Host-Option: goldene Pollen-Fußspuren hinter den Spielern (siehe Lebendige Karten). Ohne TOR: Config <code>[Amberhive] PollenTrails</code>."]]) + "<p class='note'>Die großen Bilder von Amberhive und der Vorspann kommen aus dem Asset-Katalog und werden beim ersten Gebrauch geladen, die DLL bleibt also bei etwa 3,5 MB.</p>"
+            en: "<p>A beekeeping research station that has grown into a living hive: warm amber light through wax walls, honey running in channels, bees the size of a crewmate's head and, in the centre, the Honey Well. The ground floor measures 42 x 33 m with 14 rooms, 11 vents in four networks and 4 cameras. The emergency button is the Queen's bell in the Mead Hall.</p><ul><li><strong>Rooms:</strong> Mead Hall (spawn and meetings), Queen's Chamber, Jar Cellar, Keeper's Office, Bellows, Brood Nursery, Lamphouse, Wax Foundry, Guard Comb, Waggle Studio, West Press, East Press, Wasp Watch and Sun Compass, linked by corridors and connecting routes around the hive.</li><li><strong>One or two floors.</strong> With <em>Amberhive Floors</em> set to 2 Floors the <strong>Crown</strong> opens above the hive: Sun Deck, Royal Archive and Drone Dock, reached by three stair connections. A <strong>nectar chute</strong> takes you back down in one go, into the ring around the Honey Well. The ground floor is the same in both versions.</li><li><strong>Rotating bridge.</strong> The bridge over the honey lake turns every 22 seconds and connects north to south or west to east in turn. A warning comes 3 seconds before it moves, and nobody can cross while it turns. Bodies on the turning bridge are moved to the shore for everyone.</li><li><strong>Honey floods.</strong> From 40 seconds into the round, every 45 to 65 seconds honey runs into one of the corridors, after a warning. Whoever stands in it walks at 70 % speed until it seeps away about 10 seconds later.</li></ul>" + tbl(["Sabotage", "In the hive"], [["Reactor", "Hive Fever, in the Queen's Chamber"], ["Oxygen", "Stale Air, in the Bellows and the Keeper's Office"], ["Lights", "Glow Fade, in the Lamphouse"], ["Comms", "Dance Jam, in the Waggle Studio"], ["Doors", "Wax comb shutters that slide open and shut"]]) + tbl(["Option", "Default", "What it does"], [["Amberhive Floors (1729)", "1 Floor", "Host option (General tab): 1 Floor or 2 Floors (with the Crown). Without TOR: config <code>[Amberhive] Floors</code>."], ["Amberhive Pollen Trails (1730)", "Off", "Host option: golden pollen footprints behind the players (see Living maps). Without TOR: config <code>[Amberhive] PollenTrails</code>."]]) + "<p><strong>Own sabotage minigames (1.2.0).</strong> All four sabotages have them: keep the hose on the hot spots at both consoles (Hive Fever), type the fan signal into the keypad at both consoles (Stale Air), replace the faded jars (Glow Fade) and turn the hold knobs (Dance Jam).</p><p class='note'>Amberhive's large images and its intro come from the asset catalog and are downloaded on first use, so the DLL stays at about 3.5 MB.</p>",
+            de: "<p>Eine Imkerei-Forschungsstation, die in einen lebenden Bienenstock hineingewachsen ist: warmes Bernsteinlicht durch Wachswände, Honig in Rinnen, Bienen so groß wie ein Crewmate-Kopf und in der Mitte der Honigbrunnen (Honey Well). Das Erdgeschoss misst 42 x 33 m mit 14 Räumen, 11 Vents in vier Netzen und 4 Kameras. Der Notfallknopf ist die Glocke der Königin in der Mead Hall.</p><ul><li><strong>Räume:</strong> Mead Hall (Spawn und Meetings), Queen's Chamber, Jar Cellar, Keeper's Office, Bellows, Brood Nursery, Lamphouse, Wax Foundry, Guard Comb, Waggle Studio, West Press, East Press, Wasp Watch und Sun Compass, verbunden durch Gänge und Rundwege um den Stock.</li><li><strong>Eine oder zwei Etagen.</strong> Steht <em>Amberhive Floors</em> auf 2 Floors, öffnet sich über dem Stock die <strong>Krone</strong> (Crown): Sun Deck, Royal Archive und Drone Dock, erreichbar über drei Treppenverbindungen. Eine <strong>Nektarrutsche</strong> bringt dich in einem Zug zurück nach unten, in den Ring um den Honigbrunnen. Das Erdgeschoss ist in beiden Fassungen gleich.</li><li><strong>Drehbrücke.</strong> Die Brücke über dem Honigsee dreht sich alle 22 Sekunden und verbindet abwechselnd Nord mit Süd und West mit Ost. 3 Sekunden vorher kommt eine Warnung, und solange sie sich dreht, kommt niemand hinüber. Leichen auf der drehenden Brücke werden für alle ans Ufer gelegt.</li><li><strong>Honigfluten.</strong> Ab 40 Sekunden nach Rundenbeginn läuft alle 45 bis 65 Sekunden nach einer Warnung Honig in einen der Gänge. Wer darin steht, läuft mit 70 % Tempo, bis der Honig nach etwa 10 Sekunden versickert.</li></ul>" + tbl(["Sabotage", "Im Stock"], [["Reaktor", "Hive Fever, in der Queen's Chamber"], ["Sauerstoff", "Stale Air, in den Bellows und im Keeper's Office"], ["Licht", "Glow Fade, im Lamphouse"], ["Comms", "Dance Jam, im Waggle Studio"], ["Türen", "Wabenschotten, die auf- und zugleiten"]]) + tbl(["Option", "Standard", "Funktion"], [["Amberhive Floors (1729)", "1 Floor", "Host-Option (Reiter General): 1 Floor oder 2 Floors (mit der Krone). Ohne TOR: Config <code>[Amberhive] Floors</code>."], ["Amberhive Pollen Trails (1730)", "Off", "Host-Option: goldene Pollen-Fußspuren hinter den Spielern (siehe Lebendige Karten). Ohne TOR: Config <code>[Amberhive] PollenTrails</code>."]]) + "<p><strong>Eigene Sabotage-Minispiele (1.2.0).</strong> Alle vier Sabotagen haben eines: an beiden Konsolen den Schlauch auf den heißen Stellen halten (Hive Fever), an beiden Konsolen das Lüftersignal ins Tastenfeld tippen (Stale Air), die verblassten Gläser ersetzen (Glow Fade) und die Halte-Knöpfe drehen (Dance Jam).</p><p class='note'>Die großen Bilder von Amberhive und der Vorspann kommen aus dem Asset-Katalog und werden beim ersten Gebrauch geladen, die DLL bleibt also bei etwa 3,5 MB.</p>"
           }
         },
         {
@@ -5289,12 +5688,12 @@ const ATLAS = {
     {
       id: "tasks",
       title: { en: "Minigames", de: "Minispiele" },
-      intro: { en: "Every map task has its own minigame. Underneath it rides on one Skeld task, so task bar, TOR's task options and the crew task win stay exactly as in vanilla.", de: "Jede Karten-Aufgabe hat ein eigenes Minispiel. Darunter steckt jeweils eine Skeld-Aufgabe, deshalb bleiben Taskleiste, TORs Aufgaben-Optionen und der Crew-Aufgabensieg genau wie in Vanilla." },
+      intro: { en: "The Atlas maps bring their own tasks and minigames. Underneath each one rides on a task of the game (mostly a Skeld task, the signature tasks on an Airship task), so task bar, TOR's task options and the crew task win stay exactly as in vanilla.", de: "Die Atlas-Karten bringen eigene Aufgaben und Minispiele mit. Darunter steckt jeweils eine Aufgabe des Spiels (meist eine Skeld-Aufgabe, bei den Signatur-Aufgaben eine Airship-Aufgabe), deshalb bleiben Taskleiste, TORs Aufgaben-Optionen und der Crew-Aufgabensieg genau wie in Vanilla." },
       entries: [
         {
           id: "tasks-museum",
           title: { en: "Museum tasks", de: "Aufgaben im Museum" },
-          summary: { en: "17 minigames from the till to the tomb lock. Authenticity X-Ray stays the vanilla scan, because others watch it.", de: "17 Minispiele von der Kasse bis zum Grabschloss. Der Echtheits-Röntgenscan bleibt der Vanilla-Scan, weil andere zusehen." },
+          summary: { en: "17 minigames from the till to the tomb lock, plus two signature tasks (1.2.0). Authenticity X-Ray stays the vanilla scan, because others watch it.", de: "17 Minispiele von der Kasse bis zum Grabschloss, dazu zwei Signatur-Aufgaben (1.2.0). Der Echtheits-Röntgenscan bleibt der Vanilla-Scan, weil andere zusehen." },
           body: {
             en: tbl(["Task", "What you do"], [
               ["Repair Showcase Lighting", "Turn light-guide tiles until all three showcase spots glow; new solvable layout each step."],
@@ -5337,7 +5736,7 @@ const ATLAS = {
         {
           id: "tasks-forest",
           title: { en: "Forest tasks", de: "Aufgaben im Wald" },
-          summary: { en: "17 minigames from the time card to the wildlife census. Tick Check stays the vanilla scan.", de: "17 Minispiele von der Stempelkarte bis zur Wildzählung. Der Zeckencheck bleibt der Vanilla-Scan." },
+          summary: { en: "17 minigames from the time card to the wildlife census, plus two signature tasks (1.2.0). Tick Check stays the vanilla scan.", de: "17 Minispiele von der Stempelkarte bis zur Wildzählung, dazu zwei Signatur-Aufgaben (1.2.0). Der Zeckencheck bleibt der Vanilla-Scan." },
           body: {
             en: tbl(["Task", "What you do"], [
               ["Splice Field Cable", "Connect three wires to the matching clamps and screw them tight."],
@@ -5374,7 +5773,7 @@ const ATLAS = {
         {
           id: "tasks-carnival",
           title: { en: "Carnival tasks", de: "Aufgaben im Park" },
-          summary: { en: "15 minigames from the light strings to the coaster brakes. Height Check stays the vanilla scan.", de: "15 Minispiele von den Lichterketten bis zu den Achterbahnbremsen. Der Größencheck bleibt der Vanilla-Scan." },
+          summary: { en: "15 minigames from the light strings to the coaster brakes, plus two signature tasks (1.2.0). Height Check stays the vanilla scan.", de: "15 Minispiele von den Lichterketten bis zu den Achterbahnbremsen, dazu zwei Signatur-Aufgaben (1.2.0). Der Größencheck bleibt der Vanilla-Scan." },
           body: {
             en: tbl(["Task", "What you do"], [
               ["Fix the Light Strings", "Connect the wires of the light strings to their clamps."],
@@ -5420,7 +5819,7 @@ const ATLAS = {
         {
           id: "tasks-train",
           title: { en: "Train tasks", de: "Aufgaben im Zug" },
-          summary: { en: "17 tasks with train names, each riding on one Skeld task.", de: "17 Aufgaben mit Zug-Namen, jede sitzt auf einer Skeld-Aufgabe." },
+          summary: { en: "17 tasks with train names, plus two signature tasks. Since 1.2.0 16 of them and both the lights and comms sabotage are own minigames.", de: "17 Aufgaben mit Zug-Namen, dazu zwei Signatur-Aufgaben. Seit 1.2.0 sind 16 davon sowie die Licht- und die Comms-Sabotage eigene Minispiele." },
           body: {
             en: "<p>The tasks of the Polaris Express carry train names. Each one rides on one Skeld task, so task bar, TOR's task options and the crew task win stay as in vanilla.</p>" + tbl(["Skeld task", "On the train"], [
               ["Fix Wiring", "Repair the Lamp Wiring"],
@@ -5435,12 +5834,12 @@ const ATLAS = {
               ["Upload Data", "Send a Telegram"],
               ["Align Engine Output", "Balance the Steam Engine"],
               ["Clear Asteroids", "Clear the Line"],
-              ["Empty Garbage", "Empty the Ash Pan"],
+              ["Empty Garbage", "Empty the Dining Car Bins"],
               ["Fuel Engines", "Shovel Coal"],
               ["Inspect Sample", "Taste Test"],
               ["Start Reactor", "Fire Up the Boiler"],
               ["Submit Scan", "Ticket Inspection"]
-            ]),
+            ]) + "<p><strong>Own minigames (1.2.0).</strong> Every task in the table except Ticket Inspection has its own minigame, 16 in all (new with this version: Plot the Route, Clean the Stove Hood, Aim the Headlamp, Send a Telegram and Clear the Line). Blown Dynamo and Telegraph Down have own minigames too.</p>",
             de: "<p>Die Aufgaben im Polaris Express tragen Zug-Namen. Jede sitzt auf einer Skeld-Aufgabe, deshalb bleiben Taskleiste, TORs Aufgaben-Optionen und der Crew-Aufgabensieg wie in Vanilla.</p>" + tbl(["Skeld-Aufgabe", "Im Zug"], [
               ["Fix Wiring", "Repair the Lamp Wiring"],
               ["Swipe Card", "Stamp the Mail Pass"],
@@ -5454,12 +5853,12 @@ const ATLAS = {
               ["Upload Data", "Send a Telegram"],
               ["Align Engine Output", "Balance the Steam Engine"],
               ["Clear Asteroids", "Clear the Line"],
-              ["Empty Garbage", "Empty the Ash Pan"],
+              ["Empty Garbage", "Empty the Dining Car Bins"],
               ["Fuel Engines", "Shovel Coal"],
               ["Inspect Sample", "Taste Test"],
               ["Start Reactor", "Fire Up the Boiler"],
               ["Submit Scan", "Ticket Inspection"]
-            ])
+            ]) + "<p><strong>Eigene Minispiele (1.2.0).</strong> Jede Aufgabe der Tabelle außer Ticket Inspection hat ein eigenes Minispiel, insgesamt 16 (neu mit dieser Version: Plot the Route, Clean the Stove Hood, Aim the Headlamp, Send a Telegram und Clear the Line). Auch Blown Dynamo und Telegraph Down haben eigene Minispiele.</p>"
           }
         },
         {
@@ -5485,33 +5884,104 @@ const ATLAS = {
           title: { en: "Task guard: nobody misses tasks", de: "Aufgaben-Wächter: niemandem fehlen Aufgaben" },
           summary: { en: "Every client numbers the tasks like the host, the task list is held back until the map is built, and the client checks it against the host.", de: "Jeder Client nummeriert die Aufgaben wie der Host, die Aufgabenliste wird zurückgehalten, bis die Karte gebaut ist, und der Client gleicht sie mit dem Host ab." },
           body: {
-            en: "<p><strong>Same numbers as the host (1.1.5):</strong> Among Us numbers all tasks of a map once more when the host starts the round, but only on the host. On Atlas maps the borrowed tasks and the removed ones (a map of another plugin can drop tasks such as Clear Asteroids and Align Engine Output) made a guest's numbers differ from the host's. A task the host handed out then meant a different task or none at all for the guest, and the game stopped loading the rest of the list: the guest got only part of their tasks and the task bar could never fill up. This was the real cause of the missing tasks. Every client now numbers the tasks exactly like the host right after the map is built.</p><p>Atlas builds the map when the ship starts and only then adds the tasks borrowed from other maps. When a guest received the ship and the task list in the same network packet, the game could create the tasks before the map was built, miss a borrowed task and silently stop. Guests then had only 2 or 3 of their 8 tasks: the missing ones were not in the list, had no marker on the map and their consoles did nothing. The task list is now held back until the map is built and then applied unchanged.</p><p>Three safety nets sit on top. They run only on Atlas maps, at the earliest 3 seconds after the map is built, and never for impostors (fake tasks, and roles that remove tasks on purpose such as the Unknown's Collection Auditor, are left alone):</p><ul><li><strong>Your own tasks:</strong> every two seconds your client compares the task list the host assigned with the tasks it actually has and rebuilds any that are missing, exactly like the game would. Finished tasks stay finished.</li><li><strong>Check with the host:</strong> a guest asks the host for the task list 4 seconds after the map is built and every 30 seconds after that. Entries missing on the guest are added, so the task bar and the \"tasks done\" count match the host. Differences in progress are only logged, never changed. Only an answer from the host counts; a host without 1.1.2 does not answer, and everything stays as before.</li><li><strong>Other players:</strong> the guard looks at every player, not only at yourself. When a task object of a player is missing on your side, the game ignores their \"task completed\" messages; missing task objects are rebuilt the same way the game builds them (completed tasks stay completed). For other players this only happens when their list is partly there; an empty list is only logged.</li></ul><p><strong>Tasks spread out, one look for all minigames (1.1.9).</strong> On Museum, Forest, Carnival, Polaris Express and Amberhive, consoles moved from overfull rooms into rooms with little to do, and the task list names the room a station really stands in, also for tasks with several stations. Every own minigame now has a title plaque, step dots, a progress bar, a green stamp when a step is done and a short shake with a buzz on a mistake. Polaris Express runs 11 tasks as own minigames, Amberhive 9. The 12 stations of the 7 crises on the vanilla maps have own minigames instead of a lever or a crank, with visible effects during the crisis.</p>",
-            de: "<p><strong>Dieselben Nummern wie beim Host (1.1.5):</strong> Among Us nummeriert alle Aufgaben einer Karte beim Rundenstart noch einmal neu, aber nur beim Host. Auf Atlas-Karten wichen die Nummern der Gäste dadurch ab, wegen der geliehenen und der entfernten Aufgaben (eine Karte eines anderen Plugins kann Aufgaben wie Clear Asteroids und Align Engine Output streichen). Eine Aufgabe, die der Host vergab, war beim Gast dann eine andere oder gar keine, und das Spiel lud den Rest der Liste nicht mehr: der Gast bekam nur einen Teil seiner Aufgaben, und die Aufgabenleiste wurde nie voll. Das war die eigentliche Ursache der fehlenden Aufgaben. Jeder Client nummeriert die Aufgaben jetzt direkt nach dem Kartenbau genau wie der Host.</p><p>Atlas baut die Karte, wenn das Schiff startet, und fügt erst danach die Aufgaben hinzu, die von anderen Karten geliehen sind. Bekam ein Gast das Schiff und die Aufgabenliste im selben Netzwerkpaket, konnte das Spiel die Aufgaben vor dem Bau der Karte erzeugen, eine geliehene Aufgabe nicht finden und still abbrechen. Gästen blieben dann nur 2 oder 3 ihrer 8 Aufgaben: Die fehlenden standen nicht in der Liste, hatten keine Markierung auf der Karte und ihre Konsolen taten nichts. Die Aufgabenliste wird jetzt zurückgehalten, bis die Karte gebaut ist, und dann unverändert angewendet.</p><p>Dazu kommen drei Sicherheitsnetze. Sie laufen nur auf Atlas-Karten, frühestens 3 Sekunden nach dem Kartenbau und nie für Impostor (Fake-Aufgaben und Rollen, die Aufgaben absichtlich entfernen, etwa der Auditor aus Unknown's Collection, bleiben unberührt):</p><ul><li><strong>Deine eigenen Aufgaben:</strong> Alle zwei Sekunden vergleicht dein Client die vom Host zugewiesene Aufgabenliste mit den Aufgaben, die er tatsächlich hat, und baut fehlende genau so nach, wie es das Spiel täte. Erledigte Aufgaben bleiben erledigt.</li><li><strong>Abgleich mit dem Host:</strong> Ein Gast fragt den Host 4 Sekunden nach dem Kartenbau und danach alle 30 Sekunden nach der Aufgabenliste. Beim Gast fehlende Einträge werden ergänzt, sodass Aufgabenleiste und \"Aufgaben erledigt\"-Zähler zum Host passen. Unterschiede im Fortschritt werden nur protokolliert, nie geändert. Es zählt nur eine Antwort des Hosts; ein Host ohne 1.1.2 antwortet nicht, und alles bleibt wie zuvor.</li><li><strong>Andere Spieler:</strong> Der Wächter schaut auf jeden Spieler, nicht nur auf dich selbst. Fehlt bei dir das Aufgabenobjekt eines Spielers, ignoriert das Spiel dessen \"Aufgabe erledigt\"-Meldungen; fehlende Aufgabenobjekte werden so nachgebaut, wie das Spiel sie baut (erledigte bleiben erledigt). Bei anderen Spielern passiert das nur, wenn ihre Liste teilweise da ist; eine leere Liste wird nur protokolliert.</li></ul><p><strong>Aufgaben verteilt, ein Aussehen für alle Minispiele (1.1.9).</strong> In Museum, Wald, Park, Polaris Express und Amberhive sind Konsolen aus überfüllten Räumen in Räume mit wenig Aufgaben umgezogen, und die Aufgabenliste nennt den Raum, in dem eine Station wirklich steht, auch bei Aufgaben mit mehreren Stationen. Jedes eigene Minispiel hat jetzt ein Titelschild, Schrittpunkte, eine Fortschrittsleiste, einen grünen Stempel beim Abschluss eines Schritts und ein kurzes Wackeln mit Summer bei einem Fehler. Polaris Express spielt 11 Aufgaben als eigene Minispiele, Amberhive 9. Die 12 Stationen der 7 Krisen auf den Vanilla-Karten haben eigene Minispiele statt Hebel oder Kurbel, mit sichtbaren Effekten während der Krise.</p>"
+            en: "<p><strong>Same numbers as the host (1.1.5):</strong> Among Us numbers all tasks of a map once more when the host starts the round, but only on the host. On Atlas maps the borrowed tasks and the removed ones (a map of another plugin can drop tasks such as Clear Asteroids and Align Engine Output) made a guest's numbers differ from the host's. A task the host handed out then meant a different task or none at all for the guest, and the game stopped loading the rest of the list: the guest got only part of their tasks and the task bar could never fill up. This was the real cause of the missing tasks. Every client now numbers the tasks exactly like the host right after the map is built.</p><p>Atlas builds the map when the ship starts and only then adds the tasks borrowed from other maps. When a guest received the ship and the task list in the same network packet, the game could create the tasks before the map was built, miss a borrowed task and silently stop. Guests then had only 2 or 3 of their 8 tasks: the missing ones were not in the list, had no marker on the map and their consoles did nothing. The task list is now held back until the map is built and then applied unchanged.</p><p>Three safety nets sit on top. They run only on Atlas maps, at the earliest 3 seconds after the map is built, and never for impostors (fake tasks, and roles that remove tasks on purpose such as the Unknown's Collection Auditor, are left alone):</p><ul><li><strong>Your own tasks:</strong> every two seconds your client compares the task list the host assigned with the tasks it actually has and rebuilds any that are missing, exactly like the game would. Finished tasks stay finished.</li><li><strong>Check with the host:</strong> a guest asks the host for the task list 4 seconds after the map is built and every 30 seconds after that. Entries missing on the guest are added, so the task bar and the \"tasks done\" count match the host. Differences in progress are only logged, never changed. Only an answer from the host counts; a host without 1.1.2 does not answer, and everything stays as before.</li><li><strong>Other players:</strong> the guard looks at every player, not only at yourself. When a task object of a player is missing on your side, the game ignores their \"task completed\" messages; missing task objects are rebuilt the same way the game builds them (completed tasks stay completed). For other players this only happens when their list is partly there; an empty list is only logged.</li></ul><p><strong>Tasks spread out, one look for all minigames (1.1.9).</strong> On Museum, Forest, Carnival, Polaris Express and Amberhive, consoles moved from overfull rooms into rooms with little to do, and the task list names the room a station really stands in, also for tasks with several stations. Every own minigame now has a title plaque, step dots, a progress bar, a green stamp when a step is done and a short shake with a buzz on a mistake. At that point Polaris Express ran 11 tasks as own minigames and Amberhive 9 (more since 1.2.0, see the train and Amberhive entries). The 12 stations of the 7 crises on the vanilla maps have own minigames instead of a lever or a crank, with visible effects during the crisis.</p>",
+            de: "<p><strong>Dieselben Nummern wie beim Host (1.1.5):</strong> Among Us nummeriert alle Aufgaben einer Karte beim Rundenstart noch einmal neu, aber nur beim Host. Auf Atlas-Karten wichen die Nummern der Gäste dadurch ab, wegen der geliehenen und der entfernten Aufgaben (eine Karte eines anderen Plugins kann Aufgaben wie Clear Asteroids und Align Engine Output streichen). Eine Aufgabe, die der Host vergab, war beim Gast dann eine andere oder gar keine, und das Spiel lud den Rest der Liste nicht mehr: der Gast bekam nur einen Teil seiner Aufgaben, und die Aufgabenleiste wurde nie voll. Das war die eigentliche Ursache der fehlenden Aufgaben. Jeder Client nummeriert die Aufgaben jetzt direkt nach dem Kartenbau genau wie der Host.</p><p>Atlas baut die Karte, wenn das Schiff startet, und fügt erst danach die Aufgaben hinzu, die von anderen Karten geliehen sind. Bekam ein Gast das Schiff und die Aufgabenliste im selben Netzwerkpaket, konnte das Spiel die Aufgaben vor dem Bau der Karte erzeugen, eine geliehene Aufgabe nicht finden und still abbrechen. Gästen blieben dann nur 2 oder 3 ihrer 8 Aufgaben: Die fehlenden standen nicht in der Liste, hatten keine Markierung auf der Karte und ihre Konsolen taten nichts. Die Aufgabenliste wird jetzt zurückgehalten, bis die Karte gebaut ist, und dann unverändert angewendet.</p><p>Dazu kommen drei Sicherheitsnetze. Sie laufen nur auf Atlas-Karten, frühestens 3 Sekunden nach dem Kartenbau und nie für Impostor (Fake-Aufgaben und Rollen, die Aufgaben absichtlich entfernen, etwa der Auditor aus Unknown's Collection, bleiben unberührt):</p><ul><li><strong>Deine eigenen Aufgaben:</strong> Alle zwei Sekunden vergleicht dein Client die vom Host zugewiesene Aufgabenliste mit den Aufgaben, die er tatsächlich hat, und baut fehlende genau so nach, wie es das Spiel täte. Erledigte Aufgaben bleiben erledigt.</li><li><strong>Abgleich mit dem Host:</strong> Ein Gast fragt den Host 4 Sekunden nach dem Kartenbau und danach alle 30 Sekunden nach der Aufgabenliste. Beim Gast fehlende Einträge werden ergänzt, sodass Aufgabenleiste und \"Aufgaben erledigt\"-Zähler zum Host passen. Unterschiede im Fortschritt werden nur protokolliert, nie geändert. Es zählt nur eine Antwort des Hosts; ein Host ohne 1.1.2 antwortet nicht, und alles bleibt wie zuvor.</li><li><strong>Andere Spieler:</strong> Der Wächter schaut auf jeden Spieler, nicht nur auf dich selbst. Fehlt bei dir das Aufgabenobjekt eines Spielers, ignoriert das Spiel dessen \"Aufgabe erledigt\"-Meldungen; fehlende Aufgabenobjekte werden so nachgebaut, wie das Spiel sie baut (erledigte bleiben erledigt). Bei anderen Spielern passiert das nur, wenn ihre Liste teilweise da ist; eine leere Liste wird nur protokolliert.</li></ul><p><strong>Aufgaben verteilt, ein Aussehen für alle Minispiele (1.1.9).</strong> In Museum, Wald, Park, Polaris Express und Amberhive sind Konsolen aus überfüllten Räumen in Räume mit wenig Aufgaben umgezogen, und die Aufgabenliste nennt den Raum, in dem eine Station wirklich steht, auch bei Aufgaben mit mehreren Stationen. Jedes eigene Minispiel hat jetzt ein Titelschild, Schrittpunkte, eine Fortschrittsleiste, einen grünen Stempel beim Abschluss eines Schritts und ein kurzes Wackeln mit Summer bei einem Fehler. Damals spielte der Polaris Express 11 Aufgaben als eigene Minispiele und Amberhive 9 (seit 1.2.0 mehr, siehe die Einträge zum Zug und zu Amberhive). Die 12 Stationen der 7 Krisen auf den Vanilla-Karten haben eigene Minispiele statt Hebel oder Kurbel, mit sichtbaren Effekten während der Krise.</p>"
           }
         },
         {
           id: "tasks-amberhive",
           title: { en: "Amberhive tasks", de: "Aufgaben in Amberhive" },
-          summary: { en: "The Skeld minigames under hive names; with two floors the Crown adds six Airship minigames.", de: "Die Skeld-Minispiele unter Bienenstock-Namen; mit zwei Etagen bringt die Krone sechs Airship-Minispiele dazu." },
+          summary: { en: "16 tasks and all four sabotages as own minigames (since 1.2.0); with two floors the Crown adds six Airship minigames.", de: "16 Aufgaben und alle vier Sabotagen als eigene Minispiele (seit 1.2.0); mit zwei Etagen bringt die Krone sechs Airship-Minispiele dazu." },
           body: {
-            en: "<p>Amberhive is the one Atlas map that keeps the game's own minigames: every task is the Skeld minigame (in the Crown the Airship minigame) under a name of the hive.</p>" + tbl(["Task", "Underneath"], [
-              ["Rethread the Comb Wires", "Fix Wiring"], ["Stamp the Keeper's Log", "Swipe Card"], ["Tune the Glow Jars", "Calibrate Distributor"], ["Plot the Forage Route", "Chart Course"],
-              ["Brush the Bellows Filter", "Clean O2 Filter"], ["Route the Nectar Flow", "Divert Power"], ["Seal the Wax Plates", "Prime Shields"], ["Align the Sun Compass", "Stabilize Steering"],
-              ["Open the Royal Cells", "Unlock Manifolds"], ["Copy the Dance Notes", "Upload Data"], ["Set the Press Screw", "Align Engine Output"], ["Shoo the Wasps", "Clear Asteroids"],
-              ["Empty the Wax Scraps", "Empty Garbage"], ["Clear the Wax Chute", "Empty Chute"], ["Fill the Nectar Tanks", "Fuel Engines"], ["Taste the Honey", "Inspect Sample"],
-              ["Warm the Queen's Comb", "Start Reactor"], ["Visit the Nursery", "Submit Scan"],
-              ["Open the Royal Vault, Polish the Royal Amber", "Crown only: Unlock Safe, Polish Ruby (Airship)"], ["Water the Sunflowers, Refill the Dew Basin", "Crown only: Fix Shower, Clean Toilet (Airship)"],
-              ["Rack the Drone Stingers, Pack the Pollen Lunch", "Crown only: Put Away Pistols, Make Burger (Airship)"]
+            en: "<p>Amberhive has its own minigames in hive dress: 16 tasks and, on top, all four sabotages, on both sizes (20 in all; in 1.1.9 it was 9). Clear the Wax Chute, Visit the Nursery and the six tasks of the Crown keep the minigames of the game.</p>" + tbl(["Task", "Underneath", "What you do"], [
+              ["Rethread the Comb Wires", "Fix Wiring", "Connect the wires to their clamps and screw them tight."],
+              ["Stamp the Keeper's Log", "Swipe Card", "Take your log and stamp it exactly on the full hour."],
+              ["Tune the Glow Jars", "Calibrate Distributor", "Keep three drifting gauges (warmth, honey, glow) in the green band."],
+              ["Plot the Forage Route", "Chart Course", "Drag the marker along the forage route through every flag."],
+              ["Brush the Bellows Filter", "Clean O2 Filter", "Wipe the filter clean."],
+              ["Route the Nectar Flow", "Divert Power", "Plug the line into the target socket, then flip the switch."],
+              ["Light the Wax Candles", "Prime Shields", "Strike a match and light four candles before a draft blows it out."],
+              ["Align the Sun Compass", "Stabilize Steering", "Pan the binoculars across the meadow to the sun and focus."],
+              ["Open the Royal Cells", "Unlock Manifolds", "Press the symbols in the order of the legend."],
+              ["Copy the Dance Notes", "Upload Data", "Find the picture of the waggle dance, then insert the wax tablet."],
+              ["Run the Honey Press", "Align Engine Output", "Hold the press screw, then the spinner, in the green band."],
+              ["Shoo the Wasps", "Clear Asteroids", "Catch the wasps."],
+              ["Sort the Keeper's Trash", "Empty Garbage", "Sort the waste, then hold the lever."],
+              ["Fill the Nectar Tanks", "Fuel Engines", "Fill the can to the line and pour it in, station by station."],
+              ["Taste the Honey", "Inspect Sample", "Start the 60-second analysis, come back, pick the anomaly."],
+              ["Warm the Queen's Comb", "Start Reactor", "Pump in a steady rhythm."],
+              ["Clear the Wax Chute", "Empty Chute", "Minigame of the game."], ["Visit the Nursery", "Submit Scan", "The vanilla scan."],
+              ["Open the Royal Vault, Polish the Royal Amber", "Unlock Safe, Polish Ruby (Airship)", "Crown only, Airship minigames."], ["Water the Sunflowers, Refill the Dew Basin", "Fix Shower, Clean Toilet (Airship)", "Crown only, Airship minigames."], ["Rack the Drone Stingers, Pack the Pollen Lunch", "Put Away Pistols, Make Burger (Airship)", "Crown only, Airship minigames."]
             ]),
-            de: "<p>Amberhive ist die eine Atlas-Karte, die die Minispiele des Spiels behält: Jede Aufgabe ist das Skeld-Minispiel (in der Krone das Airship-Minispiel) unter einem Namen aus dem Stock.</p>" + tbl(["Aufgabe", "Darunter"], [
-              ["Rethread the Comb Wires", "Fix Wiring"], ["Stamp the Keeper's Log", "Swipe Card"], ["Tune the Glow Jars", "Calibrate Distributor"], ["Plot the Forage Route", "Chart Course"],
-              ["Brush the Bellows Filter", "Clean O2 Filter"], ["Route the Nectar Flow", "Divert Power"], ["Seal the Wax Plates", "Prime Shields"], ["Align the Sun Compass", "Stabilize Steering"],
-              ["Open the Royal Cells", "Unlock Manifolds"], ["Copy the Dance Notes", "Upload Data"], ["Set the Press Screw", "Align Engine Output"], ["Shoo the Wasps", "Clear Asteroids"],
-              ["Empty the Wax Scraps", "Empty Garbage"], ["Clear the Wax Chute", "Empty Chute"], ["Fill the Nectar Tanks", "Fuel Engines"], ["Taste the Honey", "Inspect Sample"],
-              ["Warm the Queen's Comb", "Start Reactor"], ["Visit the Nursery", "Submit Scan"],
-              ["Open the Royal Vault, Polish the Royal Amber", "Nur Krone: Unlock Safe, Polish Ruby (Airship)"], ["Water the Sunflowers, Refill the Dew Basin", "Nur Krone: Fix Shower, Clean Toilet (Airship)"],
-              ["Rack the Drone Stingers, Pack the Pollen Lunch", "Nur Krone: Put Away Pistols, Make Burger (Airship)"]
+            de: "<p>Amberhive hat eigene Minispiele im Bienenstock-Kleid: 16 Aufgaben und dazu alle vier Sabotagen, in beiden Größen (zusammen 20; in 1.1.9 waren es 9). Clear the Wax Chute, Visit the Nursery und die sechs Aufgaben der Krone behalten die Minispiele des Spiels.</p>" + tbl(["Aufgabe", "Darunter", "Was du tust"], [
+              ["Rethread the Comb Wires", "Fix Wiring", "Die Drähte an ihre Klemmen und festschrauben."],
+              ["Stamp the Keeper's Log", "Swipe Card", "Die eigene Karte nehmen und genau zur vollen Stunde stempeln."],
+              ["Tune the Glow Jars", "Calibrate Distributor", "Drei driftende Anzeigen (Warmth, Honey, Glow) im grünen Band halten."],
+              ["Plot the Forage Route", "Chart Course", "Die Markierung die Sammelroute entlang durch alle Fähnchen ziehen."],
+              ["Brush the Bellows Filter", "Clean O2 Filter", "Den Filter sauber wischen."],
+              ["Route the Nectar Flow", "Divert Power", "Die Leitung in die Zielbuchse stecken, dann den Schalter umlegen."],
+              ["Light the Wax Candles", "Prime Shields", "Ein Streichholz anreißen und vier Kerzen anzünden, bevor ein Luftzug es ausbläst."],
+              ["Align the Sun Compass", "Stabilize Steering", "Mit dem Fernglas über die Wiese zur Sonne schwenken und scharfstellen."],
+              ["Open the Royal Cells", "Unlock Manifolds", "Die Zeichen in der Reihenfolge der Legende drücken."],
+              ["Copy the Dance Notes", "Upload Data", "Das Bild mit dem Schwänzeltanz finden, dann die Wachstafel einstecken."],
+              ["Run the Honey Press", "Align Engine Output", "Erst die Pressschraube, dann die Schleuder im grünen Band halten."],
+              ["Shoo the Wasps", "Clear Asteroids", "Die Wespen erwischen."],
+              ["Sort the Keeper's Trash", "Empty Garbage", "Den Abfall sortieren, dann den Hebel halten."],
+              ["Fill the Nectar Tanks", "Fuel Engines", "Die Kanne bis zum Strich füllen und eingießen, Station für Station."],
+              ["Taste the Honey", "Inspect Sample", "Die 60-Sekunden-Analyse starten, zurückkommen, die Auffälligkeit wählen."],
+              ["Warm the Queen's Comb", "Start Reactor", "Im gleichmäßigen Takt pumpen."],
+              ["Clear the Wax Chute", "Empty Chute", "Minispiel des Spiels."], ["Visit the Nursery", "Submit Scan", "Der Vanilla-Scan."],
+              ["Open the Royal Vault, Polish the Royal Amber", "Unlock Safe, Polish Ruby (Airship)", "Nur Krone, Airship-Minispiele."], ["Water the Sunflowers, Refill the Dew Basin", "Fix Shower, Clean Toilet (Airship)", "Nur Krone, Airship-Minispiele."], ["Rack the Drone Stingers, Pack the Pollen Lunch", "Put Away Pistols, Make Burger (Airship)", "Nur Krone, Airship-Minispiele."]
             ])
+          }
+        },
+        {
+          id: "tasks-signature",
+          title: { en: "Signature tasks", de: "Signatur-Aufgaben" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Two tasks per map that exist nowhere else, on the museum, the forest, the carnival and the Polaris Express.",
+            de: "Zwei Aufgaben je Karte, die es sonst nirgends gibt, im Museum, im Wald, im Park und im Polaris Express."
+          },
+          body: {
+            en: "<p>Each signature task has its own console with its own artwork at a fixed spot. They are dealt like any other task.</p>" + tbl(["Map", "Signature tasks"], [
+              ["Vesper Museum", "<em>Polish the Crown Jewel</em> (Egyptian Hall) and <em>Dress the Mannequin</em> (Restoration)"],
+              ["Forest Station", "<em>Roast Marshmallows</em> (Mess Hall) and <em>Feed the Fish</em> (Field Lab)"],
+              ["Moonlight Carnival", "<em>Grill the Burgers</em> (Cold Store) and <em>Ring Up the Drinks</em> (Fairground)"],
+              ["Polaris Express", "<em>Sort the Mail</em> (Luggage Room) and <em>Cook the Dining Car Special</em> (Kitchen)"]
+            ]),
+            de: "<p>Jede Signatur-Aufgabe hat eine eigene Konsole mit eigenem Bild an einem festen Platz. Verteilt werden sie wie jede andere Aufgabe.</p>" + tbl(["Karte", "Signatur-Aufgaben"], [
+              ["Vesper-Museum", "<em>Polish the Crown Jewel</em> (Egyptian Hall) und <em>Dress the Mannequin</em> (Restoration)"],
+              ["Forststation", "<em>Roast Marshmallows</em> (Mess Hall) und <em>Feed the Fish</em> (Field Lab)"],
+              ["Moonlight Carnival", "<em>Grill the Burgers</em> (Cold Store) und <em>Ring Up the Drinks</em> (Fairground)"],
+              ["Polaris Express", "<em>Sort the Mail</em> (Luggage Room) und <em>Cook the Dining Car Special</em> (Kitchen)"]
+            ])
+          }
+        },
+        {
+          id: "tasks-state",
+          title: { en: "Console states and task symbols", de: "Konsolen-Zustände und Aufgaben-Symbole" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Your own consoles show where you stand, and the overview map marks each task with a symbol for its kind.",
+            de: "Deine eigenen Konsolen zeigen, wie weit du bist, und die Übersichtskarte markiert jede Aufgabe mit einem Symbol für ihre Art."
+          },
+          body: {
+            en: "<ul><li><strong>Console states:</strong> a soft sparkle marks your next open step, a yellow badge stays while the same task still needs that console (or is waiting, like Inspect Sample), and a green check appears once there is nothing left to do there. Only you see this; other players see nothing, and Impostors with fake tasks see nothing either. Sabotage consoles are untouched. Config <code>[Tasks] ConsoleStates</code>, default on.</li><li><strong>Task symbols on the map:</strong> instead of the plain yellow marker the overview map shows a symbol for the kind of task (wires, data, fuel, valve, gear, route, scan and more). Tasks with several steps also show the number of the next step. Emergency and sabotage markers keep the game's look. Config <code>[Tasks] MapIcons</code>, default on.</li></ul>",
+            de: "<ul><li><strong>Konsolen-Zustände:</strong> Ein sanftes Funkeln markiert deinen nächsten offenen Schritt, ein gelbes Abzeichen bleibt, solange dieselbe Aufgabe die Konsole noch braucht (oder wartet, wie Inspect Sample), und ein grüner Haken erscheint, sobald dort nichts mehr zu tun ist. Nur du siehst das; andere Spieler sehen nichts, und Impostor mit Fake-Aufgaben sehen auch nichts. Sabotage-Konsolen bleiben unberührt. Config <code>[Tasks] ConsoleStates</code>, Standard an.</li><li><strong>Aufgaben-Symbole auf der Karte:</strong> Statt der schlichten gelben Markierung zeigt die Übersichtskarte ein Symbol für die Art der Aufgabe (Kabel, Daten, Treibstoff, Ventil, Zahnrad, Route, Scan und mehr). Aufgaben mit mehreren Schritten zeigen zusätzlich die Nummer des nächsten Schritts. Notfall- und Sabotage-Markierungen sehen aus wie im Spiel. Config <code>[Tasks] MapIcons</code>, Standard an.</li></ul>"
+          }
+        },
+        {
+          id: "tasks-visible",
+          title: { en: "Visible tasks and refuelling", de: "Sichtbare Aufgaben und Nachtanken" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Prime Shields, Clear Asteroids and Empty Garbage play an effect everyone sees; refuelling walks between canister and engines again.",
+            de: "Prime Shields, Clear Asteroids und Empty Garbage spielen einen Effekt, den alle sehen; beim Tanken geht es wieder zwischen Kanister und Triebwerken hin und her."
+          },
+          body: {
+            en: "<p><strong>Proof again.</strong> Prime Shields, Clear Asteroids and Empty Garbage play a small effect at their console that every player sees. The game option <em>Visual Tasks</em> applies.</p><ul><li><strong>Polaris Express:</strong> three green signal lights, flying gravel, a puff of dust.</li><li><strong>Amberhive:</strong> three candle flames, wasps, pollen dust.</li><li><strong>Museum, Forest and Carnival</strong> keep their built-in effects.</li></ul><p><strong>Refuelling.</strong> Custom fuel minigames now count stations like the base game: canister, engine, canister, second engine. The step dots show four visits instead of two. Before, they always sent you back to the same canister and the engines were never needed.</p>",
+            de: "<p><strong>Wieder ein Beweis.</strong> Prime Shields, Clear Asteroids und Empty Garbage spielen an ihrer Konsole einen kleinen Effekt, den jeder Spieler sieht. Die Spieloption <em>Visual Tasks</em> gilt.</p><ul><li><strong>Polaris Express:</strong> drei grüne Signallichter, fliegender Schotter, eine Staubwolke.</li><li><strong>Amberhive:</strong> drei Kerzenflammen, Wespen, Pollenstaub.</li><li><strong>Museum, Wald und Park</strong> behalten ihre eingebauten Effekte.</li></ul><p><strong>Nachtanken.</strong> Eigene Tank-Minispiele zählen die Stationen jetzt wie das Grundspiel: Kanister, Triebwerk, Kanister, zweites Triebwerk. Die Schrittpunkte zeigen vier Besuche statt zwei. Vorher schickten sie dich immer zum selben Kanister zurück, und die Triebwerke wurden nie gebraucht.</p>"
           }
         }
       ]
@@ -5603,8 +6073,8 @@ const ATLAS = {
           title: { en: "Polaris Express sabotages", de: "Sabotagen im Polaris Express" },
           summary: { en: "Conductor's Round, Runaway Train and Smoke in the Cars.", de: "Conductor's Round, Runaway Train und Smoke in the Cars." },
           body: {
-            en: "<p>Three sabotages of the train come on top of Blown Dynamo (lights) and Telegraph Down (comms). Their remaining time shows at the top of the screen for everyone (see below).</p><ul><li><strong>Conductor's Round</strong> (extra, critical). Every living player, impostors included, has 60 seconds to get their ticket stamped at one of the ticket punches. Whoever is not stamped when the time runs out is thrown off the train. Once everyone is stamped, the sabotage is over. The emergency button is locked meanwhile. A player thrown off the train while in a vent is taken out of the vent first.</li><li><strong>Runaway Train</strong> (replaces the reactor). One player holds the steam brake while another cranks the hand brake, both at the same time, before the countdown ends.</li><li><strong>Smoke in the Cars</strong> (replaces oxygen). Smoke fills the cars; open the roof hatches before it is too late.</li></ul>",
-            de: "<p>Drei Sabotagen des Zugs kommen zu Blown Dynamo (Licht) und Telegraph Down (Comms) hinzu. Ihre Restzeit steht für alle oben im Bild (siehe unten).</p><ul><li><strong>Conductor's Round</strong> (zusätzlich, kritisch). Jeder lebende Spieler, auch die Impostor, hat 60 Sekunden, um sich an einer der Fahrkarten-Lochzangen die Fahrkarte stempeln zu lassen. Wer bei Ablauf der Zeit nicht gestempelt ist, fliegt aus dem Zug. Sind alle gestempelt, ist die Sabotage vorbei. Der Notfallknopf ist währenddessen gesperrt. Wer aus dem Zug geworfen wird, während er in einem Vent steckt, wird zuerst aus dem Vent geholt.</li><li><strong>Runaway Train</strong> (ersetzt den Reaktor). Ein Spieler hält die Dampfbremse, während ein anderer die Handbremse kurbelt, beide gleichzeitig, bevor der Countdown abläuft.</li><li><strong>Smoke in the Cars</strong> (ersetzt Sauerstoff). Rauch füllt die Wagen; die Dachluken öffnen, bevor es zu spät ist.</li></ul>"
+            en: "<p>Three sabotages of the train come on top of Blown Dynamo (lights) and Telegraph Down (comms). Their remaining time shows at the top of the screen for everyone (see below). Since 1.2.0 Blown Dynamo and Telegraph Down have their own minigames.</p><ul><li><strong>Conductor's Round</strong> (extra, critical). Every living player, impostors included, has 60 seconds to get their ticket stamped at one of the ticket punches. Whoever is not stamped when the time runs out is thrown off the train. Once everyone is stamped, the sabotage is over. The emergency button is locked meanwhile. A player thrown off the train while in a vent is taken out of the vent first.</li><li><strong>Runaway Train</strong> (replaces the reactor). One player holds the steam brake while another cranks the hand brake, both at the same time, before the countdown ends.</li><li><strong>Smoke in the Cars</strong> (replaces oxygen). Smoke fills the cars; open the roof hatches before it is too late.</li></ul>",
+            de: "<p>Drei Sabotagen des Zugs kommen zu Blown Dynamo (Licht) und Telegraph Down (Comms) hinzu. Ihre Restzeit steht für alle oben im Bild (siehe unten). Seit 1.2.0 haben Blown Dynamo und Telegraph Down eigene Minispiele.</p><ul><li><strong>Conductor's Round</strong> (zusätzlich, kritisch). Jeder lebende Spieler, auch die Impostor, hat 60 Sekunden, um sich an einer der Fahrkarten-Lochzangen die Fahrkarte stempeln zu lassen. Wer bei Ablauf der Zeit nicht gestempelt ist, fliegt aus dem Zug. Sind alle gestempelt, ist die Sabotage vorbei. Der Notfallknopf ist währenddessen gesperrt. Wer aus dem Zug geworfen wird, während er in einem Vent steckt, wird zuerst aus dem Vent geholt.</li><li><strong>Runaway Train</strong> (ersetzt den Reaktor). Ein Spieler hält die Dampfbremse, während ein anderer die Handbremse kurbelt, beide gleichzeitig, bevor der Countdown abläuft.</li><li><strong>Smoke in the Cars</strong> (ersetzt Sauerstoff). Rauch füllt die Wagen; die Dachluken öffnen, bevor es zu spät ist.</li></ul>"
           }
         },
         {
@@ -5735,7 +6205,7 @@ const ATLAS = {
               ["Ferris wheel", "Carnival", "Boarding south of the wheel. One turn (18 s) in the lower gondola; at the top you see three times as far. One rider at a time, cannot be cancelled, attackable at the boarding point."],
               ["Shuttle car", "Carnival", "Between the Coaster Station and a platform north of the Ferris wheel. RIDE takes you along; CALL fetches the empty car. One rider, cannot be cancelled, a meeting puts the car at its destination."],
               ["Canoe", "Forest", "On the creek down to the waterworks, same rules as the shuttle car."],
-              ["Planetarium show", "Museum", "Every 45 to 75 seconds: a gong, then 16 seconds of darkness with a turning starry sky. Whoever stands in the planetarium sees only 45 % as far. Never during meetings, critical sabotages or 'Rex awakens'."],
+              ["Planetarium show", "Museum", "Every 45 to 75 seconds: a gong, then 16 seconds of darkness with a turning starry sky. Whoever stands in the planetarium sees only 45 % as far. Never during meetings, critical sabotages or 'Rex awakens'; after a meeting or ejection the next show waits at least 8 seconds (1.2.0)."],
               ["Portrait 'The Founder'", "Museum", "Its eyes follow you in the gallery. Pure creepiness: everybody only sees that the portrait looks at them."],
               ["Nightfall", "Forest", "The round starts in the early evening and turns into night over six minutes: the screen gets deep blue, vision drops to 82 % and fireflies appear over the clearings."]
             ]),
@@ -5745,7 +6215,7 @@ const ATLAS = {
               ["Riesenrad", "Park", "Einstieg südlich des Rads. Eine Runde (18 s) in der unteren Gondel; oben sieht man dreimal so weit. Ein Fahrgast zugleich, nicht abbrechbar, am Einstieg angreifbar."],
               ["Pendelwagen", "Park", "Zwischen der Coaster Station und einem Bahnsteig nördlich des Riesenrads. RIDE fährt mit; CALL holt den leeren Wagen heran. Ein Fahrgast, nicht abbrechbar, ein Meeting setzt den Wagen ans Ziel."],
               ["Kanu", "Wald", "Auf dem Bach bis zum Wasserwerk, gleiche Regeln wie der Pendelwagen."],
-              ["Planetariums-Show", "Museum", "Alle 45 bis 75 Sekunden: ein Gong, dann 16 Sekunden Dunkelheit mit kreisendem Sternenhimmel. Wer im Planetarium steht, sieht nur noch 45 % so weit. Nie während Meetings, kritischer Sabotagen oder 'Rex erwacht'."],
+              ["Planetariums-Show", "Museum", "Alle 45 bis 75 Sekunden: ein Gong, dann 16 Sekunden Dunkelheit mit kreisendem Sternenhimmel. Wer im Planetarium steht, sieht nur noch 45 % so weit. Nie während Meetings, kritischer Sabotagen oder 'Rex erwacht'; nach einem Meeting oder Rauswurf wartet die nächste Show mindestens 8 Sekunden (1.2.0)."],
               ["Porträt 'The Founder'", "Museum", "Seine Augen folgen dir in der Galerie. Reiner Grusel: jeder sieht nur, dass das Bild ihn selbst ansieht."],
               ["Dämmerung", "Wald", "Die Runde beginnt am frühen Abend und wird über sechs Minuten Nacht: das Bild wird tiefblau, die Sicht sinkt auf 82 % und über den Lichtungen tauchen Glühwürmchen auf."]
             ])
@@ -5767,6 +6237,29 @@ const ATLAS = {
           body: {
             en: "<p>The forest has wind, crickets, an owl and snapping twigs; the museum has ventilation, mains hum, a ticking clock and creaking floors. Rain, thunder and a crackling fire join in when they happen. All of it is generated in code instead of shipped as audio files, and it fades out during meetings and ejections. On screen, the forest night is slightly blue, and rain, fog and storms tint the picture.</p>",
             de: "<p>Im Wald gibt es Wind, Grillen, einen Kauz und knackende Zweige; im Museum Lüftung, Netzbrummen, eine tickende Uhr und knarzende Dielen. Regen, Donner und knisterndes Feuer kommen dazu, wenn sie passieren. Alles wird im Code erzeugt statt als Audiodatei mitgeliefert und blendet in Meetings und beim Rauswurf aus. Im Bild ist die Waldnacht leicht blau, Regen, Nebel und Sturm tönen das Bild.</p>"
+          }
+        },
+        {
+          id: "extras",
+          title: { en: "Map extras: scanner, lanterns, fireworks, birds", de: "Karten-Extras: Scanner, Laternen, Feuerwerk, Vögel" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "A security arch in the museum, oil lanterns and startled birds in the forest and fireworks over the carnival.",
+            de: "Ein Sicherheitsbogen im Museum, Öllaternen und aufgescheuchte Vögel im Wald und ein Feuerwerk über dem Park."
+          },
+          body: {
+            en: tbl(["Extra", "Switch and default", "What happens"], [
+              ["Security Scanner (Museum)", "Host option <em>Museum Security Scanner</em> (1731), default Off. Without TOR: config <code>[MapExtras] MuseumScanner</code>.", "A security arch stands in a passage near the foyer. Whoever walks through it after killing someone in the last 30 seconds makes it flash red and shrill for 3 seconds; everyone else gets a short green light. Only players who can see the arch notice it. During the lights sabotage it has no power. Every killer counts, including the Sheriff and neutral killers."],
+              ["Forest Lanterns (Forest)", "Host option <em>Forest Lanterns</em> (1732), default Off. Without TOR: config <code>[MapExtras] ForestLanterns</code>.", "Oil lanterns along the forest paths, unlit at the start. Anyone lights one with the Use button (<strong>LIGHT</strong>); it burns for 90 seconds, paused during meetings. Within 3 m you see 30 % further, and during the lights sabotage at least half the normal radius. The warm glow is visible to everyone, even behind trees. Impostors can blow a lantern out (<strong>SNUFF</strong>)."],
+              ["Fireworks (Carnival)", "Config <code>[MapExtras] ParkFireworks</code>, default on; only the host's setting counts.", "Every 70 to 110 seconds a show starts, the same pattern for everyone. Each burst briefly lights up the night and widens everyone's vision by up to 35 % for about a second. Never during a meeting, an ejection or a critical sabotage."],
+              ["Birds (Forest)", "Config <code>[MapExtras] ForestBirds</code>, default on.", "Small flocks sit along twelve forest paths. When a living player comes closer than 2 m, they take off and rise above the treetops, visible to everyone, so you can tell that someone just walked there. They come back after 35 seconds."]
+            ]),
+            de: tbl(["Extra", "Schalter und Standard", "Was passiert"], [
+              ["Sicherheits-Scanner (Museum)", "Host-Option <em>Museum Security Scanner</em> (1731), Standard Off. Ohne TOR: Config <code>[MapExtras] MuseumScanner</code>.", "Ein Sicherheitsbogen steht in einem Durchgang nahe dem Foyer. Wer hindurchgeht, nachdem er in den letzten 30 Sekunden jemanden getötet hat, lässt ihn 3 Sekunden rot blinken und schrillen; alle anderen bekommen kurz grünes Licht. Nur wer den Bogen sehen kann, bekommt es mit. Während der Licht-Sabotage hat er keinen Strom. Jeder Killer zählt, auch Sheriff und neutrale Killer."],
+              ["Wegelaternen (Wald)", "Host-Option <em>Forest Lanterns</em> (1732), Standard Off. Ohne TOR: Config <code>[MapExtras] ForestLanterns</code>.", "Öllaternen an den Waldwegen, zu Beginn aus. Jeder kann eine mit dem Use-Knopf anzünden (<strong>LIGHT</strong>); sie brennt 90 Sekunden, in Meetings angehalten. Im Umkreis von 3 m siehst du 30 % weiter und bei Licht-Sabotage mindestens den halben normalen Radius. Den warmen Schein sehen alle, auch hinter Bäumen. Impostor können eine Laterne ausblasen (<strong>SNUFF</strong>)."],
+              ["Feuerwerk (Park)", "Config <code>[MapExtras] ParkFireworks</code>, Standard an; es zählt nur die Einstellung des Hosts.", "Alle 70 bis 110 Sekunden startet eine Show, für alle mit demselben Muster. Jeder Knall erhellt kurz die Nacht und weitet die Sicht aller für etwa eine Sekunde um bis zu 35 %. Nie während eines Meetings, eines Rauswurfs oder einer kritischen Sabotage."],
+              ["Vögel (Wald)", "Config <code>[MapExtras] ForestBirds</code>, Standard an.", "Kleine Schwärme sitzen an zwölf Waldwegen. Kommt ein lebender Spieler näher als 2 m, fliegen sie auf und steigen über die Wipfel, für alle sichtbar, man merkt also, dass dort gerade jemand langging. Nach 35 Sekunden sind sie zurück."]
+            ])
           }
         }
       ]
@@ -5839,8 +6332,8 @@ const ATLAS = {
           title: { en: "Maps from other plugins", de: "Karten anderer Plugins" },
           summary: { en: "A plugin that depends on Atlas can register its own map, built from a map.json or in code, with its own mechanics.", de: "Ein Plugin, das von Atlas abhängt, kann eine eigene Karte anmelden, aus einer map.json oder im Code gebaut, mit eigenen Mechaniken." },
           body: {
-            en: "<p>A plugin that depends on Atlas can register its own map (<code>AtlasMaps.Register</code>). It appears next to the built-in maps in the freeplay menu and in the lobby map picker and is built the same way. The map choice is sent by key, and the start check makes sure every player has the same version of that map before the round can begin. Room sounds and world effects of the built-in maps stay off on such maps.</p><ul><li><strong>Maps as files:</strong> a map can be described as a <code>map.json</code> (see <code>docs/MAP_FORMAT.md</code> in the repository). The Polaris Express is the first map built that way.</li><li><strong>Own world mechanics</strong> (<code>AtlasMapDef.World</code>, interface <code>IAtlasMapWorld</code>): Atlas calls them after the build, every frame, in the light calculation and when the map is torn down, exactly like its own weather and rides. Helpers in <code>AtlasMaps</code> cover the Use button with an own icon, the built furniture of a kind, sprites from the map's console atlas, sounds and the autotest hooks. While a station offers its action, the pet button stays away, so E never pets your pet instead (1.1.3), and you no longer have to pet it once before a station works (1.1.4). Errors inside a plugin are caught and logged a few times, they do not break the map.</li><li><strong>Tasks from other vanilla maps:</strong> a map can place a task of another vanilla map (for example Make Burger from the Airship) at one of its consoles. Atlas loads the source map briefly for that (about 0.8 s per round, only when a map uses it). Borrowed multi-step tasks always work at their own console (since 1.1.8 also Pick Up Towels, whose console used to be refused, which also cut off the map markers of the remaining tasks).</li><li><strong>Own art and minigames:</strong> maps can ship their own minigame images, a camera zoom per map and tall furniture tops drawn above the wall shadow. New minigame types are <em>spirit</em> (a board spells a word letter by letter; you drag the planchette over the same letters in order and finally onto GOODBYE, a wrong letter restarts the sequence), watering, roasting and lunch sorting, plus a hold task <em>Feed</em> with its own pictures and texts.</li><li><strong>Own doors, cameras and vent flaps</strong> (optional per map): a map that ships door image sequences gets doors that swing shut and open; own security cameras show a red tally light while someone watches; vents can play a flap animation when someone enters or leaves (a second player right behind keeps it open). Maps without such images look exactly as before.</li><li>The use spots of all stations are published so other mods can keep their objects away from them.</li></ul>",
-            de: "<p>Ein Plugin, das von Atlas abhängt, kann eine eigene Karte anmelden (<code>AtlasMaps.Register</code>). Sie erscheint neben den eingebauten Karten im Freeplay-Menü und in der Lobby-Kartenauswahl und wird auf dieselbe Weise gebaut. Die Kartenwahl wird per Schlüssel gesendet, und die Startprüfung stellt sicher, dass alle Spieler dieselbe Version dieser Karte haben, bevor die Runde beginnen kann. Raumklänge und Welteffekte der eingebauten Karten bleiben auf solchen Karten aus.</p><ul><li><strong>Karten als Dateien:</strong> Eine Karte lässt sich als <code>map.json</code> beschreiben (siehe <code>docs/MAP_FORMAT.md</code> im Repository). Der Polaris Express ist die erste so gebaute Karte.</li><li><strong>Eigene Weltmechaniken</strong> (<code>AtlasMapDef.World</code>, Interface <code>IAtlasMapWorld</code>): Atlas ruft sie nach dem Bau auf, in jedem Frame, in der Lichtberechnung und beim Abbau der Karte, genau wie sein eigenes Wetter und seine Fahrgeschäfte. Helfer in <code>AtlasMaps</code> decken den Use-Knopf mit eigenem Icon, die gebauten Möbel einer Art, Sprites aus dem Konsolen-Atlas der Karte, Klänge und die Autotest-Hooks ab. Solange eine Station ihre Aktion anbietet, bleibt der Haustier-Knopf weg, E streichelt also nie stattdessen dein Haustier (1.1.3), und du musst es nicht mehr erst einmal streicheln, bevor eine Station geht (1.1.4). Fehler in einem Plugin werden abgefangen und einige Male protokolliert, sie zerstören die Karte nicht.</li><li><strong>Aufgaben von anderen Vanilla-Karten:</strong> Eine Karte kann eine Aufgabe einer anderen Vanilla-Karte (zum Beispiel Make Burger vom Airship) an eine ihrer Konsolen setzen. Atlas lädt dafür kurz die Quellkarte (etwa 0,8 s pro Runde, nur wenn eine Karte das nutzt). Geliehene mehrstufige Aufgaben funktionieren immer an ihrer eigenen Konsole (seit 1.1.8 auch Pick Up Towels, deren Konsole vorher abgelehnt wurde, wodurch auch die Kartenmarken der übrigen Aufgaben abbrachen).</li><li><strong>Eigene Bilder und Minispiele:</strong> Karten können eigene Minispiel-Bilder mitbringen, einen Kamerazoom pro Karte und hohe Möbeloberseiten über dem Wandschatten. Neue Minispiel-Typen sind <em>spirit</em> (ein Brett buchstabiert ein Wort Buchstabe für Buchstabe; du ziehst den Planchette-Zeiger der Reihe nach über dieselben Buchstaben und zuletzt auf GOODBYE, ein falscher Buchstabe startet die Folge neu), Gießen, Rösten und Mittagessen-Sortieren, dazu eine Halte-Aufgabe <em>Feed</em> mit eigenen Bildern und Texten.</li><li><strong>Eigene Türen, Kameras und Vent-Klappen</strong> (pro Karte optional): Eine Karte mit Bildfolgen für Türen bekommt Türen, die zu- und aufschwingen; eigene Überwachungskameras zeigen ein rotes Lämpchen, solange jemand zuschaut; Vents können eine Klappen-Animation spielen, wenn jemand hinein- oder hinausgeht (ein zweiter Spieler direkt dahinter hält sie offen). Karten ohne solche Bilder sehen genau aus wie zuvor.</li><li>Die Benutzungspunkte aller Stationen werden veröffentlicht, damit andere Mods ihre Objekte davon fernhalten können.</li></ul>"
+            en: "<p>A plugin that depends on Atlas can register its own map (<code>AtlasMaps.Register</code>). It appears next to the built-in maps in the freeplay menu and in the lobby map picker and is built the same way. The map choice is sent by key, and the start check makes sure every player has the same version of that map before the round can begin. Room sounds and world effects of the built-in maps stay off on such maps.</p><ul><li><strong>Maps as files:</strong> a map can be described as a <code>map.json</code> (see <code>docs/MAP_FORMAT.md</code> in the repository). The Polaris Express is the first map built that way.</li><li><strong>Own world mechanics</strong> (<code>AtlasMapDef.World</code>, interface <code>IAtlasMapWorld</code>): Atlas calls them after the build, every frame, in the light calculation and when the map is torn down, exactly like its own weather and rides. Helpers in <code>AtlasMaps</code> cover the Use button with an own icon, the built furniture of a kind, sprites from the map's console atlas, sounds and the autotest hooks. While a station offers its action, the pet button stays away, so E never pets your pet instead (1.1.3), and you no longer have to pet it once before a station works (1.1.4). Errors inside a plugin are caught and logged a few times, they do not break the map.</li><li><strong>Tasks from other vanilla maps:</strong> a map can place a task of another vanilla map (for example Make Burger from the Airship) at one of its consoles. Atlas loads the source map briefly for that (about 0.8 s per round, only when a map uses it). Borrowed multi-step tasks always work at their own console (since 1.1.8 also Pick Up Towels, whose console used to be refused, which also cut off the map markers of the remaining tasks).</li><li><strong>Own art and minigames:</strong> maps can ship their own minigame images, a camera zoom per map and tall furniture tops drawn above the wall shadow. New minigame types are <em>spirit</em> (a board spells a word letter by letter; you drag the planchette over the same letters in order and finally onto GOODBYE, a wrong letter restarts the sequence), watering, roasting and lunch sorting, plus a hold task <em>Feed</em> with its own pictures and texts.</li><li><strong>Own doors, cameras and vent flaps</strong> (optional per map): a map that ships door image sequences gets doors that swing shut and open; own security cameras show a red tally light while someone watches; vents can play a flap animation when someone enters or leaves (a second player right behind keeps it open). Maps without such images look exactly as before.</li><li><strong>Winter minigames (1.2.0):</strong> close to 50 more minigame kinds that maps can attach to their tasks. They were built for the two big winter maps of Unknown's Cold Case, but any Atlas map can use them. A map only switches one on when the installed Atlas knows it; with an older Atlas it keeps its previous minigame.</li><li><strong>Ferry (1.2.0):</strong> maps of other plugins can use the ferry system, optionally as a cable car with two cabins running in opposite directions (one always waits at each station), with a section outside the map at a fixed travel time and a text while rides are not allowed. Canoe and shuttle on the built-in maps behave as before.</li><li><strong>Visible tasks (1.2.0):</strong> map files can give tasks an effect everyone sees (key <code>taskFx</code> with <code>flash</code>, <code>puff</code>, <code>burst</code> and <code>lamps</code>, see <code>docs/MAP_FORMAT.md</code>).</li><li>The use spots of all stations are published so other mods can keep their objects away from them.</li></ul>",
+            de: "<p>Ein Plugin, das von Atlas abhängt, kann eine eigene Karte anmelden (<code>AtlasMaps.Register</code>). Sie erscheint neben den eingebauten Karten im Freeplay-Menü und in der Lobby-Kartenauswahl und wird auf dieselbe Weise gebaut. Die Kartenwahl wird per Schlüssel gesendet, und die Startprüfung stellt sicher, dass alle Spieler dieselbe Version dieser Karte haben, bevor die Runde beginnen kann. Raumklänge und Welteffekte der eingebauten Karten bleiben auf solchen Karten aus.</p><ul><li><strong>Karten als Dateien:</strong> Eine Karte lässt sich als <code>map.json</code> beschreiben (siehe <code>docs/MAP_FORMAT.md</code> im Repository). Der Polaris Express ist die erste so gebaute Karte.</li><li><strong>Eigene Weltmechaniken</strong> (<code>AtlasMapDef.World</code>, Interface <code>IAtlasMapWorld</code>): Atlas ruft sie nach dem Bau auf, in jedem Frame, in der Lichtberechnung und beim Abbau der Karte, genau wie sein eigenes Wetter und seine Fahrgeschäfte. Helfer in <code>AtlasMaps</code> decken den Use-Knopf mit eigenem Icon, die gebauten Möbel einer Art, Sprites aus dem Konsolen-Atlas der Karte, Klänge und die Autotest-Hooks ab. Solange eine Station ihre Aktion anbietet, bleibt der Haustier-Knopf weg, E streichelt also nie stattdessen dein Haustier (1.1.3), und du musst es nicht mehr erst einmal streicheln, bevor eine Station geht (1.1.4). Fehler in einem Plugin werden abgefangen und einige Male protokolliert, sie zerstören die Karte nicht.</li><li><strong>Aufgaben von anderen Vanilla-Karten:</strong> Eine Karte kann eine Aufgabe einer anderen Vanilla-Karte (zum Beispiel Make Burger vom Airship) an eine ihrer Konsolen setzen. Atlas lädt dafür kurz die Quellkarte (etwa 0,8 s pro Runde, nur wenn eine Karte das nutzt). Geliehene mehrstufige Aufgaben funktionieren immer an ihrer eigenen Konsole (seit 1.1.8 auch Pick Up Towels, deren Konsole vorher abgelehnt wurde, wodurch auch die Kartenmarken der übrigen Aufgaben abbrachen).</li><li><strong>Eigene Bilder und Minispiele:</strong> Karten können eigene Minispiel-Bilder mitbringen, einen Kamerazoom pro Karte und hohe Möbeloberseiten über dem Wandschatten. Neue Minispiel-Typen sind <em>spirit</em> (ein Brett buchstabiert ein Wort Buchstabe für Buchstabe; du ziehst den Planchette-Zeiger der Reihe nach über dieselben Buchstaben und zuletzt auf GOODBYE, ein falscher Buchstabe startet die Folge neu), Gießen, Rösten und Mittagessen-Sortieren, dazu eine Halte-Aufgabe <em>Feed</em> mit eigenen Bildern und Texten.</li><li><strong>Eigene Türen, Kameras und Vent-Klappen</strong> (pro Karte optional): Eine Karte mit Bildfolgen für Türen bekommt Türen, die zu- und aufschwingen; eigene Überwachungskameras zeigen ein rotes Lämpchen, solange jemand zuschaut; Vents können eine Klappen-Animation spielen, wenn jemand hinein- oder hinausgeht (ein zweiter Spieler direkt dahinter hält sie offen). Karten ohne solche Bilder sehen genau aus wie zuvor.</li><li><strong>Winter-Minispiele (1.2.0):</strong> knapp 50 weitere Minispiel-Arten, die Karten an ihre Aufgaben hängen können. Gebaut wurden sie für die zwei großen Winterkarten von Unknown's Cold Case, nutzen kann sie jede Atlas-Karte. Eine Karte schaltet eine Art nur ein, wenn das installierte Atlas sie kennt; mit einem älteren Atlas behält sie ihr bisheriges Minispiel.</li><li><strong>Fähre (1.2.0):</strong> Karten anderer Plugins können das Fährsystem nutzen, wahlweise als Seilbahn mit zwei gegenläufigen Kabinen (an jeder Station wartet immer eine), mit einem Abschnitt außerhalb der Karte mit fester Fahrzeit und einem Text, solange Fahrten nicht erlaubt sind. Kanu und Pendelwagen auf den eingebauten Karten verhalten sich wie zuvor.</li><li><strong>Sichtbare Aufgaben (1.2.0):</strong> Kartendateien können Aufgaben einen Effekt geben, den alle sehen (Schlüssel <code>taskFx</code> mit <code>flash</code>, <code>puff</code>, <code>burst</code> und <code>lamps</code>, siehe <code>docs/MAP_FORMAT.md</code>).</li><li>Die Benutzungspunkte aller Stationen werden veröffentlicht, damit andere Mods ihre Objekte davon fernhalten können.</li></ul>"
           }
         }
       ]
@@ -5941,6 +6434,16 @@ const HW_OPTS_RAVEN = [
   ["Death Knell Dims Vision", 1992, "On", "Every stroke of the bell dims the sight briefly.", "Jeder Glockenschlag drückt die Sicht kurz."]
 ];
 
+const HW_OPTS_MECH = [
+  ["Cobweb Trap", 2172, "Off", "Switch for the trap (Impostor tab).", "Schalter für die Falle (Impostor-Reiter)."],
+  ["Cobweb Cooldown", 2173, "30 s", "20, 30, 45 or 60 s.", "20, 30, 45 oder 60 s."],
+  ["Cobweb Holds For", 2174, "3 s", "2, 3, 4 or 5 s.", "2, 3, 4 oder 5 s."],
+  ["Cobwebs Per Impostor", 2175, "2", "1 to 3 at once.", "1 bis 3 gleichzeitig."],
+  ["Ghost Cold Spots", 2190, "Off", "Switch for the ghosts' cold spots (General tab).", "Schalter für die Kältestellen der Geister (General-Reiter)."],
+  ["Cold Spots Per Ghost", 2191, "2", "1, 2 or 3 per round.", "1, 2 oder 3 pro Runde."],
+  ["Cold Spot Chill", 2192, "Breath Only", "Breath Only or Breath + Slow.", "Breath Only oder Breath + Slow."]
+];
+
 /* ============================================================================
  * UNKNOWN'S HALLOWEEN
  * ==========================================================================*/
@@ -5948,7 +6451,7 @@ const HALLOWEEN = {
   key: "halloween",
   name: "Unknown's Halloween",
   fullName: { en: "Unknown's Halloween: costumes, kill scenes, candy and haunted maps", de: "Unknown's Halloween: Kostüme, Kill-Szenen, Süßigkeiten und Spukkarten" },
-  version: "1.1.6",
+  version: "1.2.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsHalloween",
   download: "https://github.com/DaUnknown-0/UnknownsHalloween/releases/latest",
@@ -5957,16 +6460,16 @@ const HALLOWEEN = {
     de: "Ganzkörper-Kostüme mit eigenen Kill-Szenen, der Xenomorph, Trick or Treat mit 43 Süßigkeiten-Effekten, Halloween-Spielmodi und Omen sowie zwei Spukkarten für Unknown's Atlas: Hollowmere Manor und Ravenhollow Cemetery."
   },
   intro: {
-    en: "Unknown's Halloween is an add-on for Unknown's Collection and runs on its infrastructure: RPC channel, option tabs, Role Draft and Guesser. It brings costume hats with frame-by-frame kill scenes, the roles <strong>Xenomorph</strong> and <strong>Banshee</strong>, the modifier <strong>Scaredy-Cat</strong>, <strong>Trick or Treat</strong>, the game modes <strong>Masquerade Ball</strong>, <strong>Zombie Outbreak</strong> and <strong>Sole Survivor</strong>, omens, haunted mirrors, the Phantom Parade sabotage, a Halloween look for meetings and the end screen, and the maps <strong>Hollowmere Manor</strong> and <strong>Ravenhollow Cemetery</strong> for Unknown's Atlas. The large pictures are not part of the DLL: they are downloaded in the background as asset packages. <strong>Everybody in a lobby needs the same version.</strong> The lobby checks it as soon as a feature with a gameplay effect is switched on, and the host cannot start while somebody is missing the mod or runs another version. Purely cosmetic parts (costumes, Halloween look, task skins) simply stay invisible for players without the mod.",
-    de: "Unknown's Halloween ist ein Add-on für Unknown's Collection und läuft auf dessen Infrastruktur: RPC-Kanal, Options-Reiter, Role Draft und Guesser. Es bringt Kostüm-Hüte mit Kill-Szenen Bild für Bild, die Rollen <strong>Xenomorph</strong> und <strong>Banshee</strong>, den Modifier <strong>Scaredy-Cat</strong>, <strong>Trick or Treat</strong>, die Spielmodi <strong>Masquerade Ball</strong>, <strong>Zombie Outbreak</strong> und <strong>Sole Survivor</strong>, Omen, Spukspiegel, die Phantom-Parade-Sabotage, eine Halloween-Optik für Meetings und Endbildschirm sowie die Karten <strong>Hollowmere Manor</strong> und <strong>Ravenhollow Cemetery</strong> für Unknown's Atlas. Die großen Bilder gehören nicht zur DLL: Sie werden als Asset-Pakete im Hintergrund heruntergeladen. <strong>Alle in einer Lobby brauchen dieselbe Version.</strong> Die Lobby prüft das, sobald ein Feature mit Spielwirkung eingeschaltet ist, und der Host kann nicht starten, solange jemandem die Mod fehlt oder er eine andere Version hat. Rein kosmetische Teile (Kostüme, Halloween-Optik, Aufgaben-Skins) bleiben für Spieler ohne die Mod einfach unsichtbar."
+    en: "Unknown's Halloween is an add-on for Unknown's Collection and runs on its infrastructure: RPC channel, option tabs, Role Draft and Guesser. It brings costume hats with frame-by-frame kill scenes, the roles <strong>Xenomorph</strong> and <strong>Banshee</strong>, the modifier <strong>Scaredy-Cat</strong>, <strong>Trick or Treat</strong>, the game modes <strong>Masquerade Ball</strong>, <strong>Zombie Outbreak</strong> and <strong>Sole Survivor</strong>, omens, haunted mirrors, the Phantom Parade sabotage, the <strong>Cobweb Trap</strong> and <strong>Ghost Cold Spots</strong>, a Halloween look for meetings and the end screen, and the maps <strong>Hollowmere Manor</strong> and <strong>Ravenhollow Cemetery</strong> for Unknown's Atlas. The large pictures are not part of the DLL: they are downloaded in the background as asset packages. <strong>Everybody in a lobby needs the same version.</strong> The lobby checks it as soon as a feature with a gameplay effect is switched on, and the host cannot start while somebody is missing the mod or runs another version. Purely cosmetic parts (costumes, Halloween look, task skins) simply stay invisible for players without the mod.",
+    de: "Unknown's Halloween ist ein Add-on für Unknown's Collection und läuft auf dessen Infrastruktur: RPC-Kanal, Options-Reiter, Role Draft und Guesser. Es bringt Kostüm-Hüte mit Kill-Szenen Bild für Bild, die Rollen <strong>Xenomorph</strong> und <strong>Banshee</strong>, den Modifier <strong>Scaredy-Cat</strong>, <strong>Trick or Treat</strong>, die Spielmodi <strong>Masquerade Ball</strong>, <strong>Zombie Outbreak</strong> und <strong>Sole Survivor</strong>, Omen, Spukspiegel, die Phantom-Parade-Sabotage, die <strong>Cobweb Trap</strong> und die <strong>Ghost Cold Spots</strong>, eine Halloween-Optik für Meetings und Endbildschirm sowie die Karten <strong>Hollowmere Manor</strong> und <strong>Ravenhollow Cemetery</strong> für Unknown's Atlas. Die großen Bilder gehören nicht zur DLL: Sie werden als Asset-Pakete im Hintergrund heruntergeladen. <strong>Alle in einer Lobby brauchen dieselbe Version.</strong> Die Lobby prüft das, sobald ein Feature mit Spielwirkung eingeschaltet ist, und der Host kann nicht starten, solange jemandem die Mod fehlt oder er eine andere Version hat. Rein kosmetische Teile (Kostüme, Halloween-Optik, Aufgaben-Skins) bleiben für Spieler ohne die Mod einfach unsichtbar."
   },
   install: {
-    en: "<ol><li>Install The Other Roles and Unknown's Collection, and Unknown's Atlas if you want the two maps.</li><li>Download <code>UnknownsHalloween.dll</code> from the latest release and put it into <code>BepInEx\\plugins</code> next to <code>UnknownsCollection.dll</code>.</li><li>Start the game. On the first start the asset packages are downloaded in the background into <code>BepInEx\\halloween-assets</code> (about 280 MB). Costumes and maps show up in the hat shop and the map picker as soon as their packages are complete.</li><li>Every player in the lobby needs the same version.</li></ol><p>An in-game updater on the main menu checks GitHub for new releases, and the mod is listed in the Mod Manager of Forgotten Fixes. The master switch is <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownshalloween.cfg</code>.</p>",
-    de: "<ol><li>Installiere The Other Roles und Unknown's Collection, dazu Unknown's Atlas, wenn du die beiden Karten willst.</li><li>Lade <code>UnknownsHalloween.dll</code> aus dem neuesten Release und leg sie nach <code>BepInEx\\plugins</code> neben <code>UnknownsCollection.dll</code>.</li><li>Starte das Spiel. Beim ersten Start werden die Asset-Pakete im Hintergrund nach <code>BepInEx\\halloween-assets</code> geladen (rund 280 MB). Kostüme und Karten erscheinen im Hutladen und in der Kartenauswahl, sobald ihre Pakete vollständig sind.</li><li>Jeder Spieler in der Lobby braucht dieselbe Version.</li></ol><p>Ein In-Game-Updater im Hauptmenü sucht auf GitHub nach neuen Releases, und die Mod steht im Mod Manager von Forgotten Fixes. Der Hauptschalter ist <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownshalloween.cfg</code>.</p>"
+    en: "<ol><li>Install The Other Roles and Unknown's Collection, and Unknown's Atlas if you want the two maps.</li><li>Download <code>UnknownsHalloween.dll</code> from the latest release and put it into <code>BepInEx\\plugins</code> next to <code>UnknownsCollection.dll</code>.</li><li>Start the game. On the first start the asset packages are downloaded in the background into <code>BepInEx\\halloween-assets</code> (about 390 MB). Costumes and maps show up in the hat shop and the map picker as soon as their packages are complete.</li><li>Every player in the lobby needs the same version.</li></ol><p>An in-game updater on the main menu checks GitHub for new releases, and the mod is listed in the Mod Manager of Forgotten Fixes. The master switch is <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownshalloween.cfg</code>.</p>",
+    de: "<ol><li>Installiere The Other Roles und Unknown's Collection, dazu Unknown's Atlas, wenn du die beiden Karten willst.</li><li>Lade <code>UnknownsHalloween.dll</code> aus dem neuesten Release und leg sie nach <code>BepInEx\\plugins</code> neben <code>UnknownsCollection.dll</code>.</li><li>Starte das Spiel. Beim ersten Start werden die Asset-Pakete im Hintergrund nach <code>BepInEx\\halloween-assets</code> geladen (rund 390 MB). Kostüme und Karten erscheinen im Hutladen und in der Kartenauswahl, sobald ihre Pakete vollständig sind.</li><li>Jeder Spieler in der Lobby braucht dieselbe Version.</li></ol><p>Ein In-Game-Updater im Hauptmenü sucht auf GitHub nach neuen Releases, und die Mod steht im Mod Manager von Forgotten Fixes. Der Hauptschalter ist <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownshalloween.cfg</code>.</p>"
   },
   deps: {
-    en: "<ul><li><strong>The Other Roles 4.8.0</strong> (hard dependency), Among Us 2024.11.26, BepInEx 6.0.0-be.697 and Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (hard dependency: RPC channel, options, Role Draft, Guesser). Tested with 1.5.2.</li><li><strong>Unknown's Atlas</strong> (optional, needed for the two maps). Hollowmere Manor needs 1.0.3.12 or newer, the task Feed the Plant needs 1.1.2, and from 1.1.4 on E at the candles, the summoning circle, the book or a secret passage no longer pets your pet, and they work without petting it first. Without Atlas the maps simply do not appear and everything else works as before.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): lobby menu entries for Trick or Treat, Omens and the lobby games (without it Trick or Treat and Omens get a small button in the lobby corner and the lobby games have no entry), the music manager, the titles in the session statistics, the Mod Manager and the Round Replay. Tested with 1.7.7.</li><li><strong>All players</strong> need the same Unknown's Halloween version. The lobby checks it for every feature with a gameplay effect (see Version check).</li><li>An internet connection on the first start, for the asset packages.</li></ul>",
-    de: "<ul><li><strong>The Other Roles 4.8.0</strong> (harte Abhängigkeit), Among Us 2024.11.26, BepInEx 6.0.0-be.697 und Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (harte Abhängigkeit: RPC-Kanal, Optionen, Role Draft, Guesser). Getestet mit 1.5.2.</li><li><strong>Unknown's Atlas</strong> (optional, nötig für die beiden Karten). Hollowmere Manor braucht 1.0.3.12 oder neuer, die Aufgabe Feed the Plant braucht 1.1.2, und ab 1.1.4 streichelt E an Kerzen, Beschwörungskreis, Buch oder Geheimgang nicht mehr dein Haustier, und sie gehen, ohne dass du es vorher streichelst. Ohne Atlas erscheinen die Karten schlicht nicht, alles andere läuft wie gewohnt.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): Lobby-Menü-Einträge für Trick or Treat, Omens und die Lobby-Spiele (ohne Forgotten Fixes bekommen Trick or Treat und Omens einen kleinen Knopf in der Lobby-Ecke und die Lobby-Spiele keinen Eintrag), der Musik-Manager, die Titel in der Session-Statistik, der Mod Manager und der Round Replay. Getestet mit 1.7.7.</li><li><strong>Alle Spieler</strong> brauchen dieselbe Unknown's-Halloween-Version. Die Lobby prüft das für jedes Feature mit Spielwirkung (siehe Versionsabgleich).</li><li>Beim ersten Start eine Internetverbindung, für die Asset-Pakete.</li></ul>"
+    en: "<ul><li><strong>The Other Roles 4.8.0</strong> (hard dependency), Among Us 2024.11.26, BepInEx 6.0.0-be.697 and Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (hard dependency: RPC channel, options, Role Draft, Guesser). Tested with 1.5.2.</li><li><strong>Unknown's Atlas</strong> (optional, needed for the two maps). Hollowmere Manor needs 1.0.3.12 or newer, the task Feed the Plant needs 1.1.2, and from 1.1.4 on E at the candles, the summoning circle, the book or a secret passage no longer pets your pet, and they work without petting it first. The new minigames, signature tasks and visible tasks of 1.2.0 need Unknown's Atlas 1.2.0; with an older Atlas the maps still load and keep their previous minigames. Without Atlas the maps simply do not appear and everything else works as before.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): lobby menu entries for Trick or Treat, Omens and the lobby games (without it Trick or Treat and Omens get a small button in the lobby corner and the lobby games have no entry), the music manager, the titles in the session statistics, the Mod Manager and the Round Replay. Tested with 1.7.7.</li><li><strong>All players</strong> need the same Unknown's Halloween version. The lobby checks it for every feature with a gameplay effect (see Version check).</li><li>An internet connection on the first start, for the asset packages.</li></ul>",
+    de: "<ul><li><strong>The Other Roles 4.8.0</strong> (harte Abhängigkeit), Among Us 2024.11.26, BepInEx 6.0.0-be.697 und Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (harte Abhängigkeit: RPC-Kanal, Optionen, Role Draft, Guesser). Getestet mit 1.5.2.</li><li><strong>Unknown's Atlas</strong> (optional, nötig für die beiden Karten). Hollowmere Manor braucht 1.0.3.12 oder neuer, die Aufgabe Feed the Plant braucht 1.1.2, und ab 1.1.4 streichelt E an Kerzen, Beschwörungskreis, Buch oder Geheimgang nicht mehr dein Haustier, und sie gehen, ohne dass du es vorher streichelst. Die neuen Minispiele, Signatur-Aufgaben und sichtbaren Aufgaben von 1.2.0 brauchen Unknown's Atlas 1.2.0; mit einem älteren Atlas laden die Karten trotzdem und behalten ihre bisherigen Minispiele. Ohne Atlas erscheinen die Karten schlicht nicht, alles andere läuft wie gewohnt.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): Lobby-Menü-Einträge für Trick or Treat, Omens und die Lobby-Spiele (ohne Forgotten Fixes bekommen Trick or Treat und Omens einen kleinen Knopf in der Lobby-Ecke und die Lobby-Spiele keinen Eintrag), der Musik-Manager, die Titel in der Session-Statistik, der Mod Manager und der Round Replay. Getestet mit 1.7.7.</li><li><strong>Alle Spieler</strong> brauchen dieselbe Unknown's-Halloween-Version. Die Lobby prüft das für jedes Feature mit Spielwirkung (siehe Versionsabgleich).</li><li>Beim ersten Start eine Internetverbindung, für die Asset-Pakete.</li></ul>"
   },
   sections: [
     /* ---------------------------------------------------------------- costumes */
@@ -6067,8 +6570,8 @@ const HALLOWEEN = {
             de: "Nur wenn der Killer das Kostüm im aktuell gezeichneten Outfit trägt, bei einem normalen Feld-Kill, und nur wenn der Host die Szenen eingeschaltet hat."
           },
           body: {
-            en: "<ul><li>A scene counts only on a normal field kill that no role cutscene of Unknown's Collection has already claimed.</li><li>The scene goes by what is actually drawn, not by the stored outfit. Under <em>Camouflage</em> and during the mushroom sabotage no costume counts at all; a morphed killer shows the scene of the costume they are copying. A camouflaged killer therefore does not give themselves away.</li><li>Some costumes have several scenes and one is drawn at random per kill: Jason (slash or lift), Xenomorph (tail stab or bite) and the Weeping Angel (four scenes).</li><li>The host switches the scenes with <strong>Halloween Costume Kill Animations</strong> (ID 1793, default On) and each costume with its own switch below it, see Host options.</li><li>The red flash is softened by the local switch <em>Reduce Flashes</em>.</li></ul>",
-            de: "<ul><li>Eine Szene zählt nur bei einem normalen Feld-Kill, den noch keine Rollen-Cutscene von Unknown's Collection beansprucht hat.</li><li>Die Szene richtet sich nach dem, was tatsächlich gezeichnet wird, nicht nach dem gespeicherten Outfit. Unter <em>Camouflage</em> und während der Pilz-Sabotage zählt gar kein Kostüm; ein gemorphter Killer zeigt die Szene des Kostüms, das er kopiert. Ein getarnter Killer verrät sich also nicht.</li><li>Einige Kostüme haben mehrere Szenen, pro Kill wird eine zufällig gezogen: Jason (Hieb oder Hochheben), Xenomorph (Schwanzstich oder Biss) und der Weeping Angel (vier Szenen).</li><li>Der Host schaltet die Szenen mit <strong>Halloween Costume Kill Animations</strong> (ID 1793, Standard On) und jedes Kostüm mit einem eigenen Schalter darunter, siehe Host-Optionen.</li><li>Der rote Blitz wird durch den lokalen Schalter <em>Reduce Flashes</em> gedämpft.</li></ul>"
+            en: "<ul><li>A scene counts only on a normal field kill that no role cutscene of Unknown's Collection has already claimed.</li><li>The scene goes by what is actually drawn, not by the stored outfit. Under <em>Camouflage</em> and during the mushroom sabotage no costume counts at all; a morphed killer shows the scene of the costume they are copying. A camouflaged killer therefore does not give themselves away.</li><li>Some costumes have several scenes and one is drawn at random per kill: Jason (slash or lift), Xenomorph (tail stab or bite) and the Weeping Angel (four scenes).</li><li>Since 1.2.0 the scenes only play when the host has Unknown's Halloween.</li><li>The host switches the scenes with <strong>Halloween Costume Kill Animations</strong> (ID 1793, default On) and each costume with its own switch below it, see Host options.</li><li>The red flash is softened by the local switch <em>Reduce Flashes</em>.</li></ul>",
+            de: "<ul><li>Eine Szene zählt nur bei einem normalen Feld-Kill, den noch keine Rollen-Cutscene von Unknown's Collection beansprucht hat.</li><li>Die Szene richtet sich nach dem, was tatsächlich gezeichnet wird, nicht nach dem gespeicherten Outfit. Unter <em>Camouflage</em> und während der Pilz-Sabotage zählt gar kein Kostüm; ein gemorphter Killer zeigt die Szene des Kostüms, das er kopiert. Ein getarnter Killer verrät sich also nicht.</li><li>Einige Kostüme haben mehrere Szenen, pro Kill wird eine zufällig gezogen: Jason (Hieb oder Hochheben), Xenomorph (Schwanzstich oder Biss) und der Weeping Angel (vier Szenen).</li><li>Seit 1.2.0 laufen die Szenen nur, wenn der Host Unknown's Halloween hat.</li><li>Der Host schaltet die Szenen mit <strong>Halloween Costume Kill Animations</strong> (ID 1793, Standard On) und jedes Kostüm mit einem eigenen Schalter darunter, siehe Host-Optionen.</li><li>Der rote Blitz wird durch den lokalen Schalter <em>Reduce Flashes</em> gedämpft.</li></ul>"
           }
         },
         {
@@ -6179,8 +6682,8 @@ const HALLOWEEN = {
             de: "Der Host verteilt Süßigkeiten zum Rundenstart und nach jedem Meeting. Iss eine mit dem Use-Knopf und finde heraus, was sie bewirkt."
           },
           body: {
-            en: "<p>Trick or Treat is off by default and set up by the host in its own menu (the entry <em>Trick or Treat</em> in the lobby menu of Forgotten Fixes; without Forgotten Fixes there is a small button in the bottom-left lobby corner). At the start of the round and after every meeting the host scatters candies over random spots of the current map that players can actually reach; the old ones are gone. You eat a candy with the Use button next to it. There is no limit per player. Ghosts cannot eat, and running effects end with the death of the eater.</p><ul><li>There are 12 candy kinds: Pumpkin Caramel, Spider Lolly, Bat Gummy, Eyeball Gum, Tombstone Truffle, Witch Licorice, Ghost Floss, Moon Drop, Bone Biscuit, Sour Worm, Candy Apple and Zombie Tooth. Which kind does what is drawn anew by the host every round, with one seed for everybody.</li><li>Only the eater learns the effect: a card at the top of the screen names the kind and the effect with a short line, and a small list of the running effects stays on the left edge.</li><li>Impostors eat too and get their own version of some effects.</li><li>Timed effects end when a meeting starts. Round effects end with the x-th meeting after eating (<em>Round Effects Last</em>, 1 to 3 meetings, default 1).</li><li>The Harvest omen doubles the number of candies.</li></ul><p>Every player needs Unknown's Halloween: the host cannot start while Trick or Treat is on and somebody is missing the mod.</p>",
-            de: "<p>Trick or Treat ist standardmäßig aus und wird vom Host in einem eigenen Menü eingestellt (der Eintrag <em>Trick or Treat</em> im Lobby-Menü von Forgotten Fixes; ohne Forgotten Fixes gibt es einen kleinen Knopf in der Lobby-Ecke unten links). Zum Rundenstart und nach jedem Meeting verteilt der Host Süßigkeiten auf zufällige Stellen der aktuellen Karte, die Spieler wirklich erreichen können; die alten sind weg. Eine Süßigkeit isst du mit dem Use-Knopf direkt daneben. Pro Spieler gibt es kein Limit. Geister können nicht essen, und laufende Effekte enden mit dem Tod des Essers.</p><ul><li>Es gibt 12 Sorten: Pumpkin Caramel, Spider Lolly, Bat Gummy, Eyeball Gum, Tombstone Truffle, Witch Licorice, Ghost Floss, Moon Drop, Bone Biscuit, Sour Worm, Candy Apple und Zombie Tooth. Welche Sorte was bewirkt, lost der Host jede Runde neu aus, mit einem Seed für alle.</li><li>Nur der Esser erfährt den Effekt: Eine Karte oben am Bildschirm nennt Sorte und Effekt mit einer kurzen Zeile, und eine kleine Liste der laufenden Effekte bleibt am linken Rand.</li><li>Impostoren essen auch und bekommen bei einigen Effekten eine eigene Version.</li><li>Zeitliche Effekte enden, wenn ein Meeting beginnt. Rundeneffekte enden mit dem x-ten Meeting nach dem Essen (<em>Round Effects Last</em>, 1 bis 3 Meetings, Standard 1).</li><li>Das Omen Harvest verdoppelt die Zahl der Süßigkeiten.</li></ul><p>Jeder Spieler braucht Unknown's Halloween: Der Host kann nicht starten, solange Trick or Treat an ist und jemandem die Mod fehlt.</p>"
+            en: "<p>Trick or Treat is off by default and set up by the host in its own menu (the entry <em>Trick or Treat</em> in the lobby menu of Forgotten Fixes; without Forgotten Fixes there is a small button in the bottom-left lobby corner). At the start of the round and after every meeting the host scatters candies over random spots of the current map that players can actually reach; the old ones are gone. You eat a candy with the Use button next to it. There is no limit per player. Ghosts cannot eat, and running effects end with the death of the eater.</p><ul><li>There are 12 candy kinds: Pumpkin Caramel, Spider Lolly, Bat Gummy, Eyeball Gum, Tombstone Truffle, Witch Licorice, Ghost Floss, Moon Drop, Bone Biscuit, Sour Worm, Candy Apple and Zombie Tooth. Which kind does what is drawn anew by the host every round, with one seed for everybody.</li><li>Only the eater learns the effect: a card at the top of the screen names the kind and the effect. Since 1.2.0 it carries one short line that says what the effect does (for example \"30% faster for 20 s, then 30% slower for 20 s.\") and stays for 8 seconds instead of 6.5; a small list of the running effects stays on the left edge.</li><li>Impostors eat too and get their own version of some effects.</li><li>Timed effects end when a meeting starts. Round effects end with the x-th meeting after eating (<em>Round Effects Last</em>, 1 to 3 meetings, default 1).</li><li>The Harvest omen doubles the number of candies.</li></ul><p>Every player needs Unknown's Halloween: the host cannot start while Trick or Treat is on and somebody is missing the mod.</p>",
+            de: "<p>Trick or Treat ist standardmäßig aus und wird vom Host in einem eigenen Menü eingestellt (der Eintrag <em>Trick or Treat</em> im Lobby-Menü von Forgotten Fixes; ohne Forgotten Fixes gibt es einen kleinen Knopf in der Lobby-Ecke unten links). Zum Rundenstart und nach jedem Meeting verteilt der Host Süßigkeiten auf zufällige Stellen der aktuellen Karte, die Spieler wirklich erreichen können; die alten sind weg. Eine Süßigkeit isst du mit dem Use-Knopf direkt daneben. Pro Spieler gibt es kein Limit. Geister können nicht essen, und laufende Effekte enden mit dem Tod des Essers.</p><ul><li>Es gibt 12 Sorten: Pumpkin Caramel, Spider Lolly, Bat Gummy, Eyeball Gum, Tombstone Truffle, Witch Licorice, Ghost Floss, Moon Drop, Bone Biscuit, Sour Worm, Candy Apple und Zombie Tooth. Welche Sorte was bewirkt, lost der Host jede Runde neu aus, mit einem Seed für alle.</li><li>Nur der Esser erfährt den Effekt: Eine Karte oben am Bildschirm nennt Sorte und Effekt. Seit 1.2.0 steht darauf eine kurze Zeile, die sagt, was der Effekt tut (zum Beispiel \"30% faster for 20 s, then 30% slower for 20 s.\"), und sie bleibt 8 statt 6,5 Sekunden; eine kleine Liste der laufenden Effekte bleibt am linken Rand.</li><li>Impostoren essen auch und bekommen bei einigen Effekten eine eigene Version.</li><li>Zeitliche Effekte enden, wenn ein Meeting beginnt. Rundeneffekte enden mit dem x-ten Meeting nach dem Essen (<em>Round Effects Last</em>, 1 bis 3 Meetings, Standard 1).</li><li>Das Omen Harvest verdoppelt die Zahl der Süßigkeiten.</li></ul><p>Jeder Spieler braucht Unknown's Halloween: Der Host kann nicht starten, solange Trick or Treat an ist und jemandem die Mod fehlt.</p>"
           }
         },
         {
@@ -6447,6 +6950,32 @@ const HALLOWEEN = {
           }
         },
         {
+          id: "cobweb",
+          title: { en: "Cobweb Trap (Impostor)", de: "Cobweb Trap (Impostor)" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Impostors spin a web at their feet; the first non-Impostor who walks into it crawls for a few seconds.",
+            de: "Impostoren spinnen ein Netz an ihre Füße; der erste Nicht-Impostor, der hineinläuft, kriecht ein paar Sekunden."
+          },
+          body: {
+            en: "<p>Off by default (ID 2172, Impostor tab). The <strong>WEB</strong> button (C) spins a cobweb on the floor at the Impostor's feet. The first non-Impostor who walks into it crawls at a fifth of their speed for <em>Cobweb Holds For</em> (default 3 s), then the web tears. Everybody sees the webs (only inside their own sight) and who got caught. A meeting sweeps all webs away. <em>Cobwebs Per Impostor</em> (default 2) limits how many lie at once, <em>Cobweb Cooldown</em> (default 30 s) the pause between two.</p><p>WEB takes the first free button slot, so it does not sit on top of other role buttons. Everybody in the lobby needs the mod while it is on.</p>",
+            de: "<p>Standardmäßig aus (ID 2172, Impostor-Reiter). Der Knopf <strong>WEB</strong> (C) spinnt ein Spinnennetz auf den Boden vor die Füße des Impostors. Der erste Nicht-Impostor, der hineinläuft, kriecht für <em>Cobweb Holds For</em> (Standard 3 s) mit einem Fünftel seines Tempos, dann reißt das Netz. Alle sehen die Netze (nur in ihrer eigenen Sicht) und wer hängen geblieben ist. Ein Meeting fegt alle Netze weg. <em>Cobwebs Per Impostor</em> (Standard 2) begrenzt, wie viele gleichzeitig liegen, <em>Cobweb Cooldown</em> (Standard 30 s) die Pause zwischen zweien.</p><p>WEB nimmt den ersten freien Knopfplatz und liegt so nicht auf anderen Rollenknöpfen. Solange es an ist, braucht jeder in der Lobby die Mod.</p>"
+          }
+        },
+        {
+          id: "cold-spots",
+          title: { en: "Ghost Cold Spots", de: "Ghost Cold Spots" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Ghosts leave cold spots on the floor; living players who walk through them shiver.",
+            de: "Geister hinterlassen Kältestellen auf dem Boden; lebende Spieler, die hindurchlaufen, frösteln."
+          },
+          body: {
+            en: "<p>Off by default (ID 2190, General tab). Ghosts get the <strong>CHILL</strong> button (G) and leave a cold spot on the floor that forms within two seconds and melts after a while. A living player walking through it shivers: frosty breath that everyone nearby sees and frost at the edge of their own screen; with <em>Cold Spot Chill</em> set to Breath + Slow also a short slowdown.</p><p>Kept fair: it cannot be placed near a living player (1.5 m) or a body (3 m), it takes two seconds to form and never tells who placed it. Each ghost has <em>Cold Spots Per Ghost</em> (default 2) per round; a meeting melts them all. Everybody in the lobby needs the mod while it is on.</p>",
+            de: "<p>Standardmäßig aus (ID 2190, General-Reiter). Geister bekommen den Knopf <strong>CHILL</strong> (G) und hinterlassen eine Kältestelle auf dem Boden, die sich innerhalb von zwei Sekunden bildet und nach einer Weile schmilzt. Ein lebender Spieler, der hindurchläuft, fröstelt: Atemwolken, die alle in der Nähe sehen, und Frost am Rand des eigenen Bildschirms; steht <em>Cold Spot Chill</em> auf Breath + Slow, dazu eine kurze Verlangsamung.</p><p>Fair gehalten: Sie lässt sich nicht nahe an einem lebenden Spieler (1,5 m) oder einer Leiche (3 m) setzen, braucht zwei Sekunden zum Bilden und verrät nie, wer sie gesetzt hat. Jeder Geist hat <em>Cold Spots Per Ghost</em> (Standard 2) pro Runde; ein Meeting lässt alle schmelzen. Solange es an ist, braucht jeder in der Lobby die Mod.</p>"
+          }
+        },
+        {
           id: "mirrors",
           title: { en: "Haunted Mirrors", de: "Spukspiegel" },
           summary: {
@@ -6625,12 +7154,66 @@ const HALLOWEEN = {
           id: "hollowmere-tasks",
           title: { en: "Tasks and sabotages", de: "Aufgaben und Sabotagen" },
           summary: {
-            en: "Every task has its own minigame in the house style. Large adds five tasks.",
-            de: "Jede Aufgabe hat ein eigenes Minispiel im Hausstil. Large bringt fünf Aufgaben dazu."
+            en: "26 hand-built minigames in the style of the film set (1.2.0). Large adds five tasks.",
+            de: "26 handgebaute Minispiele im Stil des Filmsets (1.2.0). Large bringt fünf Aufgaben dazu."
           },
           body: {
-            en: "<p><strong>Both sizes:</strong> Rewire the Set Lights, Sign the Call Sheet, Balance the Dimmer Board, Chart the Stars, Sweep the Chimney, Route Generator Power, Light the Ward Candles, Focus the Telescope, Open the Puzzle Box, Back Up the Dailies, Tune the Generator, Shoo the Bats, Take Out the Trash, Refuel the Generators, Mix the Fake Blood, Makeup Check, Set the Seance Table, Make Burger, Unlock the Safe and Release the Boiler Pressure (one pass since 1.1.5, it was three).</p><p><strong>Large only:</strong> Water the Plants, Roast Marshmallows, Tune the Generator (a second one, at the generator of the Crew Camp), Grab Lunch and <strong>Feed the Plant</strong> (1.1.0): hold a piece of meat to each of the four mouths of the giant plant in the greenhouse (needs Unknown's Atlas 1.1.2).</p><ul><li><strong>Set the Seance Table</strong> is a spirit board: it spells a word and you trace it with the planchette.</li><li><strong>Make Burger</strong> is the Airship task and waits at the kitchen stove; Unlock the Safe is the Airship safe.</li></ul><p><strong>Sabotages</strong> carry the map's names: The Ritual Escalates (Reactor), Smoke in the Chimney (Oxygen, both O2 consoles are kept, on Large one of them outside on the terrace), Set Lights Down (Lights) and Radio Silence (Comms). On Large the Angel Breakout comes on top, see below.</p><p><strong>Tasks spread out (1.1.6).</strong> Consoles moved from overfull rooms into rooms that had little to do: 9 stations in the large manor, 7 in the small one. The task list names the room a station really stands in. All 23 own minigames carry the Hollowmere title plaque with a progress bar and a green stamp. Ravenhollow got the same pass and a plaque made of gravestone.</p>",
-            de: "<p><strong>Beide Größen:</strong> Rewire the Set Lights, Sign the Call Sheet, Balance the Dimmer Board, Chart the Stars, Sweep the Chimney, Route Generator Power, Light the Ward Candles, Focus the Telescope, Open the Puzzle Box, Back Up the Dailies, Tune the Generator, Shoo the Bats, Take Out the Trash, Refuel the Generators, Mix the Fake Blood, Makeup Check, Set the Seance Table, Make Burger, Unlock the Safe und Release the Boiler Pressure (seit 1.1.5 ein Durchgang statt drei).</p><p><strong>Nur Large:</strong> Water the Plants, Roast Marshmallows, Tune the Generator (eine zweite, am Generator des Crew Camps), Grab Lunch und <strong>Feed the Plant</strong> (1.1.0): Halte ein Stück Fleisch an jedes der vier Mäuler der Riesenpflanze im Gewächshaus (braucht Unknown's Atlas 1.1.2).</p><ul><li><strong>Set the Seance Table</strong> ist ein Geisterbrett: Es buchstabiert ein Wort, und du fährst es mit dem Planchette nach.</li><li><strong>Make Burger</strong> ist die Airship-Aufgabe und wartet am Küchenherd; Unlock the Safe ist der Airship-Tresor.</li></ul><p><strong>Sabotagen</strong> tragen die Namen der Karte: The Ritual Escalates (Reactor), Smoke in the Chimney (Oxygen, beide O2-Konsolen bleiben, auf Large eine davon draußen auf der Terrasse), Set Lights Down (Lights) und Radio Silence (Comms). Auf Large kommt der Angel Breakout obendrauf, siehe unten.</p><p><strong>Aufgaben verteilt (1.1.6).</strong> Konsolen sind aus überfüllten Räumen in Räume mit wenig Aufgaben umgezogen: 9 Stationen in der großen Villa, 7 in der kleinen. Die Aufgabenliste nennt den Raum, in dem eine Station wirklich steht. Alle 23 eigenen Minispiele tragen das Hollowmere-Titelschild mit Fortschrittsleiste und grünem Stempel. Ravenhollow hat denselben Durchgang und ein Schild aus Grabstein bekommen.</p>"
+            en: "<p>Since 1.2.0 the manor has hand-built minigames for 26 tasks and sabotages, each with its own pictures and texts (needs Unknown's Atlas 1.2.0).</p>" + tbl(["Task or sabotage", "What you do"], [
+              ["Record the Screams", "Record a tape (Upload Data)."],
+              ["Take Out the Trash", "Fill the sack."],
+              ["Fix the Pumpkin Lights", "Hang up the string of bulbs (Fix Wiring)."],
+              ["Sign the Call Sheet", "Sign the book (Swipe Card)."],
+              ["Unlock the Safe", "Crack the wall safe."],
+              ["Balance the Dimmer Board", "Balance the dimmer board."],
+              ["Release the Boiler Pressure", "Let off the boiler pressure, once instead of three times in the same spot (Reset Breakers)."],
+              ["Route Generator Power", "Patch the power board (Divert Power)."],
+              ["Chart the Stars", "Find the constellations The Hunter, The Coffin and The Twins."],
+              ["Focus the Telescope", "Focus the telescope; now and then a witch flies past."],
+              ["Sweep the Chimney", "Sweep the chimney shaft."],
+              ["Open the Puzzle Box", "Solve the sliding box with the runes of the map."],
+              ["Mix the Fake Blood", "Mix it by the recipe card (Inspect Sample)."],
+              ["Refuel the Generators", "Pump fuel with a hand pump at the canister and pour it in."],
+              ["Water the Plants", "Water each plant by measure."],
+              ["Feed the Plant", "Feed every mouth of the giant plant."],
+              ["Roast Marshmallows", "Toast each one."],
+              ["Tune the Generator", "Pull-start the generator."],
+              ["Grab Lunch", "Serve the orders."],
+              ["Light the Ward Candles", "Light the candles with a match (Prime Shields)."],
+              ["Clear the Prop Chute", "Free the wedged props at the top, then sort bones and pumpkin scraps at the bottom (Empty Chute)."],
+              ["Bake Spooky Cookies", "Cut out bat, pumpkin, ghost and bone in the kitchen and bake them."],
+              ["Rekindle the Hearth", "Sabotage, oxygen: logs, a match and the bellows."],
+              ["Set Lights Down", "Sabotage, lights: find the burnt fuse by candlelight."],
+              ["The Ritual Escalates", "Sabotage, reactor: wipe the ectoplasm off the five seals of the summoning circle."],
+              ["Radio Silence", "Sabotage, comms: knock the cobwebs off the mast and find the crew in the static."]
+            ]) + "<p>Shoo the Bats, Makeup Check and <strong>Set the Seance Table</strong> (a spirit board: it spells a word and you trace it with the planchette) keep their earlier form.</p><p><strong>Large only:</strong> Water the Plants, Roast Marshmallows, a second Tune the Generator at the generator of the Crew Camp, Grab Lunch and Feed the Plant.</p><p><strong>Sabotages</strong> are The Ritual Escalates (Reactor), Rekindle the Hearth (Oxygen, both O2 consoles are kept, on Large one of them outside on the terrace), Set Lights Down (Lights) and Radio Silence (Comms). On Large the Angel Breakout comes on top, see below.</p><p><strong>Visible tasks (1.2.0).</strong> Light the Ward Candles lights three candle flames, Shoo the Bats sends bats flying and Empty Garbage raises a puff of dust, visible to every player. The game option <em>Visual Tasks</em> applies.</p><p><strong>Consoles and map (1.2.0, through Unknown's Atlas).</strong> Your own consoles show their state (sparkle for the next step, yellow badge while in progress, green check when done), and the overview map marks your tasks with a symbol for the kind of task.</p><p><strong>Tasks spread out (1.1.6).</strong> Consoles moved from overfull rooms into rooms that had little to do: 9 stations in the large manor, 7 in the small one. The task list names the room a station really stands in. Every own minigame carries the Hollowmere title plaque with a progress bar and a green stamp. Ravenhollow got the same pass and a plaque made of gravestone.</p>",
+            de: "<p>Seit 1.2.0 hat das Anwesen handgebaute Minispiele für 26 Aufgaben und Sabotagen, jedes mit eigenen Bildern und Texten (braucht Unknown's Atlas 1.2.0).</p>" + tbl(["Aufgabe oder Sabotage", "Was du tust"], [
+              ["Record the Screams", "Ein Band aufnehmen (Upload Data)."],
+              ["Take Out the Trash", "Den Sack füllen."],
+              ["Fix the Pumpkin Lights", "Die Lichterkette aufhängen (Fix Wiring)."],
+              ["Sign the Call Sheet", "Im Buch unterschreiben (Swipe Card)."],
+              ["Unlock the Safe", "Den Wandtresor knacken."],
+              ["Balance the Dimmer Board", "Das Dimmerpult abgleichen."],
+              ["Release the Boiler Pressure", "Den Kesseldruck ablassen, einmal statt dreimal an derselben Stelle (Reset Breakers)."],
+              ["Route Generator Power", "Die Stecktafel verkabeln (Divert Power)."],
+              ["Chart the Stars", "Die Sternbilder The Hunter, The Coffin und The Twins finden."],
+              ["Focus the Telescope", "Das Teleskop scharfstellen; ab und zu fliegt eine Hexe vorbei."],
+              ["Sweep the Chimney", "Den Kaminschacht fegen."],
+              ["Open the Puzzle Box", "Die Schiebebox mit den Runen der Karte lösen."],
+              ["Mix the Fake Blood", "Nach der Rezeptkarte anrühren (Inspect Sample)."],
+              ["Refuel the Generators", "Am Kanister mit der Handpumpe Sprit pumpen und eingießen."],
+              ["Water the Plants", "Jede Pflanze nach Maß gießen."],
+              ["Feed the Plant", "Jedes Maul der Riesenpflanze füttern."],
+              ["Roast Marshmallows", "Jeden rösten."],
+              ["Tune the Generator", "Den Generator am Seil anwerfen."],
+              ["Grab Lunch", "Die Bestellungen ausgeben."],
+              ["Light the Ward Candles", "Die Kerzen mit einem Streichholz anzünden (Prime Shields)."],
+              ["Clear the Prop Chute", "Oben die verklemmten Requisiten lösen, dann unten Knochen und Kürbisreste sortieren (Empty Chute)."],
+              ["Bake Spooky Cookies", "In der Küche Fledermaus, Kürbis, Geist und Knochen ausstechen und backen."],
+              ["Rekindle the Hearth", "Sabotage Sauerstoff: Holzscheite, Streichholz und Blasebalg."],
+              ["Set Lights Down", "Sabotage Licht: die durchgebrannte Sicherung bei Kerzenschein finden."],
+              ["The Ritual Escalates", "Sabotage Reaktor: das Ektoplasma von den fünf Siegeln des Beschwörungskreises wischen."],
+              ["Radio Silence", "Sabotage Comms: die Spinnweben vom Mast klopfen und die Crew im Rauschen finden."]
+            ]) + "<p>Shoo the Bats, Makeup Check und <strong>Set the Seance Table</strong> (ein Geisterbrett: Es buchstabiert ein Wort, und du fährst es mit dem Planchette nach) bleiben in ihrer früheren Form.</p><p><strong>Nur Large:</strong> Water the Plants, Roast Marshmallows, ein zweites Tune the Generator am Generator des Crew Camps, Grab Lunch und Feed the Plant.</p><p><strong>Sabotagen</strong> heißen The Ritual Escalates (Reactor), Rekindle the Hearth (Oxygen, beide O2-Konsolen bleiben, auf Large eine davon draußen auf der Terrasse), Set Lights Down (Lights) und Radio Silence (Comms). Auf Large kommt der Angel Breakout obendrauf, siehe unten.</p><p><strong>Sichtbare Aufgaben (1.2.0).</strong> Light the Ward Candles entzündet drei Kerzenflammen, Shoo the Bats lässt Fledermäuse auffliegen und Empty Garbage wirbelt eine Staubwolke auf, für jeden Spieler sichtbar. Die Spieloption <em>Visual Tasks</em> gilt.</p><p><strong>Konsolen und Karte (1.2.0, über Unknown's Atlas).</strong> Deine eigenen Konsolen zeigen ihren Zustand (Funkeln beim nächsten Schritt, gelbes Abzeichen während der Aufgabe, grüner Haken, wenn fertig), und die Übersichtskarte markiert deine Aufgaben mit einem Symbol für die Art der Aufgabe.</p><p><strong>Aufgaben verteilt (1.1.6).</strong> Konsolen sind aus überfüllten Räumen in Räume mit wenig Aufgaben umgezogen: 9 Stationen in der großen Villa, 7 in der kleinen. Die Aufgabenliste nennt den Raum, in dem eine Station wirklich steht. Jedes eigene Minispiel trägt das Hollowmere-Titelschild mit Fortschrittsleiste und grünem Stempel. Ravenhollow hat denselben Durchgang und ein Schild aus Grabstein bekommen.</p>"
           }
         },
         {
@@ -6690,7 +7273,7 @@ const HALLOWEEN = {
           },
           body: {
             en: "<p><strong>The book.</strong> On the reading table of the Long Library (<strong>READ</strong>). At most half of the players may read it; the host hands the permission out as a secret task line in the task list. It opens with a page showing the candle circle and its numbers (1 at the top, then clockwise, as in the Seance Parlour); the warning has its own page with the poltergeist. On Hard a second, hidden book stands in the study.</p><p><strong>The candles.</strong> The pentagram in the Seance Parlour has five candles (<strong>LIGHT</strong>). Who lights them does not matter, the host remembers the order, and whoever lights the fifth summons. <em>Summoning Circle</em> (ID 1954) sets the rules:</p><ul><li><strong>Easy</strong> (default): one fixed order calls a good being (Tyrael, Castiel or Bobby, rolled), every other order a demon.</li><li><strong>Hard</strong>: every being has its own order on the book pages; Castiel and Bobby are in the hidden second book. Any other order calls a rolled demon.</li><li><strong>Off</strong>: the old ritual. When all five candles burn, the demon of the circle stands up.</li></ul><p>Summoning without having read a book calls a restless ghost (4 s, with its own picture since 1.1.3). <em>Summoning Without Reading</em> (ID 1957) decides what that does: <strong>Instant Kill</strong> (default, the body lies in two halves) or <strong>No Kill</strong> (a harmless appearance).</p>" + tbl(["Being", "Effect (lasts 25 s on screen)"], [
-              ["Tyrael", "Armour for crew and neutrals until the next meeting."],
+              ["Tyrael", "Armour for crew and neutrals until the next meeting: it blocks one attack and then breaks. The saved player reads <em>Your armour stopped an attack. It is broken now.</em> (reliable since 1.2.0)."],
               ["Castiel", "Grace for crew and neutrals: protection from the next ejection."],
               ["Bobby", "The Weeping Angels sleep until the next meeting."],
               ["Diablo, Baal", "Demons. Armour for the Impostors until the next meeting, and they kill 2 to 3 players who come too close. Fire: charred body."],
@@ -6699,7 +7282,7 @@ const HALLOWEEN = {
               ["Shadow Pact", "A page that only Impostors see. Once per game it absorbs one demonic attack before the next meeting."]
             ]) + "<p>Every being has its own voice lines and stingers. You can put your own sounds into <code>BepInEx\\config\\UnknownsHalloween\\sounds\\summon_&lt;being&gt;.wav</code> (or <code>.ogg</code>) to replace them.</p><p><strong>Kill scenes (1.1.5).</strong> Whoever dies to a being sees its own scene, rendered in Blender (120 frames, 1280 x 800, 24 fps): Diablo burns the victim with a jet of flame, Baal's tentacles and a pillar of fire, Mephisto's poison fog, Cthulhu's lightning in a thunderstorm, and the restless ghost that comes through the wall and passes through the victim. The scenes are downloaded in the background; until they are there, the old pentagram scene plays.</p>",
             de: "<p><strong>Das Buch.</strong> Auf dem Lesetisch der Long Library (<strong>READ</strong>). Höchstens die Hälfte der Spieler darf es lesen; der Host vergibt die Erlaubnis als geheime Aufgabenzeile in der Aufgabenliste. Es beginnt mit einer Seite, die den Kerzenkreis mit seinen Nummern zeigt (1 oben, dann im Uhrzeigersinn, wie im Seance Parlour); die Warnung hat eine eigene Seite mit dem Poltergeist. Auf Hard steht ein zweites, verstecktes Buch im Arbeitszimmer (Study).</p><p><strong>Die Kerzen.</strong> Das Pentagramm im Seance Parlour hat fünf Kerzen (<strong>LIGHT</strong>). Wer sie anzündet, ist egal, der Host merkt sich die Reihenfolge, und wer die fünfte anzündet, beschwört. <em>Summoning Circle</em> (ID 1954) legt die Regeln fest:</p><ul><li><strong>Easy</strong> (Standard): Eine feste Reihenfolge ruft ein gutes Wesen (Tyrael, Castiel oder Bobby, gewürfelt), jede andere einen Dämon.</li><li><strong>Hard</strong>: Jedes Wesen hat seine eigene Reihenfolge auf den Buchseiten; Castiel und Bobby stehen im versteckten zweiten Buch. Jede andere Reihenfolge ruft einen gewürfelten Dämon.</li><li><strong>Off</strong>: das alte Ritual. Brennen alle fünf Kerzen, steht der Dämon des Kreises auf.</li></ul><p>Wer beschwört, ohne ein Buch gelesen zu haben, ruft einen ruhelosen Geist (4 s, seit 1.1.3 mit eigenem Bild). <em>Summoning Without Reading</em> (ID 1957) bestimmt, was der tut: <strong>Instant Kill</strong> (Standard, die Leiche liegt in zwei Hälften) oder <strong>No Kill</strong> (ein harmloser Auftritt).</p>" + tbl(["Wesen", "Wirkung (bleibt 25 s auf dem Bildschirm)"], [
-              ["Tyrael", "Rüstung für Crew und Neutrale bis zum nächsten Meeting."],
+              ["Tyrael", "Rüstung für Crew und Neutrale bis zum nächsten Meeting: Sie hält einen Angriff auf und zerbricht dann. Der Gerettete liest <em>Your armour stopped an attack. It is broken now.</em> (zuverlässig seit 1.2.0)."],
               ["Castiel", "Gnade für Crew und Neutrale: Schutz vor dem nächsten Rauswurf."],
               ["Bobby", "Die Weeping Angels schlafen bis zum nächsten Meeting."],
               ["Diablo, Baal", "Dämonen. Rüstung für die Impostoren bis zum nächsten Meeting, und sie töten 2 bis 3 Spieler, die ihnen zu nahe kommen. Feuer: verkohlte Leiche."],
@@ -6805,6 +7388,19 @@ const HALLOWEEN = {
           }
         },
         {
+          id: "ravenhollow-signature",
+          title: { en: "Signature and visible tasks", de: "Signatur- und sichtbare Aufgaben" },
+          badges: [{ en: "New in 1.2.0", de: "Neu in 1.2.0" }],
+          summary: {
+            en: "Two tasks that exist only here, and three tasks everyone can see you do.",
+            de: "Zwei Aufgaben, die es nur hier gibt, und drei Aufgaben, bei denen alle zusehen können."
+          },
+          body: {
+            en: "<p>Both signature tasks have their own console with their own artwork and are dealt like any other task (needs Unknown's Atlas 1.2.0):</p><ul><li><strong>Water the Grave Flowers</strong> at the Old Graves, next to the fresh grave: hold the watering can over every bed.</li><li><strong>Piece Together the Headstone</strong> in the Mausoleum, next to the grave slab: the headstone puzzle.</li></ul><p><strong>Visible tasks.</strong> Prime Shields lights three candle flames, Clear Asteroids sends ravens flying and Empty Garbage whirls up leaves. Every player sees the effect at the console, so these three work as proof. The game option <em>Visual Tasks</em> applies.</p><p>Through Unknown's Atlas your own consoles also show their state, and the overview map marks your tasks with a symbol for the kind of task.</p>",
+            de: "<p>Beide Signatur-Aufgaben haben eine eigene Konsole mit eigenem Bild und werden wie jede andere Aufgabe verteilt (braucht Unknown's Atlas 1.2.0):</p><ul><li><strong>Water the Grave Flowers</strong> bei den Old Graves, neben dem frischen Grab: die Gießkanne über jedes Beet halten.</li><li><strong>Piece Together the Headstone</strong> im Mausoleum, neben der Grabplatte: das Grabstein-Puzzle.</li></ul><p><strong>Sichtbare Aufgaben.</strong> Prime Shields entzündet drei Kerzenflammen, Clear Asteroids lässt Raben auffliegen und Empty Garbage wirbelt Laub auf. Jeder Spieler sieht den Effekt an der Konsole, diese drei taugen also als Beweis. Die Spieloption <em>Visual Tasks</em> gilt.</p><p>Über Unknown's Atlas zeigen deine eigenen Konsolen außerdem ihren Zustand, und die Übersichtskarte markiert deine Aufgaben mit einem Symbol für die Art der Aufgabe.</p>"
+          }
+        },
+        {
           id: "ravenhollow-weather",
           title: { en: "Fog, death knell and miasma", de: "Nebel, Totenglocke und Miasma" },
           summary: {
@@ -6861,6 +7457,18 @@ const HALLOWEEN = {
           body: {
             en: hwOptTbl("en", HW_OPTS_MODES),
             de: hwOptTbl("de", HW_OPTS_MODES)
+          }
+        },
+        {
+          id: "opts-mechanics",
+          title: { en: "Cobweb Trap and Ghost Cold Spots", de: "Cobweb Trap und Ghost Cold Spots" },
+          summary: {
+            en: "Cobweb Trap (Impostor tab) and Ghost Cold Spots (General tab).",
+            de: "Cobweb Trap (Impostor-Reiter) und Ghost Cold Spots (General-Reiter)."
+          },
+          body: {
+            en: hwOptTbl("en", HW_OPTS_MECH),
+            de: hwOptTbl("de", HW_OPTS_MECH)
           }
         },
         {
@@ -6990,12 +7598,12 @@ const HALLOWEEN = {
           id: "assets-download",
           title: { en: "Download in the background", de: "Download im Hintergrund" },
           summary: {
-            en: "42 packages, about 280 MB, checked by SHA-256. Costumes and maps appear once their packages are complete.",
-            de: "42 Pakete, rund 280 MB, per SHA-256 geprüft. Kostüme und Karten erscheinen, sobald ihre Pakete vollständig sind."
+            en: "52 packages, about 390 MB, checked by SHA-256. Costumes and maps appear once their packages are complete.",
+            de: "52 Pakete, rund 390 MB, per SHA-256 geprüft. Kostüme und Karten erscheinen, sobald ihre Pakete vollständig sind."
           },
           body: {
-            en: "<p>Since 0.1.2 the costume, kill scene, spider leg and map pictures come as packages (<code>.hwp</code>) from the asset repository instead of the DLL, which shrank it from 97.9 MB to about 10 MB. The packages are stored in <code>BepInEx\\halloween-assets</code>.</p><ul><li><strong>Start.</strong> Packages whose size and timestamp match the last confirmed state count as present right away, so costumes and maps are ready on a normal start without waiting. A background task then checks every package in full (SHA-256); whatever is missing or different is downloaded.</li><li><strong>Download.</strong> Four at a time, in the background, with retries and pauses in between. The biggest package is the intro film of Hollowmere Manor (about 85 MB).</li><li><strong>Costumes and maps appear only once their packages are complete.</strong> Hollowmere Manor and Ravenhollow Cemetery join Unknown's Atlas as soon as theirs are there, right away on a normal start, otherwise when the download is done.</li><li><strong>No access.</strong> If the asset repository cannot be reached, the mod writes one line to the log, tries again on the next start and runs without costumes and the two maps until then.</li><li><strong>Tidying up.</strong> When all packages are confirmed, the mod deletes everything in its own folder that does not belong to the current catalog (old packages, foreign files), and half-finished downloads at start. It never touches anything outside the folder.</li></ul><p>Each version of the mod names the catalog tag it needs (1.1.0: v35), so an update downloads only what changed. Online costumes follow the costume list of the main branch, see Costumes.</p>",
-            de: "<p>Seit 0.1.2 kommen die Bilder der Kostüme, Kill-Szenen, Spinnenbeine und Karten als Pakete (<code>.hwp</code>) aus dem Asset-Repository statt aus der DLL, die dadurch von 97,9 MB auf rund 10 MB geschrumpft ist. Die Pakete liegen in <code>BepInEx\\halloween-assets</code>.</p><ul><li><strong>Start.</strong> Pakete, deren Größe und Zeitstempel zum zuletzt bestätigten Stand passen, gelten sofort als vorhanden, Kostüme und Karten stehen bei einem normalen Start also ohne Warten bereit. Danach prüft ein Hintergrund-Task jedes Paket vollständig (SHA-256); was fehlt oder abweicht, wird geladen.</li><li><strong>Download.</strong> Vier gleichzeitig, im Hintergrund, mit Wiederholungen und Pausen dazwischen. Das größte Paket ist der Einführungsfilm von Hollowmere Manor (rund 85 MB).</li><li><strong>Kostüme und Karten erscheinen erst, wenn ihre Pakete vollständig sind.</strong> Hollowmere Manor und Ravenhollow Cemetery melden sich bei Unknown's Atlas an, sobald ihre da sind, bei einem normalen Start sofort, sonst nach dem Download.</li><li><strong>Kein Zugriff.</strong> Ist das Asset-Repository nicht erreichbar, schreibt die Mod eine Zeile ins Log, versucht es beim nächsten Start erneut und läuft bis dahin ohne Kostüme und die beiden Karten.</li><li><strong>Aufräumen.</strong> Sind alle Pakete bestätigt, löscht die Mod im eigenen Ordner alles, was nicht zum aktuellen Katalog gehört (alte Pakete, Fremddateien), und beim Start halbfertige Downloads. Außerhalb des Ordners fasst sie nie etwas an.</li></ul><p>Jede Version der Mod nennt den Katalog-Tag, den sie braucht (1.1.0: v35), ein Update lädt also nur, was sich geändert hat. Online-Kostüme folgen der Kostümliste des Hauptzweigs, siehe Kostüme.</p>"
+            en: "<p>Since 0.1.2 the costume, kill scene, spider leg and map pictures come as packages (<code>.hwp</code>) from the asset repository instead of the DLL, which shrank it from 97.9 MB to about 10 MB. The packages are stored in <code>BepInEx\\halloween-assets</code>. Since 1.2.0 omens, spook moments, lobby games, the meeting look, end screen backdrops, ghost props, task skins, the zombie mode, the summoning art, the music and the Trick or Treat pictures come as packages too. While one is still loading, the mod shows simple drawn stand-ins and switches to the real pictures as soon as they arrive; the small packages for menu and lobby load first, and the music joins the playlist once its package is there.</p><ul><li><strong>Start.</strong> Packages whose size and timestamp match the last confirmed state count as present right away, so costumes and maps are ready on a normal start without waiting. A background task then checks every package in full (SHA-256); whatever is missing or different is downloaded.</li><li><strong>Download.</strong> Four at a time, in the background, with retries and pauses in between. The biggest package is the intro film of Hollowmere Manor (about 85 MB).</li><li><strong>Costumes and maps appear only once their packages are complete.</strong> Hollowmere Manor and Ravenhollow Cemetery join Unknown's Atlas as soon as theirs are there, right away on a normal start, otherwise when the download is done.</li><li><strong>No access.</strong> If the asset repository cannot be reached, the mod writes one line to the log, tries again on the next start and runs without costumes and the two maps until then.</li><li><strong>Tidying up.</strong> When all packages are confirmed, the mod deletes everything in its own folder that does not belong to the current catalog (old packages, foreign files), and half-finished downloads at start. It never touches anything outside the folder.</li></ul><p>Each version of the mod names the catalog tag it needs (1.2.0: v43), so an update downloads only what changed. Online costumes follow the costume list of the main branch, see Costumes.</p>",
+            de: "<p>Seit 0.1.2 kommen die Bilder der Kostüme, Kill-Szenen, Spinnenbeine und Karten als Pakete (<code>.hwp</code>) aus dem Asset-Repository statt aus der DLL, die dadurch von 97,9 MB auf rund 10 MB geschrumpft ist. Die Pakete liegen in <code>BepInEx\\halloween-assets</code>. Seit 1.2.0 kommen auch Omen, Spukmomente, Lobby-Spiele, die Meeting-Optik, die Endbildschirm-Hintergründe, die Geister-Requisiten, die Aufgaben-Skins, der Zombie-Modus, die Beschwörungsbilder, die Musik und die Trick-or-Treat-Bilder als Pakete. Solange eines noch lädt, zeigt die Mod schlichte gezeichnete Platzhalter und wechselt zu den echten Bildern, sobald sie da sind; die kleinen Pakete für Menü und Lobby laden zuerst, und die Musik kommt in die Playlist, sobald ihr Paket da ist.</p><ul><li><strong>Start.</strong> Pakete, deren Größe und Zeitstempel zum zuletzt bestätigten Stand passen, gelten sofort als vorhanden, Kostüme und Karten stehen bei einem normalen Start also ohne Warten bereit. Danach prüft ein Hintergrund-Task jedes Paket vollständig (SHA-256); was fehlt oder abweicht, wird geladen.</li><li><strong>Download.</strong> Vier gleichzeitig, im Hintergrund, mit Wiederholungen und Pausen dazwischen. Das größte Paket ist der Einführungsfilm von Hollowmere Manor (rund 85 MB).</li><li><strong>Kostüme und Karten erscheinen erst, wenn ihre Pakete vollständig sind.</strong> Hollowmere Manor und Ravenhollow Cemetery melden sich bei Unknown's Atlas an, sobald ihre da sind, bei einem normalen Start sofort, sonst nach dem Download.</li><li><strong>Kein Zugriff.</strong> Ist das Asset-Repository nicht erreichbar, schreibt die Mod eine Zeile ins Log, versucht es beim nächsten Start erneut und läuft bis dahin ohne Kostüme und die beiden Karten.</li><li><strong>Aufräumen.</strong> Sind alle Pakete bestätigt, löscht die Mod im eigenen Ordner alles, was nicht zum aktuellen Katalog gehört (alte Pakete, Fremddateien), und beim Start halbfertige Downloads. Außerhalb des Ordners fasst sie nie etwas an.</li></ul><p>Jede Version der Mod nennt den Katalog-Tag, den sie braucht (1.2.0: v43), ein Update lädt also nur, was sich geändert hat. Online-Kostüme folgen der Kostümliste des Hauptzweigs, siehe Kostüme.</p>"
           }
         },
         {
@@ -7009,7 +7617,7 @@ const HALLOWEEN = {
             en: tbl(["Path (below BepInEx)", "Content"], [
               ["<code>halloween-assets</code>", "The asset packages (<code>.hwp</code>) and the file that remembers the confirmed state."],
               ["<code>halloween-assets\\extra</code>", "Packages of the online costumes."],
-              ["<code>cache\\UnknownsHalloween\\music</code>", "The four spooky classics, written once and rewritten only when the embedded file differs, because the music manager reads files from disk."],
+              ["<code>cache\\UnknownsHalloween\\music</code>", "The four spooky classics, written once from the asset package and rewritten only when it differs, because the music manager reads files from disk."],
               ["<code>config\\UnknownsHalloween\\radio_mic.txt</code>", "The players who may use the radio microphone."],
               ["<code>config\\UnknownsHalloween\\sounds</code>", "Your own <code>summon_&lt;being&gt;.wav</code> or <code>.ogg</code> to replace the summoning sounds."],
               ["<code>config</code>", "<code>com.daunknown.unknownshalloween.cfg</code> (local settings) and the three cards <code>.treats.cfg</code>, <code>.omens.cfg</code>, <code>.lobby.cfg</code>."]
@@ -7017,7 +7625,7 @@ const HALLOWEEN = {
             de: tbl(["Pfad (unterhalb von BepInEx)", "Inhalt"], [
               ["<code>halloween-assets</code>", "Die Asset-Pakete (<code>.hwp</code>) und die Datei, die den bestätigten Stand merkt."],
               ["<code>halloween-assets\\extra</code>", "Pakete der Online-Kostüme."],
-              ["<code>cache\\UnknownsHalloween\\music</code>", "Die vier Gruselklassiker, einmal geschrieben und nur neu geschrieben, wenn die eingebettete Datei abweicht, weil der Musik-Manager Dateien von der Platte liest."],
+              ["<code>cache\\UnknownsHalloween\\music</code>", "Die vier Gruselklassiker, einmal aus dem Asset-Paket geschrieben und nur neu geschrieben, wenn sie abweicht, weil der Musik-Manager Dateien von der Platte liest."],
               ["<code>config\\UnknownsHalloween\\radio_mic.txt</code>", "Die Spieler, die das Funkmikrofon nutzen dürfen."],
               ["<code>config\\UnknownsHalloween\\sounds</code>", "Deine eigenen <code>summon_&lt;Wesen&gt;.wav</code> oder <code>.ogg</code>, um die Beschwörungsklänge zu ersetzen."],
               ["<code>config</code>", "<code>com.daunknown.unknownshalloween.cfg</code> (lokale Einstellungen) und die drei Karten <code>.treats.cfg</code>, <code>.omens.cfg</code>, <code>.lobby.cfg</code>."]
@@ -7043,8 +7651,8 @@ const HALLOWEEN = {
             de: "Jeder Spieler meldet seine Version und ob seine Kostümpakete geladen sind. Der Host kann nicht starten, solange ein Feature mit Spielwirkung an ist und jemand fehlt."
           },
           body: {
-            en: "<p>Every client says hello to everyone: its Halloween version (four parts) and whether its costume packages are loaded. This is sent once a local player exists and again whenever somebody joins. The check does not run in Freeplay.</p><ul><li><strong>Features with a gameplay effect</strong> need the mod on every client: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Trick or Treat, Omens, Spook moments, Zombie Outbreak, Sole Survivor and Masquerade Ball. While one is on and somebody is missing the mod or has a different version, the lobby shows the host a warning with their names (<em>Unknown's Halloween missing or different: ...</em>), and starting the game is blocked with a message.</li><li>The Masquerade Ball additionally needs everybody's costume packages, the host's included.</li><li><strong>Cosmetics</strong> (costumes, Halloween look, task skins) do not count: a guest without the mod just does not see them.</li><li>In the round, the role picks and the candy and omen spawns ask the check once more as a second safety net.</li><li>Since 1.0.3 both sides compare versions with four parts. Before that, 1.0.2 and 1.0.2.0 never counted as equal, and every other player showed up as different.</li></ul><p>Hollowmere Manor and Ravenhollow Cemetery have a check of their own through Unknown's Atlas: everybody needs the same version of the map, otherwise the host cannot start on it.</p>",
-            de: "<p>Jeder Client begrüßt alle anderen: mit seiner Halloween-Version (vier Teile) und ob seine Kostümpakete geladen sind. Das wird gesendet, sobald ein lokaler Spieler existiert, und erneut, wenn jemand beitritt. Im Freeplay läuft die Prüfung nicht.</p><ul><li><strong>Features mit Spielwirkung</strong> brauchen die Mod auf jedem Client: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Trick or Treat, Omens, Spook moments, Zombie Outbreak, Sole Survivor und Masquerade Ball. Ist eines an und jemandem fehlt die Mod oder er hat eine andere Version, zeigt die Lobby dem Host eine Warnung mit den Namen (<em>Unknown's Halloween missing or different: ...</em>), und der Spielstart wird mit einer Meldung blockiert.</li><li>Der Masquerade Ball braucht zusätzlich die Kostümpakete aller, die des Hosts eingeschlossen.</li><li><strong>Kosmetik</strong> (Kostüme, Halloween-Optik, Aufgaben-Skins) zählt nicht: Ein Gast ohne die Mod sieht sie einfach nicht.</li><li>In der Runde fragen die Rollenvergabe und die Süßigkeiten- und Omen-Spawns die Prüfung noch einmal ab, als zweites Sicherheitsnetz.</li><li>Seit 1.0.3 vergleichen beide Seiten Versionen mit vier Teilen. Davor galten 1.0.2 und 1.0.2.0 nie als gleich, und jeder andere Spieler erschien als abweichend.</li></ul><p>Hollowmere Manor und Ravenhollow Cemetery haben über Unknown's Atlas eine eigene Prüfung: Alle brauchen dieselbe Version der Karte, sonst kann der Host darauf nicht starten.</p>"
+            en: "<p>Every client says hello to everyone: its Halloween version (four parts) and whether its costume packages are loaded. This is sent once a local player exists and again whenever somebody joins. The check does not run in Freeplay.</p><ul><li><strong>Features with a gameplay effect</strong> need the mod on every client: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Trick or Treat, Omens, Spook moments, Zombie Outbreak, Sole Survivor, Masquerade Ball, Cobweb Trap and Ghost Cold Spots. While one is on and somebody is missing the mod or has a different version, the lobby shows the host a warning with their names (<em>Unknown's Halloween missing or different: ...</em>), and starting the game is blocked with a message.</li><li>The Masquerade Ball additionally needs everybody's costume packages, the host's included.</li><li><strong>Cosmetics</strong> (costumes, Halloween look, task skins) do not count: a guest without the mod just does not see them.</li><li><strong>Extras need the host (1.2.0).</strong> The extras that are on by default (costume kill scenes, Halloween look and costume ghosts, the Guesser spell sound, task skins, titles of the evening) only run when the host has Unknown's Halloween.</li><li>In the round, the role picks and the candy and omen spawns ask the check once more as a second safety net.</li><li>Since 1.0.3 both sides compare versions with four parts. Before that, 1.0.2 and 1.0.2.0 never counted as equal, and every other player showed up as different.</li></ul><p>Hollowmere Manor and Ravenhollow Cemetery have a check of their own through Unknown's Atlas: everybody needs the same version of the map, otherwise the host cannot start on it.</p>",
+            de: "<p>Jeder Client begrüßt alle anderen: mit seiner Halloween-Version (vier Teile) und ob seine Kostümpakete geladen sind. Das wird gesendet, sobald ein lokaler Spieler existiert, und erneut, wenn jemand beitritt. Im Freeplay läuft die Prüfung nicht.</p><ul><li><strong>Features mit Spielwirkung</strong> brauchen die Mod auf jedem Client: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Trick or Treat, Omens, Spook moments, Zombie Outbreak, Sole Survivor, Masquerade Ball, Cobweb Trap und Ghost Cold Spots. Ist eines an und jemandem fehlt die Mod oder er hat eine andere Version, zeigt die Lobby dem Host eine Warnung mit den Namen (<em>Unknown's Halloween missing or different: ...</em>), und der Spielstart wird mit einer Meldung blockiert.</li><li>Der Masquerade Ball braucht zusätzlich die Kostümpakete aller, die des Hosts eingeschlossen.</li><li><strong>Kosmetik</strong> (Kostüme, Halloween-Optik, Aufgaben-Skins) zählt nicht: Ein Gast ohne die Mod sieht sie einfach nicht.</li><li><strong>Extras brauchen den Host (1.2.0).</strong> Die standardmäßig eingeschalteten Extras (Kostüm-Kill-Szenen, Halloween-Optik und Kostüm-Geister, der Guesser-Zauber, Aufgaben-Skins, Titel des Abends) laufen nur, wenn der Host Unknown's Halloween hat.</li><li>In der Runde fragen die Rollenvergabe und die Süßigkeiten- und Omen-Spawns die Prüfung noch einmal ab, als zweites Sicherheitsnetz.</li><li>Seit 1.0.3 vergleichen beide Seiten Versionen mit vier Teilen. Davor galten 1.0.2 und 1.0.2.0 nie als gleich, und jeder andere Spieler erschien als abweichend.</li></ul><p>Hollowmere Manor und Ravenhollow Cemetery haben über Unknown's Atlas eine eigene Prüfung: Alle brauchen dieselbe Version der Karte, sonst kann der Host darauf nicht starten.</p>"
           }
         },
         {
@@ -7064,6 +7672,730 @@ const HALLOWEEN = {
   ]
 };
 
+/* ----- Unknown's Cold Case: cookie effects [name, type, en, de] (h = helps, b = hinders, o = odd), one source for both languages ----- */
+function ccFxTbl(lang, rows) {
+  const de = lang === "de";
+  const type = de ? { h: "hilft", b: "stört", o: "seltsam" } : { h: "helps", b: "hinders", o: "odd" };
+  return tbl(de ? ["Effekt", "Art", "Wirkung"] : ["Effect", "Type", "What it does"], rows.map(r => [r[0], type[r[1]], de ? r[3] : r[2]]));
+}
+
+const CC_FX_HELPS = [
+  ["Iron Gingerbread", "h", "Crew: the next kill on you fails. Impostor: the next Sheriff shot at you fails. Whole round.", "Crew: Der nächste Kill gegen dich scheitert. Impostor: Der nächste Sheriff-Schuss auf dich scheitert. Ganze Runde."],
+  ["Sugar Rush", "h", "40% faster for 5 s.", "5 s lang 40 % schneller."],
+  ["Cinnamon Stick", "h", "8% faster, whole round.", "8 % schneller, ganze Runde."],
+  ["Snow Owl", "h", "20% more vision, whole round.", "20 % mehr Sicht, ganze Runde."],
+  ["Shortcut Shortbread", "h", "Crew: one of your tasks is done. Impostor: your kill cooldown drops by 2.5 s, once.", "Crew: Eine deiner Aufgaben ist erledigt. Impostor: Deine Kill-Abklingzeit sinkt einmal um 2,5 s."],
+  ["Advent Surprise", "h", "Crew: an open task step finishes itself. Impostor: the sabotage cooldown is back to 0.", "Crew: Ein offener Aufgabenschritt erledigt sich selbst. Impostor: Die Sabotage-Abklingzeit steht auf 0."],
+  ["Guiding Star", "h", "For 20 s an arrow points to the nearest body.", "20 s lang zeigt ein Pfeil zur nächsten Leiche."],
+  ["Lucky Almond", "h", "One more emergency meeting. The rare one: it is in a round's draw only now and then.", "Ein Notfallknopf mehr. Die Seltene: Sie ist nur ab und zu in der Ziehung einer Runde."],
+  ["Sleigh Bells", "h", "For 10 s you see players within 6 m through walls.", "10 s lang siehst du Spieler im Umkreis von 6 m durch Wände."],
+  ["Double Decker", "h", "Your vote counts twice in the next meeting.", "Deine Stimme zählt im nächsten Meeting doppelt."],
+  ["Reindeer Compass", "h", "For 15 s an arrow points to the nearest living player.", "15 s lang zeigt ein Pfeil zum nächsten lebenden Spieler."],
+  ["Snow Globe", "h", "You see the admin map for 5 s.", "5 s lang siehst du die Admin-Karte."],
+  ["Sticky Honey", "h", "Whoever kills you is stuck for 5 s afterwards. Whole round.", "Wer dich tötet, klebt danach 5 s lang fest. Ganze Runde."],
+  ["Chimney Mint", "h", "Crew: you may use a vent once. Impostor: two vents are linked for you. Whole round.", "Crew: Du darfst einmal venten. Impostor: Zwei Vents sind für dich verbunden. Ganze Runde."],
+  ["Fresh Snow", "h", "For 15 s you see everyone's footprints.", "15 s lang siehst du die Fußspuren aller Spieler."],
+  ["Homing Humbug", "h", "A button takes you back to the meeting spot once. Whole round.", "Ein Knopf bringt dich einmal zurück zum Treffpunkt. Ganze Runde."],
+  ["Snowman Disguise", "h", "Stand still for 2 s and everybody sees a snowman until you move. Whole round.", "Stehst du 2 s still, sehen alle nur einen Schneemann, bis du dich bewegst. Ganze Runde."],
+  ["Snowball Pocket", "h", "Three snowballs (right click). A hit slows by 30% for 3 s. Whole round.", "Drei Schneebälle (Rechtsklick). Ein Treffer bremst 3 s lang um 30 %. Ganze Runde."],
+  ["Hot Chocolate", "h", "The next bad cookie effect bounces off you. Whole round.", "Der nächste schlechte Plätzchen-Effekt prallt an dir ab. Ganze Runde."],
+  ["Frost Breath", "h", "For 20 s: the first player you touch freezes for 3 s.", "20 s lang: Der erste Spieler, den du berührst, friert 3 s ein."]
+];
+
+const CC_FX_HINDERS = [
+  ["Fruitcake", "b", "30% slower for 30 s.", "30 s lang 30 % langsamer."],
+  ["Snow Flurry", "b", "25% less vision for 60 s.", "60 s lang 25 % weniger Sicht."],
+  ["Lump of Coal", "b", "Crew: one more task. Impostor: your kill cooldown grows by 2.5 s, once.", "Crew: Eine Aufgabe mehr. Impostor: Deine Kill-Abklingzeit wächst einmal um 2,5 s."],
+  ["Hiccups", "b", "60 s of hiccups. Players nearby can hear them.", "60 s Schluckauf. Wer in der Nähe ist, hört ihn."],
+  ["Blown Candle", "b", "Your lights go out for 10 s. Only yours.", "10 s lang gehen deine Lichter aus. Nur deine."],
+  ["Earmuffs", "b", "No game sounds for you for 60 s.", "60 s lang hörst du keine Spielgeräusche."],
+  ["Mulled Wine", "b", "Your sight blurs for 20 s.", "20 s lang verschwimmt deine Sicht."],
+  ["Frozen Fingers", "b", "Crew: no tasks can be opened for 30 s. Impostor: no venting and no kill for 30 s.", "Crew: 30 s lang kannst du keine Aufgaben öffnen. Impostor: 30 s lang kein Venten und kein Kill."],
+  ["Fairy Lights", "b", "You glow for 60 s, even in the dark.", "60 s lang leuchtest du, auch im Dunkeln."],
+  ["Crow Company", "b", "Crows circle above you for 30 s. Everyone sees them.", "30 s lang kreisen Krähen über dir. Alle sehen sie."],
+  ["Hard Nut", "b", "Your emergency button is gone, whole round.", "Dein Notfallknopf ist weg, ganze Runde."],
+  ["Tattletale Tinsel", "b", "The impostors see you for 10 s, and the next meeting tells everyone where you were when it began.", "Die Impostoren sehen dich 10 s lang, und das nächste Meeting verrät allen, wo du bei seinem Beginn warst."],
+  ["Brain Freeze", "b", "Frozen for 3 s.", "3 s lang eingefroren."],
+  ["Black Ice", "b", "Your controls are reversed for 10 s.", "10 s lang ist deine Steuerung vertauscht."],
+  ["Crumb Trail", "b", "For 30 s you leave a trail of crumbs.", "30 s lang hinterlässt du eine Krümelspur."],
+  ["Naughty List", "b", "The Krampus comes and hunts only you for 20 s (see Krampus Event).", "Der Krampus kommt und jagt 20 s lang nur dich (siehe Krampus Event)."],
+  ["Thin Ice", "b", "For 40 s: stand still for 3 s and the ice breaks. You are frozen for 3 s and your open task closes.", "40 s lang: Stehst du 3 s still, bricht das Eis. Du bist 3 s eingefroren, deine offene Aufgabe schließt sich."],
+  ["Avalanche", "b", "Three snowballs fall on you within 30 s. Each one slows you for 2 s.", "In 30 s fallen drei Schneebälle auf dich. Jeder bremst dich 2 s lang."],
+  ["Frozen Pole", "b", "Crew: after your next finished task you are stuck for 4 s. Impostor: after your next kill. Whole round.", "Crew: Nach deiner nächsten erledigten Aufgabe klebst du 4 s fest. Impostor: nach deinem nächsten Kill. Ganze Runde."]
+];
+
+const CC_FX_ODD = [
+  ["Stale Stollen", "o", "10% slower, but armored against one kill. Whole round.", "10 % langsamer, dafür gegen einen Kill gepanzert. Ganze Runde."],
+  ["Brittle", "o", "15% faster, 20% less vision, whole round.", "15 % schneller, 20 % weniger Sicht, ganze Runde."],
+  ["Eggnog", "o", "Your view sways for 20 s, but you are 20% faster.", "20 s lang schwankt dein Bild, dafür bist du 20 % schneller."],
+  ["Sour Stomach", "o", "The effect of your last cookie is gone.", "Die Wirkung deines letzten Plätzchens ist weg."],
+  ["Sparkler", "o", "Acts as another, randomly drawn effect. Your card says which one.", "Wirkt wie ein anderer, zufällig gezogener Effekt. Deine Karte sagt, welcher."],
+  ["Nothing?", "o", "Nothing happens. Or does it? It can be a false alarm on your screen or a short dimming of your sight.", "Nichts passiert. Oder doch? Es kann ein Fehlalarm auf deinem Bildschirm oder eine kurz gedimmte Sicht sein."],
+  ["Swap Cookie", "o", "For 30 s you look like another living player to everyone.", "30 s lang siehst du für alle aus wie ein anderer lebender Spieler."],
+  ["Elf Cookie", "o", "You are smaller and 5% faster, whole round.", "Du bist kleiner und 5 % schneller, ganze Runde."],
+  ["Big Bite", "o", "You are bigger and 5% slower, whole round.", "Du bist größer und 5 % langsamer, ganze Runde."],
+  ["Sugar Crash", "o", "30% faster for 20 s, then 30% slower for 20 s.", "20 s lang 30 % schneller, dann 20 s lang 30 % langsamer."],
+  ["Copycat Cookie", "o", "Acts as the last effect another player ate; if there is none, as a random one.", "Wirkt wie der letzte Effekt, den ein anderer gegessen hat; gibt es keinen, wie ein zufälliger."],
+  ["Frosted Glass", "o", "You are half see-through for everyone for 20 s.", "20 s lang bist du für alle halb durchsichtig."]
+];
+
+/* ----- option rows of Unknown's Cold Case: [name, id, default, en, de], same shape as hwOptTbl ----- */
+const CC_OPTS_MAPS = [
+  ["Winter Summoning Circle", 2220, "On", "The circle, the book and the four beings on Hollowmere Manor: Winter. Heading \"Cold Case: Hollowmere Winter\".", "Kreis, Buch und die vier Wesen auf Hollowmere Manor: Winter. Überschrift \"Cold Case: Hollowmere Winter\"."]
+];
+const CC_OPTS_SNOW = [
+  ["Snowman Bodies", 2230, "On", "Dead bodies turn into snowmen. Looks only.", "Leichen werden zu Schneemännern. Nur Optik."],
+  ["Seconds Until A Body Snows Over", 2231, "6 s", "2 to 30 s, in steps of 2 s.", "2 bis 30 s, in Schritten von 2 s."],
+  ["Footprints In The Snow", 2232, "Off", "Boot prints on the winter maps with snow.", "Stiefelabdrücke auf den Winterkarten mit Schnee."],
+  ["Seconds A Footprint Stays", 2233, "5 s", "2 to 12 s.", "2 bis 12 s."]
+];
+const CC_OPTS_LOBBY = [
+  ["Lobby Snowball Fight", 2234, "On", "Snowballs in the lobby. Looks only.", "Schneebälle in der Lobby. Nur Optik."],
+  ["Lobby Christmas Tree", 2245, "On", "The tree the lobby decorates together. Looks only.", "Der Baum, den die Lobby gemeinsam schmückt. Nur Optik."]
+];
+const CC_OPTS_EVENTS = [
+  ["St. Nicholas Boots (First Round)", 2235, "Off", "One boot per player in the first round.", "Ein Stiefel pro Spieler in der ersten Runde."],
+  ["Krampus Event", 2236, "Off", "The Krampus may appear, at most once per game.", "Der Krampus kann erscheinen, höchstens einmal pro Spiel."],
+  ["Earliest Seconds Into A Round", 2237, "40 s", "20 to 120 s, in steps of 10 s. Up to 30 s are added at random.", "20 bis 120 s, in Schritten von 10 s. Bis zu 30 s kommen zufällig dazu."],
+  ["Seconds The Krampus Hunts", 2238, "40 s", "20 to 90 s, in steps of 5 s.", "20 bis 90 s, in Schritten von 5 s."]
+];
+const CC_OPTS_RULES = [
+  ["Mistletoe Truce", 2240, "Off", "Nobody can be killed under the mistletoe.", "Unter dem Mistelzweig kann niemand getötet werden."],
+  ["Seconds Before The Mistletoe Moves", 2241, "45 s", "20 to 120 s, in steps of 5 s.", "20 bis 120 s, in Schritten von 5 s."],
+  ["Snowed-In Vents", 2242, "Off", "Some vents are covered with snow.", "Ein Teil der Vents ist eingeschneit."],
+  ["Percent Of Vents Snowed In", 2243, "50%", "20% to 80%, in steps of 10%.", "20 % bis 80 %, in Schritten von 10 %."],
+  ["Seconds To Dig A Vent Free", 2244, "3 s", "1 to 8 s.", "1 bis 8 s."]
+];
+const CC_OPTS_WEATHER = [
+  ["Blizzards", 2250, "Off", "A storm once between two meetings.", "Einmal zwischen zwei Meetings ein Sturm."],
+  ["Seconds A Blizzard Lasts", 2251, "20 s", "10 to 40 s, in steps of 5 s.", "10 bis 40 s, in Schritten von 5 s."],
+  ["Vision In A Blizzard (Percent)", 2252, "40%", "20% to 80% of the normal light radius, in steps of 10%.", "20 % bis 80 % des normalen Sichtradius, in Schritten von 10 %."],
+  ["Black Ice Patches", 2253, "Off", "Slippery patches on the floor.", "Rutschige Flecken auf dem Boden."],
+  ["Number Of Ice Patches", 2254, "4", "2 to 8.", "2 bis 8."]
+];
+
+/* ============================================================================
+ * UNKNOWN'S COLD CASE
+ * ==========================================================================*/
+const COLDCASE = {
+  key: "coldcase",
+  name: "Unknown's Cold Case",
+  fullName: { en: "Unknown's Cold Case: winter maps, Christmas Cookies and December lobbies", de: "Unknown's Cold Case: Winterkarten, Christmas Cookies und Dezember-Lobbys" },
+  version: "1.0.0",
+  allClients: true,
+  repo: "https://github.com/DaUnknown-0/UnknownsColdCase",
+  download: "https://github.com/DaUnknown-0/UnknownsColdCase/releases/latest",
+  tagline: {
+    en: "The winter add-on: four winter maps for Unknown's Atlas, the Winter Summoning Circle, Christmas Cookies with 51 effects, winter extras for the round and the lobby, 21 costume hats and five winter pets.",
+    de: "Das Winter-Add-on: vier Winterkarten für Unknown's Atlas, der Winter-Beschwörungskreis, Christmas Cookies mit 51 Effekten, Winter-Extras für Runde und Lobby, 21 Kostüm-Hüte und fünf Wintertiere."
+  },
+  intro: {
+    en: "Unknown's Cold Case is an add-on for Unknown's Collection and runs on its infrastructure: RPC channel, option tabs and round hooks. It brings the winter maps <strong>Hollowmere Manor: Winter</strong>, <strong>Glacier Lodge</strong>, <strong>Krampus Market</strong> and <strong>Christmas Eve Express</strong>, the <strong>Winter Summoning Circle</strong>, <strong>Christmas Cookies</strong>, small winter rules and lobby toys, winter costume hats and winter pets. It is a standalone mod: no other add-on of this family is needed besides Unknown's Collection (and Unknown's Atlas for the maps). The large pictures are not part of the DLL, they are downloaded in the background. <strong>For the maps and for every option that changes the round, everybody in the lobby needs the same version.</strong> The host cannot start while somebody is missing it.",
+    de: "Unknown's Cold Case ist ein Add-on für Unknown's Collection und läuft auf dessen Infrastruktur: RPC-Kanal, Options-Reiter und Runden-Hooks. Es bringt die Winterkarten <strong>Hollowmere Manor: Winter</strong>, <strong>Glacier Lodge</strong>, <strong>Krampus Market</strong> und <strong>Christmas Eve Express</strong>, den <strong>Winter Summoning Circle</strong>, <strong>Christmas Cookies</strong>, kleine Winter-Regeln und Lobby-Spielereien, Winter-Kostüm-Hüte und Wintertiere. Die Mod ist eigenständig: Außer Unknown's Collection (und für die Karten Unknown's Atlas) braucht sie kein anderes Add-on dieser Familie. Die großen Bilder gehören nicht zur DLL, sie werden im Hintergrund heruntergeladen. <strong>Für die Karten und für jede Option, die die Runde verändert, brauchen alle in der Lobby dieselbe Version.</strong> Der Host kann nicht starten, solange sie jemandem fehlt."
+  },
+  install: {
+    en: "<ol><li>Install The Other Roles and Unknown's Collection, and Unknown's Atlas if you want the winter maps.</li><li>Download <code>UnknownsColdCase.dll</code> from the latest release and put it into <code>BepInEx\\plugins</code> next to <code>UnknownsCollection.dll</code>.</li><li>Start the game. On the first start the picture packages are downloaded in the background into <code>BepInEx\\coldcase-assets</code> (about 120 MB). Costumes, maps and pets show up as soon as their packages are complete.</li><li>Every player in the lobby needs the same version.</li></ol><p>An updater in the mod checks GitHub for new releases, and the mod is listed in the Mod Manager of Forgotten Fixes. The master switch is <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cfg</code>.</p>",
+    de: "<ol><li>Installiere The Other Roles und Unknown's Collection, dazu Unknown's Atlas, wenn du die Winterkarten willst.</li><li>Lade <code>UnknownsColdCase.dll</code> aus dem neuesten Release und leg sie nach <code>BepInEx\\plugins</code> neben <code>UnknownsCollection.dll</code>.</li><li>Starte das Spiel. Beim ersten Start werden die Bildpakete im Hintergrund nach <code>BepInEx\\coldcase-assets</code> geladen (rund 120 MB). Kostüme, Karten und Tiere erscheinen, sobald ihre Pakete vollständig sind.</li><li>Jeder Spieler in der Lobby braucht dieselbe Version.</li></ol><p>Ein Updater in der Mod sucht auf GitHub nach neuen Releases, und die Mod steht im Mod Manager von Forgotten Fixes. Der Hauptschalter ist <code>Enabled</code> in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cfg</code>.</p>"
+  },
+  deps: {
+    en: "<ul><li><strong>The Other Roles 4.8.0</strong> (hard dependency), Among Us 2024.11.26, BepInEx 6.0.0-be.697 and Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (hard dependency: RPC channel, option tabs, round hooks)</li><li><strong>Unknown's Atlas</strong> (optional, needed for the four winter maps and the summoning circle; 1.1.9.3 or newer). Without it everything else works.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): the pet tab for the winter pets, the lobby menu entry for Christmas Cookies (without it there is a small button in the lobby corner) and the Mod Manager.</li><li><strong>All players</strong> need the same Unknown's Cold Case version for the maps and every gameplay option.</li><li>An internet connection on the first start, for the picture packages.</li></ul>",
+    de: "<ul><li><strong>The Other Roles 4.8.0</strong> (harte Abhängigkeit), Among Us 2024.11.26, BepInEx 6.0.0-be.697 und Reactor 2.3.1</li><li><strong>Unknown's Collection</strong> (harte Abhängigkeit: RPC-Kanal, Options-Reiter, Runden-Hooks)</li><li><strong>Unknown's Atlas</strong> (optional, nötig für die vier Winterkarten und den Beschwörungskreis; 1.1.9.3 oder neuer). Ohne Atlas funktioniert alles andere.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): der Haustier-Reiter für die Wintertiere, der Lobby-Menü-Eintrag für Christmas Cookies (ohne gibt es einen kleinen Knopf in der Lobby-Ecke) und der Mod Manager.</li><li><strong>Alle Spieler</strong> brauchen für die Karten und jede Option mit Spielwirkung dieselbe Unknown's-Cold-Case-Version.</li><li>Beim ersten Start eine Internetverbindung, für die Bildpakete.</li></ul>"
+  },
+  sections: [
+    /* ---------------------------------------------------------------- overview */
+    {
+      id: "overview",
+      title: { en: "Overview and installation", de: "Überblick und Installation" },
+      intro: {
+        en: "What the mod contains, where its pictures come from and how it updates.",
+        de: "Was in der Mod steckt, woher ihre Bilder kommen und wie sie sich aktualisiert."
+      },
+      entries: [
+        {
+          id: "cc-contents",
+          title: { en: "What is in the box", de: "Was drinsteckt" },
+          summary: {
+            en: "Maps, cookies, extras, costumes and pets, each usable on its own.",
+            de: "Karten, Plätzchen, Extras, Kostüme und Tiere, jedes für sich nutzbar."
+          },
+          body: {
+            en: tbl(["Part", "What it is", "Needs"], [
+              ["Winter maps", "Hollowmere Manor: Winter, Glacier Lodge, Krampus Market, Christmas Eve Express", "Unknown's Atlas, everybody"],
+              ["Winter Summoning Circle", "Four winter beings on Hollowmere Manor: Winter", "Comes with that map"],
+              ["Christmas Cookies", "Cookies with effects on any map, off by default", "Everybody"],
+              ["Winter extras", "Snowmen, footprints, mistletoe, blizzards and more", "Everybody for the ones that change the round"],
+              ["Winter costumes", "21 full-body costume hats", "Only those who want to see them"],
+              ["Winter pets", "Five pets", "Forgotten Fixes for the pet tab"]
+            ]),
+            de: tbl(["Teil", "Was es ist", "Braucht"], [
+              ["Winterkarten", "Hollowmere Manor: Winter, Glacier Lodge, Krampus Market, Christmas Eve Express", "Unknown's Atlas, alle"],
+              ["Winter Summoning Circle", "Vier Winterwesen auf Hollowmere Manor: Winter", "Gehört zu dieser Karte"],
+              ["Christmas Cookies", "Plätzchen mit Effekten auf jeder Karte, ab Werk aus", "Alle"],
+              ["Winter-Extras", "Schneemänner, Fußspuren, Mistelzweig, Blizzards und mehr", "Alle, bei denen, die die Runde verändern"],
+              ["Winter-Kostüme", "21 Ganzkörper-Kostüm-Hüte", "Nur wer sie sehen will"],
+              ["Wintertiere", "Fünf Haustiere", "Forgotten Fixes für den Haustier-Reiter"]
+            ])
+          }
+        },
+        {
+          id: "cc-download",
+          title: { en: "Picture packages on the first start", de: "Bildpakete beim ersten Start" },
+          summary: {
+            en: "About 120 MB from the asset repository, checked by SHA-256. An update only downloads what changed.",
+            de: "Rund 120 MB aus dem Asset-Repository, per SHA-256 geprüft. Ein Update lädt nur, was sich geändert hat."
+          },
+          body: {
+            en: "<p>The DLL is small. Costumes, map floors and objects, minigame pictures, the summoning circle, pets and cookies come as packages (<code>.hwp</code>) from the repository <code>DaUnknown-0/UnknownsColdCase-Assets</code> and are stored in <code>BepInEx\\coldcase-assets</code>.</p><ul><li><strong>Start.</strong> Packages that match the last confirmed state count as present right away, so a normal start does not wait. A background task then checks every package in full and downloads whatever is missing or different.</li><li><strong>Appearing.</strong> A map, the pets and the cookie pictures show up once their packages are complete. Until then the map is simply missing from the picker instead of loading without a floor.</li><li><strong>No access.</strong> If the repository cannot be reached, the mod writes one line to the log, tries again on the next start and runs without costumes, winter maps and pets until then.</li><li><strong>Tidying up.</strong> When all packages are confirmed, the mod removes what no longer belongs to the current catalog from its own folder.</li></ul>",
+            de: "<p>Die DLL ist klein. Kostüme, Kartenböden und Objekte, Minispielbilder, Beschwörungskreis, Haustiere und Plätzchen kommen als Pakete (<code>.hwp</code>) aus dem Repository <code>DaUnknown-0/UnknownsColdCase-Assets</code> und liegen in <code>BepInEx\\coldcase-assets</code>.</p><ul><li><strong>Start.</strong> Pakete, die zum zuletzt bestätigten Stand passen, gelten sofort als vorhanden, ein normaler Start wartet also nicht. Danach prüft ein Hintergrund-Task jedes Paket vollständig und lädt, was fehlt oder abweicht.</li><li><strong>Erscheinen.</strong> Eine Karte, die Tiere und die Plätzchenbilder tauchen auf, sobald ihre Pakete vollständig sind. Bis dahin fehlt die Karte in der Auswahl, statt ohne Boden zu laden.</li><li><strong>Kein Zugriff.</strong> Ist das Repository nicht erreichbar, schreibt die Mod eine Zeile ins Log, versucht es beim nächsten Start erneut und läuft bis dahin ohne Kostüme, Winterkarten und Haustiere.</li><li><strong>Aufräumen.</strong> Sind alle Pakete bestätigt, entfernt die Mod aus ihrem eigenen Ordner, was nicht mehr zum aktuellen Katalog gehört.</li></ul>"
+          }
+        },
+        {
+          id: "cc-updates",
+          title: { en: "Updates and Mod Manager", de: "Updates und Mod Manager" },
+          summary: {
+            en: "Self-updater, an entry in the Mod Manager and a version line in the corner readout.",
+            de: "Selbst-Updater, ein Eintrag im Mod Manager und eine Versionszeile in der Eckanzeige."
+          },
+          body: {
+            en: "<p>The mod checks the GitHub releases of its repository and updates itself. It registers with the Mod Manager of Forgotten Fixes, even while its master switch is off; the delete button there also removes <code>coldcase-assets</code> and <code>config\\UnknownsColdCase</code>. Forgotten Fixes also knows the mod in its Mod sync, so guests can fetch it from the lobby. Its version line is folded into the shared <em>Unknown's Collective</em> readout in the top corner.</p><p>Test versions have four-part version numbers (X.Y.Z.W). Everybody in a lobby needs exactly the same version, test versions included.</p>",
+            de: "<p>Die Mod prüft die GitHub-Releases ihres Repositorys und aktualisiert sich selbst. Sie meldet sich beim Mod Manager von Forgotten Fixes an, auch wenn ihr Hauptschalter aus ist; der Löschknopf dort entfernt auch <code>coldcase-assets</code> und <code>config\\UnknownsColdCase</code>. Forgotten Fixes kennt die Mod außerdem im Mod-Abgleich, Gäste können sie also aus der Lobby heraus holen. Ihre Versionszeile steckt in der gemeinsamen Anzeige <em>Unknown's Collective</em> in der oberen Ecke.</p><p>Testversionen haben vierteilige Versionsnummern (X.Y.Z.W). Alle in einer Lobby brauchen genau dieselbe Version, Testversionen eingeschlossen.</p>"
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- winter maps */
+    {
+      id: "maps",
+      title: { en: "The four winter maps", de: "Die vier Winterkarten" },
+      intro: {
+        en: "All four join Unknown's Atlas and are picked there like its other maps. Each has its own winter task names and pictures. On all four, the tasks Prime Shields, Clear Asteroids and Empty Garbage show an effect at the console that others can see.",
+        de: "Alle vier melden sich bei Unknown's Atlas an und werden dort gewählt wie dessen andere Karten. Jede hat eigene winterliche Aufgabennamen und Bilder. Auf allen vier zeigen die Aufgaben Prime Shields, Clear Asteroids und Empty Garbage an der Konsole einen Effekt, den andere sehen."
+      },
+      entries: [
+        {
+          id: "hollowmere-winter",
+          title: { en: "Hollowmere Manor: Winter", de: "Hollowmere Manor: Winter" },
+          summary: {
+            en: "The large manor with its grounds under snow, Christmas decoration, its own minigames and the Winter Summoning Circle.",
+            de: "Das große Anwesen mit verschneitem Gelände, Weihnachtsdeko, eigenen Minispielen und dem Winter Summoning Circle."
+          },
+          body: {
+            en: "<p>The layout is that of the large Hollowmere Manor, with rooms from the Seance Parlour and the Long Library to the Greenhouse, Fountain Court, Graveyard and Family Crypt. Outside it snows and living players breathe little clouds; indoors it does not. During <strong>Cold Snap</strong> a frost edge creeps in from the border of your screen.</p><p>Tasks and sabotages have their own minigames; only the scan (Warm-Up Check) and Set the Seance Table keep the existing one.</p>" + tbl(["Kind", "Names on this map"], [
+              ["Tasks", "Record the Carols, Take Out the Wrapping Paper, Hang the Fairy Lights, Sign the Guest Book, Unlock the Safe, Balance the Dimmer Board, Release the Boiler Pressure, Route Generator Power, Chart the Winter Stars, Focus the Telescope, Sweep the Chimney, Open the Puzzle Box, Mix the Mulled Wine, Refuel the Generators, Water the Winter Plants, Feed the Plant, Roast Chestnuts, Tune the Generator, Grab Hot Cocoa, Light the Advent Candles, Shoo the Crows, Clear the Coal Chute, Bake Cookies, Set the Seance Table, Warm-Up Check"],
+              ["Sabotages", "Cold Snap, Lights Out, The Ritual Freezes Over, Snowed-In Radio"]
+            ]),
+            de: "<p>Der Grundriss ist der der großen Hollowmere Manor, mit Räumen vom Seance Parlour und der Long Library bis zu Greenhouse, Fountain Court, Graveyard und Family Crypt. Draußen schneit es und Lebende atmen kleine Wölkchen aus; drinnen nicht. Während <strong>Cold Snap</strong> zieht vom Bildschirmrand ein Frostrand herein.</p><p>Aufgaben und Sabotagen haben eigene Minispiele; nur der Scan (Warm-Up Check) und Set the Seance Table behalten das vorhandene.</p>" + tbl(["Art", "Namen auf dieser Karte"], [
+              ["Aufgaben", "Record the Carols, Take Out the Wrapping Paper, Hang the Fairy Lights, Sign the Guest Book, Unlock the Safe, Balance the Dimmer Board, Release the Boiler Pressure, Route Generator Power, Chart the Winter Stars, Focus the Telescope, Sweep the Chimney, Open the Puzzle Box, Mix the Mulled Wine, Refuel the Generators, Water the Winter Plants, Feed the Plant, Roast Chestnuts, Tune the Generator, Grab Hot Cocoa, Light the Advent Candles, Shoo the Crows, Clear the Coal Chute, Bake Cookies, Set the Seance Table, Warm-Up Check"],
+              ["Sabotagen", "Cold Snap, Lights Out, The Ritual Freezes Over, Snowed-In Radio"]
+            ])
+          }
+        },
+        {
+          id: "glacier-lodge",
+          title: { en: "Glacier Lodge", de: "Glacier Lodge" },
+          summary: {
+            en: "A mountain station with 14 areas, a working cable car and a slippery ice rink.",
+            de: "Eine Bergstation mit 14 Bereichen, fahrender Seilbahn und glatter Eisbahn."
+          },
+          body: {
+            en: "<p>Areas: Weather Station, Summit Station, Ski Patrol HQ, Lodge Hall, Apres Bar, Sauna, Lift Control, Generator Hut, Valley Station, Mountain Rescue, Ski Rental, Avalanche Pad, Ice Rink and Snow Cannon Yard.</p><h4>Gondolas</h4><ul><li>Two cabins run in opposite directions between the Valley Station and the Summit Station. Press <em>RIDE</em> on the platform. You ride alone; if two press at once, the host decides who was first.</li><li>The cable leaves the map at the top: the cabin vanishes into a cloud bank and comes out over the other station. A ride takes about two thirds of the time the walk would take.</li><li>Riders cannot kill, cannot be killed, cannot report and cannot do tasks. A meeting puts the rider on the destination platform.</li><li>While <strong>Runaway Gondola</strong> is running, the cable car stands still.</li></ul><h4>Ice Rink</h4><p>The rink is really slippery: your crewmate keeps its momentum, turns only slowly, glides on when you let go and bounces lightly off the boards.</p><h4>Tasks</h4><p>Every task and sabotage has its own minigame, only the scan uses the game's.</p>" + tbl(["Kind", "Names on this map"], [
+              ["Tasks", "Thaw the Junction Boxes, Validate the Ski Pass, Tune the Generator, Aim the Telescope, Clear the Snow Grates, Route the Power, Light the Slope Torches, Steady the Gondola, Release the Cable Brakes, Log the Snow Report, Look After the Guests, Fire the Snow Cannons, Take Out the Trash, Stoke the Stoves, Brew the Rescue Tea, Restart the Lift, See the Rescue Team, Free the Wind Gauge, Wax the Skis, Resurface the Ice, Roast Marshmallows, Clear the Ski Chute"],
+              ["Sabotages", "Runaway Gondola, Avalanche Warning, Blackout, Frozen Antenna"]
+            ]),
+            de: "<p>Bereiche: Weather Station, Summit Station, Ski Patrol HQ, Lodge Hall, Apres Bar, Sauna, Lift Control, Generator Hut, Valley Station, Mountain Rescue, Ski Rental, Avalanche Pad, Ice Rink und Snow Cannon Yard.</p><h4>Gondeln</h4><ul><li>Zwei Kabinen fahren im Gegenzug zwischen Valley Station und Summit Station. Am Bahnsteig <em>RIDE</em> drücken. Du fährst allein; drücken zwei gleichzeitig, entscheidet der Host, wer zuerst war.</li><li>Das Seil verlässt die Karte am oberen Rand: Die Kabine verschwindet in einer Wolkenbank und kommt über der anderen Station wieder heraus. Eine Fahrt dauert rund zwei Drittel der Zeit, die man zu Fuß bräuchte.</li><li>Fahrgäste können nicht töten, nicht getötet werden, nicht melden und keine Aufgaben machen. Ein Meeting setzt den Fahrgast an den Zielbahnsteig.</li><li>Während <strong>Runaway Gondola</strong> läuft, steht die Bahn.</li></ul><h4>Eisbahn</h4><p>Die Bahn ist richtig glatt: Dein Crewmate nimmt Schwung mit, lenkt nur träge, gleitet weiter, wenn du loslässt, und prallt leicht von der Bande zurück.</p><h4>Aufgaben</h4><p>Jede Aufgabe und Sabotage hat ein eigenes Minispiel, nur der Scan nutzt das des Spiels.</p>" + tbl(["Art", "Namen auf dieser Karte"], [
+              ["Aufgaben", "Thaw the Junction Boxes, Validate the Ski Pass, Tune the Generator, Aim the Telescope, Clear the Snow Grates, Route the Power, Light the Slope Torches, Steady the Gondola, Release the Cable Brakes, Log the Snow Report, Look After the Guests, Fire the Snow Cannons, Take Out the Trash, Stoke the Stoves, Brew the Rescue Tea, Restart the Lift, See the Rescue Team, Free the Wind Gauge, Wax the Skis, Resurface the Ice, Roast Marshmallows, Clear the Ski Chute"],
+              ["Sabotagen", "Runaway Gondola, Avalanche Warning, Blackout, Frozen Antenna"]
+            ])
+          }
+        },
+        {
+          id: "krampus-market",
+          title: { en: "Krampus Market", de: "Krampus Market" },
+          summary: {
+            en: "A Christmas market town where the lights go out one player at a time, one bell stroke each.",
+            de: "Eine Weihnachtsmarkt-Stadt, in der das Licht Spieler für Spieler ausgeht, ein Glockenschlag nach dem anderen."
+          },
+          body: {
+            en: "<p>Areas: Old Church, Town Hall, Clock Tower, Post Office, Tavern, Toy Workshop, Substation, Train Station, Night Watch, Pharmacy, Bakery, Market Square, Frozen Canal and the Ring Road.</p><h4>Lights sabotage</h4><p>The tower bell strikes, and with every stroke the light goes out for <em>one</em> player, until the whole market is dark. The row takes about eight seconds; you only know your own turn once it comes. Impostors and ghosts have a place in the row too, so the order gives nothing away. Fixing the lights works as usual.</p>" + tbl(["Kind", "Names on this map"], [
+              ["Tasks", "Untangle the Fairy Lights, Pay the Stall Rent, Tune the Substation, Set the Timetable, Clear the Ice Hole, Swap the Stall Fuse, Light the Church Candles, Spot the Krampus, Wind the Clockwork, Send a Telegram, Stir the Mulled Wine, Shoo the Crows, Take Out the Trash, Stoke the Oven, Taste the Gingerbread, Set the Clock, See the Pharmacist, Sort the Christmas Mail, Punch the Train Tickets"],
+              ["Sabotages", "Midnight Strike, Heating Failure, Lights Out, Market Cam Static"]
+            ]),
+            de: "<p>Bereiche: Old Church, Town Hall, Clock Tower, Post Office, Tavern, Toy Workshop, Substation, Train Station, Night Watch, Pharmacy, Bakery, Market Square, Frozen Canal und die Ring Road.</p><h4>Lichtsabotage</h4><p>Die Turmglocke schlägt, und mit jedem Schlag geht bei <em>einem</em> Spieler das Licht aus, bis der ganze Markt dunkel ist. Die Reihe dauert etwa acht Sekunden; wann du dran bist, weißt du erst, wenn es so weit ist. Auch Impostoren und Geister haben einen Platz in der Reihe, die Reihenfolge verrät also nichts. Die Lichter repariert man wie gewohnt.</p>" + tbl(["Art", "Namen auf dieser Karte"], [
+              ["Aufgaben", "Untangle the Fairy Lights, Pay the Stall Rent, Tune the Substation, Set the Timetable, Clear the Ice Hole, Swap the Stall Fuse, Light the Church Candles, Spot the Krampus, Wind the Clockwork, Send a Telegram, Stir the Mulled Wine, Shoo the Crows, Take Out the Trash, Stoke the Oven, Taste the Gingerbread, Set the Clock, See the Pharmacist, Sort the Christmas Mail, Punch the Train Tickets"],
+              ["Sabotagen", "Midnight Strike, Heating Failure, Lights Out, Market Cam Static"]
+            ])
+          }
+        },
+        {
+          id: "christmas-eve-express",
+          title: { en: "Christmas Eve Express", de: "Christmas Eve Express" },
+          summary: {
+            en: "A night train on Christmas Eve: the winter version of Atlas' train map, with snow on the open platforms.",
+            de: "Ein Nachtzug am Heiligabend: die Winterfassung der Zugkarte von Atlas, mit Schnee auf den offenen Plattformen."
+          },
+          body: {
+            en: "<p>The ride itself works as on Atlas' train map: the landscape passes by and the train has its own smoke, sparks and braking. New are the winter pictures, snow that drifts past with the speed of the train (never inside the cars) and breath clouds on the open platforms and the running board.</p><p>Areas: Rear Platform, Conductor's Office, Luggage Room, Sleeper Car, Dining Car, Kitchen, Telegraph, Dynamo Room, Vista Dome, Generator, Mail Room, Tender, Cab and Running Board.</p>" + tbl(["Kind", "Names on this map"], [
+              ["Tasks", "Hang the Fairy Lights, Stamp the Christmas Mail, Balance the Dynamo, Plot the Route, Clean the Stove Hood, Divert Steam Power, Light the Window Candles, Aim the Headlamp, Open the Steam Valves, Telegraph the Wish Lists, Balance the Steam Engine, Clear Snow off the Line, Empty the Dining Car Bins, Shovel Coal, Taste the Cookies, Fire Up the Boiler, Ticket Inspection, Sort the Christmas Mail, Cook the Christmas Dinner"],
+              ["Sabotages", "Boiler Overpressure, Smoke in the Cars, Blown Dynamo, Telegraph Down"]
+            ]),
+            de: "<p>Die Fahrt selbst funktioniert wie auf der Zugkarte von Atlas: Die Landschaft zieht vorbei, und der Zug hat seinen eigenen Rauch, Funken und Bremsen. Neu sind die Winterbilder, Schnee, der mit dem Tempo des Zuges vorbeitreibt (nie in den Wagen), und Atemwölkchen auf den offenen Plattformen und dem Laufsteg.</p><p>Bereiche: Rear Platform, Conductor's Office, Luggage Room, Sleeper Car, Dining Car, Kitchen, Telegraph, Dynamo Room, Vista Dome, Generator, Mail Room, Tender, Cab und Running Board.</p>" + tbl(["Art", "Namen auf dieser Karte"], [
+              ["Aufgaben", "Hang the Fairy Lights, Stamp the Christmas Mail, Balance the Dynamo, Plot the Route, Clean the Stove Hood, Divert Steam Power, Light the Window Candles, Aim the Headlamp, Open the Steam Valves, Telegraph the Wish Lists, Balance the Steam Engine, Clear Snow off the Line, Empty the Dining Car Bins, Shovel Coal, Taste the Cookies, Fire Up the Boiler, Ticket Inspection, Sort the Christmas Mail, Cook the Christmas Dinner"],
+              ["Sabotagen", "Boiler Overpressure, Smoke in the Cars, Blown Dynamo, Telegraph Down"]
+            ])
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- summoning circle */
+    {
+      id: "summoning",
+      title: { en: "Winter Summoning Circle", de: "Winter-Beschwörungskreis" },
+      intro: {
+        en: "Only on Hollowmere Manor: Winter, switched by the host option Winter Summoning Circle (ID 2220, default On). A \"round\" here means the stretch from the game start or a meeting to the next meeting.",
+        de: "Nur auf Hollowmere Manor: Winter, geschaltet mit der Host-Option Winter Summoning Circle (ID 2220, Standard On). Eine \"Runde\" ist hier der Abschnitt vom Spielstart oder einem Meeting bis zum nächsten Meeting."
+      },
+      entries: [
+        {
+          id: "summon-how",
+          title: { en: "Reading, lighting, calling", de: "Lesen, anzünden, rufen" },
+          summary: {
+            en: "Read the book in the Long Library, light five candles in the right order in the Seance Parlour, then call a being.",
+            de: "Lies das Buch in der Long Library, zünde im Seance Parlour fünf Kerzen in der richtigen Folge an und rufe ein Wesen."
+          },
+          body: {
+            en: "<ol><li><strong>Read.</strong> The <em>Book of Long Nights</em> lies on a lectern in the Long Library (<em>READ</em>). It shows this round's candle order and the four beings with their rules. The host rolls a new order every round.</li><li><strong>Light.</strong> The circle in the Seance Parlour has five candles. Anyone alive can light them (<em>LIGHT</em>), crew or impostor, also several players together. A wrong candle freezes whoever lit it for 5 s, all candles go out and the circle is locked for 6 s.</li><li><strong>Call.</strong> When all five burn, call one of the four beings at the circle (<em>CALL</em>). Whoever has not read the book this round freezes instead.</li></ol><p>After a successful call the circle stays cold until the next meeting. A meeting ends every being. Nobody dies in the first 20 s of a round, during a meeting or inside a vent. Victims of a being leave a body that can be reported, and no shield stops a being.</p>",
+            de: "<ol><li><strong>Lesen.</strong> Das <em>Book of Long Nights</em> liegt auf einem Lesepult in der Long Library (<em>READ</em>). Es zeigt die Kerzenfolge dieser Runde und die vier Wesen mit ihren Regeln. Der Host würfelt die Folge jede Runde neu.</li><li><strong>Anzünden.</strong> Der Kreis im Seance Parlour hat fünf Kerzen. Jeder Lebende darf anzünden (<em>LIGHT</em>), Crew wie Impostor, auch mehrere gemeinsam. Eine falsche Kerze lässt den, der sie angezündet hat, 5 s zu Eis erstarren, alle Kerzen gehen aus und der Kreis ist 6 s gesperrt.</li><li><strong>Rufen.</strong> Brennen alle fünf, ruft man am Kreis eines der vier Wesen (<em>CALL</em>). Wer das Buch in dieser Runde nicht gelesen hat, erstarrt stattdessen.</li></ol><p>Nach einem gelungenen Ruf bleibt der Kreis bis zum nächsten Meeting kalt. Ein Meeting beendet jedes Wesen. In den ersten 20 s einer Runde, während eines Meetings und in einem Vent stirbt niemand. Opfer eines Wesens hinterlassen eine Leiche, die gemeldet werden kann, und kein Schild hält ein Wesen auf.</p>"
+          }
+        },
+        {
+          id: "summon-beings",
+          title: { en: "The four beings", de: "Die vier Wesen" },
+          summary: {
+            en: "Krampus, Frau Perchta, the Wendigo and the Yule Cat, each with its own rule for who is safe.",
+            de: "Krampus, Frau Perchta, der Wendigo und die Yule Cat, jedes mit eigener Regel, wer sicher ist."
+          },
+          body: {
+            en: tbl(["Being", "What it does", "Stay safe"], [
+              ["Krampus", "Walks through the house for 25 s, a little slower than a crewmate, towards whoever has finished the fewest tasks (impostors count as none). Takes up to two who come close. You hear his bells before you see him.", "Keep your distance and do your tasks."],
+              ["Frau Perchta", "Beautiful face (the summoner is crew and has at least half of their tasks done): one shield for all non-impostors until the meeting, the first kill attempt fails. Ugly face: she floats, even through walls, to the player near the circle with the fewest tasks (otherwise the summoner) and takes one.", "Summon her with your tasks done."],
+              ["Wendigo", "A snowstorm for everyone for 20 s (vision 35%). Whoever has no other living player within 3 m is scented: a howl, then 4 s of grace. Takes up to two.", "Stay together."],
+              ["Yule Cat", "A giant cat walks one tour through the house and eats up to two who come too close without a hat. Its eyes glow in the dark.", "Wear a hat."]
+            ]),
+            de: tbl(["Wesen", "Was es tut", "So bleibst du sicher"], [
+              ["Krampus", "Geht 25 s lang durch das Haus, etwas langsamer als ein Crewmate, auf den zu, der die wenigsten Aufgaben erledigt hat (Impostoren zählen wie keine). Holt bis zu zwei, die ihm zu nahe kommen. Seine Glocken hört man, bevor man ihn sieht.", "Abstand halten und Aufgaben machen."],
+              ["Frau Perchta", "Schönes Gesicht (der Beschwörer ist Crew und hat mindestens die Hälfte seiner Aufgaben erledigt): ein Schild für alle Nicht-Impostoren bis zum Meeting, der erste Mordversuch scheitert. Hässliches Gesicht: Sie schwebt, auch durch Wände, zu dem Spieler in Kreisnähe mit den wenigsten Aufgaben (sonst zum Beschwörer) und holt einen.", "Rufe sie mit erledigten Aufgaben."],
+              ["Wendigo", "Schneesturm für alle, 20 s (Sicht 35 %). Wer keinen anderen Lebenden näher als 3 m hat, wird gewittert: ein Heulen, dann 4 s Gnadenfrist. Holt bis zu zwei.", "Bleibt zusammen."],
+              ["Yule Cat", "Eine riesige Katze dreht eine Runde durch das Haus und frisst bis zu zwei, die ihr zu nahe kommen und keinen Hut tragen. Ihre Augen leuchten im Dunkeln.", "Trag einen Hut."]
+            ])
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- christmas cookies */
+    {
+      id: "cookies",
+      title: { en: "Christmas Cookies", de: "Christmas Cookies" },
+      intro: {
+        en: "Cookies lie on the map; eating one gives you an effect. The host switches them in a menu of their own (off by default). Everybody needs the mod.",
+        de: "Plätzchen liegen auf der Karte; wer eines isst, bekommt einen Effekt. Der Host schaltet sie in einem eigenen Menü ein (ab Werk aus). Alle brauchen die Mod."
+      },
+      entries: [
+        {
+          id: "cookies-how",
+          title: { en: "How it works", de: "So funktioniert es" },
+          summary: {
+            en: "At the start and after every meeting the host scatters new cookies. Twelve kinds, and what each one does is drawn anew every round.",
+            de: "Zu Beginn und nach jedem Meeting verteilt der Host neue Plätzchen. Zwölf Sorten, und was jede bewirkt, wird jede Runde neu gelost."
+          },
+          body: {
+            en: "<ul><li>Eat with the Use button next to a cookie. There is no limit per player. Ghosts cannot eat.</li><li>Only the eater gets the card with the cookie, the effect and what it does.</li><li>The twelve kinds: Cinnamon Star, Vanilla Crescent, Gingerbread Man, Speculoos, Linzer Eye, Gingerbread Heart, Fir Tree Cookie, Coconut Macaroon, Domino Cube, Nut Corner, Checkerboard Cookie, Candy Cane. Within a round a kind has the same effect for everybody.</li><li>Impostors eat too and get their own version of some effects.</li><li>Timed effects end when a meeting starts (Double Decker and Tattletale Tinsel work through that meeting). \"Whole round\" effects end with the meeting the host has set (first to third). Running effects end with the eater's death.</li></ul>",
+            de: "<ul><li>Gegessen wird mit dem Use-Knopf neben einem Plätzchen. Es gibt keine Grenze pro Spieler. Geister können nicht essen.</li><li>Nur wer isst, sieht die Karte mit dem Plätzchen, dem Effekt und seiner Wirkung.</li><li>Die zwölf Sorten: Cinnamon Star, Vanilla Crescent, Gingerbread Man, Speculoos, Linzer Eye, Gingerbread Heart, Fir Tree Cookie, Coconut Macaroon, Domino Cube, Nut Corner, Checkerboard Cookie, Candy Cane. Innerhalb einer Runde hat eine Sorte für alle dieselbe Wirkung.</li><li>Impostoren essen mit und bekommen bei manchen Effekten ihre eigene Variante.</li><li>Effekte auf Zeit enden, wenn ein Meeting beginnt (Double Decker und Tattletale Tinsel wirken in diesem Meeting noch). Effekte für die \"ganze Runde\" enden mit dem Meeting, das der Host eingestellt hat (erstes bis drittes). Laufende Effekte enden mit dem Tod des Essers.</li></ul>"
+          }
+        },
+        {
+          id: "cookies-twists",
+          title: { en: "Burnt Cookie, cookie tin, Trick Cookie, Sugar Shock", de: "Burnt Cookie, Plätzchendose, Trick Cookie, Sugar Shock" },
+          summary: {
+            en: "Four extra rules, each with its own switch in the cookie menu, all on by default.",
+            de: "Vier Zusatzregeln, jede mit eigenem Schalter im Plätzchen-Menü, alle ab Werk an."
+          },
+          body: {
+            en: "<ul><li><strong>Burnt Cookie:</strong> exactly one per spawn, always with the same look. Whoever eats it dies on the spot and the body stays. No shield helps.</li><li><strong>Cookie tin (2):</strong> Use puts the cookie away instead of eating it, up to two. The <em>BAG</em> button opens the tin and eats from it later.</li><li><strong>Trick Cookie:</strong> every impostor may lay one cookie between two meetings (<em>TRICK</em>). It looks like a normal kind and always hinders.</li><li><strong>Sugar Shock:</strong> the third cookie one player eats between two meetings brings a Sugar Crash on top.</li></ul>",
+            de: "<ul><li><strong>Burnt Cookie:</strong> genau eines pro Verteilung, immer gleich aussehend. Wer es isst, stirbt auf der Stelle, die Leiche bleibt liegen. Kein Schild hilft.</li><li><strong>Plätzchendose (2):</strong> Use steckt das Plätzchen ein, statt es zu essen, bis zu zwei. Der Knopf <em>BAG</em> (deutsch <em>TÜTE</em>) öffnet die Dose, um später daraus zu essen.</li><li><strong>Trick Cookie:</strong> Jeder Impostor darf zwischen zwei Meetings ein Plätzchen legen (<em>TRICK</em>). Es sieht aus wie eine normale Sorte und stört immer.</li><li><strong>Sugar Shock:</strong> Das dritte Plätzchen, das ein Spieler zwischen zwei Meetings isst, bringt zusätzlich einen Sugar Crash.</li></ul>"
+          }
+        },
+        {
+          id: "cookies-helps",
+          title: { en: "Effects that help (20)", de: "Effekte, die helfen (20)" },
+          summary: {
+            en: "Green in the cookie menu.",
+            de: "Im Plätzchen-Menü grün."
+          },
+          body: {
+            en: ccFxTbl("en", CC_FX_HELPS),
+            de: ccFxTbl("de", CC_FX_HELPS)
+          }
+        },
+        {
+          id: "cookies-hinders",
+          title: { en: "Effects that hinder (19)", de: "Effekte, die stören (19)" },
+          summary: {
+            en: "Red in the cookie menu. A Trick Cookie always draws from these.",
+            de: "Im Plätzchen-Menü rot. Ein Trick Cookie zieht immer aus dieser Gruppe."
+          },
+          body: {
+            en: ccFxTbl("en", CC_FX_HINDERS),
+            de: ccFxTbl("de", CC_FX_HINDERS)
+          }
+        },
+        {
+          id: "cookies-odd",
+          title: { en: "Odd effects (12)", de: "Seltsame Effekte (12)" },
+          summary: {
+            en: "Purple in the cookie menu: a bit of both.",
+            de: "Im Plätzchen-Menü lila: ein bisschen von beidem."
+          },
+          body: {
+            en: ccFxTbl("en", CC_FX_ODD),
+            de: ccFxTbl("de", CC_FX_ODD)
+          }
+        },
+        {
+          id: "cookies-menu",
+          title: { en: "The host's cookie menu", de: "Das Plätzchen-Menü des Hosts" },
+          summary: {
+            en: "An entry in the lobby menu. The host decides, guests see the same card read-only.",
+            de: "Ein Eintrag im Lobby-Menü. Der Host entscheidet, Gäste sehen dieselbe Karte nur lesend."
+          },
+          body: {
+            en: "<p>The entry <em>Christmas Cookies</em> sits in the lobby menu of Forgotten Fixes; without it there is a small button in the bottom-left lobby corner. The choice is saved in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cookies.cfg</code> and sent to everyone.</p>" + tbl(["Setting", "Default", "Values"], [
+              ["On / Off", "Off", "Cookies on the map."],
+              ["Cookies per meeting", "6", "1 to 20 (plus the Burnt Cookie)."],
+              ["Round effects last", "1 meeting", "1 to 3 meetings."],
+              ["Pickup range", "Normal", "Short, Normal or Long."],
+              ["Burnt Cookie", "On", "The deadly cookie."],
+              ["Cookie tin (2)", "On", "Carry up to two cookies."],
+              ["Trick Cookie (impostors)", "On", "One trap cookie between two meetings."],
+              ["Sugar Shock (3rd cookie)", "On", "Sugar Crash with the third cookie."],
+              ["Cookies and Effects", "All on", "One switch per kind (12) and per effect (51), plus All on and All off. At least one of each stays on; with fewer effects than kinds, some are handed out twice."]
+            ]),
+            de: "<p>Der Eintrag <em>Christmas Cookies</em> steht im Lobby-Menü von Forgotten Fixes; ohne Forgotten Fixes gibt es einen kleinen Knopf in der Lobby-Ecke unten links. Die Wahl wird in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cookies.cfg</code> gespeichert und an alle geschickt.</p>" + tbl(["Einstellung", "Standard", "Werte"], [
+              ["An / Aus", "Aus", "Plätzchen auf der Karte."],
+              ["Cookies per meeting", "6", "1 bis 20 (dazu der Burnt Cookie)."],
+              ["Round effects last", "1 Meeting", "1 bis 3 Meetings."],
+              ["Pickup range", "Normal", "Short, Normal oder Long."],
+              ["Burnt Cookie", "An", "Das tödliche Plätzchen."],
+              ["Cookie tin (2)", "An", "Bis zu zwei Plätzchen tragen."],
+              ["Trick Cookie (impostors)", "An", "Ein Fallen-Plätzchen zwischen zwei Meetings."],
+              ["Sugar Shock (3rd cookie)", "An", "Sugar Crash beim dritten Plätzchen."],
+              ["Cookies und Effects", "Alle an", "Ein Schalter pro Sorte (12) und pro Effekt (51), dazu Alle an und Alle aus. Von beidem bleibt mindestens eines an; gibt es weniger Effekte als Sorten, werden manche doppelt vergeben."]
+            ])
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- winter extras */
+    {
+      id: "extras",
+      title: { en: "Winter extras", de: "Winter-Extras" },
+      intro: {
+        en: "Small additions for December lobbies, set by the host in TOR's settings (General tab). Looks-only extras are on by default. Everything that changes the round is off by default and needs the mod on every client.",
+        de: "Kleine Zugaben für Dezember-Lobbys, die der Host in TORs Einstellungen setzt (Reiter General). Reine Optik ist ab Werk an. Alles, was die Runde verändert, ist ab Werk aus und braucht die Mod auf jedem Client."
+      },
+      entries: [
+        {
+          id: "extra-snowmen",
+          title: { en: "Snowman Bodies", de: "Snowman Bodies" },
+          summary: {
+            en: "A dead body snows over and becomes a snowman. ID 2230, default On.",
+            de: "Eine Leiche schneit ein und wird zum Schneemann. ID 2230, Standard On."
+          },
+          body: {
+            en: "<p>After a few seconds (ID 2231, default 6 s) a snowman rises where the body lies, on every map. The body stays what it is: report, Vulture, Cleaner and Undertaker work as before. The scarf has the victim's colour and the victim's hat sits on its head (whole-figure costume hats are left out).</p>",
+            de: "<p>Nach einigen Sekunden (ID 2231, Standard 6 s) wächst dort, wo die Leiche liegt, ein Schneemann, auf jeder Karte. Die Leiche bleibt, was sie ist: Melden, Vulture, Cleaner und Undertaker funktionieren wie vorher. Der Schal hat die Farbe des Opfers und dessen Hut sitzt auf dem Kopf (Ganzkörper-Kostümhüte bleiben weg).</p>"
+          }
+        },
+        {
+          id: "extra-footprints",
+          title: { en: "Footprints In The Snow", de: "Footprints In The Snow" },
+          summary: {
+            en: "Grey boot prints on the snowy winter maps. ID 2232, default Off.",
+            de: "Graue Stiefelabdrücke auf den verschneiten Winterkarten. ID 2232, Standard Off."
+          },
+          body: {
+            en: "<p>On Glacier Lodge, Krampus Market and Hollowmere Manor: Winter everybody who walks leaves prints that fade (ID 2233, default 5 s). All prints are the same neutral grey: they say that somebody walked here, not who. Invisible roles leave them too. You only see them inside your own vision.</p>",
+            de: "<p>Auf Glacier Lodge, Krampus Market und Hollowmere Manor: Winter hinterlässt jeder, der läuft, Abdrücke, die verblassen (ID 2233, Standard 5 s). Alle sind im selben neutralen Grau: Sie sagen, dass jemand hier lief, nicht wer. Auch unsichtbare Rollen hinterlassen sie. Man sieht sie nur in der eigenen Sichtweite.</p>"
+          }
+        },
+        {
+          id: "extra-snowballs",
+          title: { en: "Lobby Snowball Fight", de: "Lobby Snowball Fight" },
+          summary: {
+            en: "Throw snowballs while you wait. ID 2234, default On.",
+            de: "Schneebälle werfen, während man wartet. ID 2234, Standard On."
+          },
+          body: {
+            en: "<p>Right click throws a snowball from your crewmate to the mouse position. A hit bursts into snow and leaves a small lump on the crewmate for a few seconds. It exists only in the lobby and has no effect on the round.</p>",
+            de: "<p>Ein Rechtsklick wirft einen Schneeball von deinem Crewmate zur Mausposition. Ein Treffer zerstäubt und lässt für ein paar Sekunden einen kleinen Schneeklumpen am Crewmate zurück. Es gibt das nur in der Lobby, auf die Runde wirkt es nicht.</p>"
+          }
+        },
+        {
+          id: "extra-tree",
+          title: { en: "Lobby Christmas Tree", de: "Lobby Christmas Tree" },
+          summary: {
+            en: "A bare tree in the lobby that everybody decorates together. ID 2245, default On.",
+            de: "Ein kahler Baum in der Lobby, den alle gemeinsam schmücken. ID 2245, Standard On."
+          },
+          body: {
+            en: "<p>Stand next to the tree for a moment and you hang a bauble in your colour. Once everybody in the lobby (at least two) has one, the star on top lights up and the tree sparkles. Whoever leaves takes their bauble along.</p>",
+            de: "<p>Wer kurz neben dem Baum stehen bleibt, hängt eine Kugel in seiner Farbe auf. Haben alle in der Lobby (mindestens zwei) eine, leuchtet der Stern und der Baum funkelt. Wer geht, nimmt seine Kugel mit.</p>"
+          }
+        },
+        {
+          id: "extra-boots",
+          title: { en: "St. Nicholas Boots (First Round)", de: "St. Nicholas Boots (First Round)" },
+          summary: {
+            en: "In the first round a boot stands next to every starting place. ID 2235, default Off.",
+            de: "In der ersten Runde steht neben jedem Startplatz ein Stiefel. ID 2235, Standard Off."
+          },
+          body: {
+            en: "<p>The boot is yours alone: step onto it and stay for a moment and it opens. Inside is a gift (Cinnamon Stick, a little faster, or Snow Globe, a look at the admin map) or the rod (Lump of Coal: one more task, for an impostor a longer kill cooldown once). Only you see the card; everybody sees that the boot is empty afterwards. With the first meeting the boots are gone, and nobody has to open one. The boots work without the cookies being switched on.</p>",
+            de: "<p>Der Stiefel gehört dir allein: Stell dich darauf und bleib kurz stehen, dann geht er auf. Darin ist ein Geschenk (Cinnamon Stick, etwas schneller, oder Snow Globe, ein Blick auf die Admin-Karte) oder die Rute (Lump of Coal: eine Aufgabe mehr, für Impostoren einmal eine längere Kill-Abklingzeit). Die Karte siehst nur du; dass der Stiefel danach leer ist, sehen alle. Mit dem ersten Meeting sind die Stiefel weg, und niemand muss einen öffnen. Die Stiefel funktionieren auch ohne eingeschaltete Plätzchen.</p>"
+          }
+        },
+        {
+          id: "extra-krampus",
+          title: { en: "Krampus Event", de: "Krampus Event" },
+          summary: {
+            en: "At most once per game the Krampus comes and puts one player into the sack. ID 2236, default Off.",
+            de: "Höchstens einmal pro Spiel kommt der Krampus und steckt einen Spieler in den Sack. ID 2236, Standard Off."
+          },
+          body: {
+            en: "<ul><li>The host rolls at the start of every round (50% in the first, 70% later) until he has come once.</li><li>He appears some time into the round (ID 2237, plus up to 30 s) at a vent away from the players, pauses and then walks straight through walls towards the nearest living player, slower than a crewmate.</li><li>Whoever he reaches is stuck for a moment and in the <strong>next meeting</strong> is muted, has no vote and cannot be voted.</li><li>Then he is gone. He also leaves when his time is up (ID 2238) or a meeting begins.</li></ul>",
+            de: "<ul><li>Der Host würfelt zu Beginn jeder Runde (50 % in der ersten, 70 % später), bis er einmal da war.</li><li>Er erscheint einige Zeit nach Rundenbeginn (ID 2237, plus bis zu 30 s) an einem Vent abseits der Spieler, hält kurz inne und läuft dann geradewegs durch Wände auf den nächsten lebenden Spieler zu, langsamer als ein Crewmate.</li><li>Wen er erreicht, der steckt kurz fest und ist im <strong>nächsten Meeting</strong> stumm, hat keine Stimme und kann nicht gewählt werden.</li><li>Danach ist er weg. Er geht auch, wenn seine Zeit um ist (ID 2238) oder ein Meeting beginnt.</li></ul>"
+          }
+        },
+        {
+          id: "extra-mistletoe",
+          title: { en: "Mistletoe Truce", de: "Mistletoe Truce" },
+          summary: {
+            en: "Under the mistletoe nobody may kill. ID 2240, default Off.",
+            de: "Unter dem Mistelzweig darf niemand töten. ID 2240, Standard Off."
+          },
+          body: {
+            en: "<p>Some seconds into every round the host hangs a sprig above a task console, and a pale ring shows the spot. It moves on every so often (ID 2241, default 45 s). While the killer <em>or</em> the target stands inside the ring, the kill does not happen and the killer keeps the cooldown. This covers Sheriff shots too. With every meeting it comes down and is hung up somewhere else afterwards. Crew can use it as a shelter, impostors have to lure players out.</p>",
+            de: "<p>Kurz nach Beginn jeder Runde hängt der Host einen Zweig über eine Aufgabenkonsole, ein heller Ring zeigt den Platz. Er wandert immer wieder weiter (ID 2241, Standard 45 s). Steht der Täter <em>oder</em> das Opfer im Ring, passiert der Kill nicht und der Täter behält die Abklingzeit. Das gilt auch für Sheriff-Schüsse. Mit jedem Meeting kommt er herunter und wird danach woanders aufgehängt. Die Crew kann ihn als Zuflucht nutzen, Impostoren müssen Spieler herauslocken.</p>"
+          }
+        },
+        {
+          id: "extra-vents",
+          title: { en: "Snowed-In Vents", de: "Snowed-In Vents" },
+          summary: {
+            en: "Some vents are covered in snow and have to be dug free. ID 2242, default Off.",
+            de: "Einige Vents sind eingeschneit und müssen freigegraben werden. ID 2242, Standard Off."
+          },
+          body: {
+            en: "<p>At the start of every round and after every meeting the host covers a share of the vents (ID 2243, default 50%) with snow. A snowed-in vent cannot be entered and its arrow is gone inside the vent network. Whoever may vent can dig one free by standing next to it (ID 2244, default 3 s). Everybody sees the snow fly, so somebody next to a freshly dug vent has some explaining to do. Whoever is inside can always climb out.</p>",
+            de: "<p>Zu Beginn jeder Runde und nach jedem Meeting bedeckt der Host einen Teil der Vents (ID 2243, Standard 50 %) mit Schnee. Ein eingeschneiter Vent lässt sich nicht betreten und sein Pfeil fehlt im Schacht. Wer venten darf, kann ihn freigraben, indem er daneben stehen bleibt (ID 2244, Standard 3 s). Alle sehen den Schnee fliegen, wer also neben einem frisch gegrabenen Vent steht, hat etwas zu erklären. Wer drin ist, kommt immer heraus.</p>"
+          }
+        },
+        {
+          id: "extra-blizzard",
+          title: { en: "Blizzards", de: "Blizzards" },
+          summary: {
+            en: "A snowstorm with less vision and wind that pushes you, on every map. ID 2250, default Off.",
+            de: "Ein Schneesturm mit weniger Sicht und schiebendem Wind, auf jeder Karte. ID 2250, Standard Off."
+          },
+          body: {
+            en: "<p>Between two meetings the host picks a moment 25 to 60 s in. Everybody reads <em>\"A blizzard is coming!\"</em>, then for some seconds (ID 2251, default 20 s) snow streaks across the screen, the view shrinks for crew and impostors alike (ID 2252, default 40%) and the wind pushes: against it you are slower, with it faster, standing still you drift a little. A meeting ends the storm.</p>",
+            de: "<p>Zwischen zwei Meetings wählt der Host einen Zeitpunkt 25 bis 60 s nach Beginn. Alle lesen <em>\"A blizzard is coming!\"</em>, dann treibt für einige Sekunden (ID 2251, Standard 20 s) Schnee über den Bildschirm, die Sicht schrumpft für Crew und Impostoren gleich (ID 2252, Standard 40 %) und der Wind schiebt: gegen ihn ist man langsamer, mit ihm schneller, im Stehen treibt man leicht ab. Ein Meeting beendet den Sturm.</p>"
+          }
+        },
+        {
+          id: "extra-blackice",
+          title: { en: "Black Ice Patches", de: "Black Ice Patches" },
+          summary: {
+            en: "Slippery patches on the floor of every map. ID 2253, default Off.",
+            de: "Rutschige Flecken auf dem Boden jeder Karte. ID 2253, Standard Off."
+          },
+          body: {
+            en: "<p>At the start of every round and after every meeting the host lays patches (ID 2254, default 4) in front of task consoles. On a patch you keep your momentum as on the Glacier Lodge rink: you turn only slowly and glide on until you leave it, the killer too. A patch is a pale sheen on the floor and you see it only inside your vision.</p>",
+            de: "<p>Zu Beginn jeder Runde und nach jedem Meeting legt der Host Flecken (ID 2254, Standard 4) vor Aufgabenkonsolen. Darauf behält man den Schwung wie auf der Eisbahn der Glacier Lodge: Man lenkt nur träge und gleitet weiter, bis man den Fleck verlässt, auch der Killer. Ein Fleck ist ein blasser Glanz auf dem Boden, man sieht ihn nur in der eigenen Sichtweite.</p>"
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- costumes */
+    {
+      id: "costumes",
+      title: { en: "Winter costumes", de: "Winter-Kostüme" },
+      intro: {
+        en: "Costume hats are full-body hats: the picture is the whole figure and the crewmate underneath is hidden. You pick them in the hat shop. They are cosmetic, players without the mod do not see them.",
+        de: "Kostüm-Hüte sind Ganzkörper-Hüte: Das Bild ist die ganze Figur, der Crewmate darunter ist ausgeblendet. Du wählst sie im Hutladen. Sie sind rein kosmetisch, Spieler ohne die Mod sehen sie nicht."
+      },
+      entries: [
+        {
+          id: "costume-list",
+          title: { en: "The 21 costumes", de: "Die 21 Kostüme" },
+          summary: {
+            en: "Each has a standing and a walking animation, a back view and a ladder pose, with your player colour on parts of it.",
+            de: "Jedes hat eine Steh- und eine Laufanimation, eine Rückansicht und eine Leiterpose, mit deiner Spielerfarbe an Teilen davon."
+          },
+          body: {
+            en: "<p>The walk animation is painted onto the crewmate's own run cycle. The winter costumes have no kill scenes of their own yet, so they use the normal kill.</p>" + tbl(["Costumes (names start with \"Winter\" in the shop)"], [
+              ["Krampus, Snowman, Gingerbread, Yeti, Christmas Sweater"],
+              ["Santa Claus, Elf, Nutcracker, Snow Queen"],
+              ["Snow Globe, Ski Patrol, Gondola, Market Stall, Saint Lucia, Night Conductor"],
+              ["Jack Frost, Christmas Tree, Gift Box, Tomte, Lumberjack, Chimney Sweep"]
+            ]),
+            de: "<p>Die Laufanimation ist auf den Laufzyklus des Crewmates gemalt. Eigene Kill-Szenen haben die Winter-Kostüme noch nicht, sie nutzen also den normalen Kill.</p>" + tbl(["Kostüme (im Laden mit \"Winter\" davor)"], [
+              ["Krampus, Snowman, Gingerbread, Yeti, Christmas Sweater"],
+              ["Santa Claus, Elf, Nutcracker, Snow Queen"],
+              ["Snow Globe, Ski Patrol, Gondola, Market Stall, Saint Lucia, Night Conductor"],
+              ["Jack Frost, Christmas Tree, Gift Box, Tomte, Lumberjack, Chimney Sweep"]
+            ])
+          }
+        },
+        {
+          id: "costume-online",
+          title: { en: "Costumes without a mod update", de: "Kostüme ohne Mod-Update" },
+          summary: {
+            en: "The mod can receive further costumes from the asset repository.",
+            de: "Die Mod kann weitere Kostüme aus dem Asset-Repository bekommen."
+          },
+          body: {
+            en: "<p>At the start, and again when you join a lobby, the mod reads an online costume list from the asset repository. A new costume on that list downloads as a picture package and appears in the hat shop once it is complete, with no new release of the mod. Without internet the last downloaded list is used. <code>/loadwinter</code> reloads the list for the whole lobby; only the mod author can use it.</p>",
+            de: "<p>Beim Start und beim Betreten einer Lobby liest die Mod eine Online-Kostümliste aus dem Asset-Repository. Ein neues Kostüm auf dieser Liste wird als Bildpaket geladen und erscheint im Hutladen, sobald es vollständig ist, ohne neues Release der Mod. Ohne Internet gilt die zuletzt geladene Liste. <code>/loadwinter</code> lädt die Liste für die ganze Lobby neu; nur der Mod-Autor kann das.</p>"
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- pets */
+    {
+      id: "pets",
+      title: { en: "Winter pets", de: "Wintertiere" },
+      intro: {
+        en: "Five pets for the pet tab of Forgotten Fixes. They breathe and blink when standing, walk, and have their own reaction when petted.",
+        de: "Fünf Haustiere für den Haustier-Reiter von Forgotten Fixes. Sie atmen und blinzeln im Stand, laufen und reagieren eigen aufs Streicheln."
+      },
+      entries: [
+        {
+          id: "pet-list",
+          title: { en: "The five pets", de: "Die fünf Tiere" },
+          summary: {
+            en: "Mini Reindeer, Scarf Penguin, Gingerbread Man, Mini Krampus and Gingerdead Man.",
+            de: "Mini Reindeer, Scarf Penguin, Gingerbread Man, Mini Krampus und Gingerdead Man."
+          },
+          body: {
+            en: tbl(["Pet", "Note"], [
+              ["Mini Reindeer", "A small reindeer."],
+              ["Scarf Penguin", "A penguin with a scarf."],
+              ["Gingerbread Man", "A walking gingerbread man."],
+              ["Mini Krampus", "A very small Krampus."],
+              ["Gingerdead Man", "The gingerbread victim: sad face, stitched belly, jam. It limps."]
+            ]) + "<p>All players can pick them, nothing is locked. Players without Cold Case see a mini crewmate in their place. Without Forgotten Fixes there is no pet tab for them.</p>",
+            de: tbl(["Tier", "Anmerkung"], [
+              ["Mini Reindeer", "Ein kleines Rentier."],
+              ["Scarf Penguin", "Ein Pinguin mit Schal."],
+              ["Gingerbread Man", "Ein laufender Lebkuchenmann."],
+              ["Mini Krampus", "Ein sehr kleiner Krampus."],
+              ["Gingerdead Man", "Das Lebkuchen-Opfer: trauriges Gesicht, genähter Bauch, Marmelade. Er hinkt."]
+            ]) + "<p>Alle Spieler können sie wählen, nichts ist gesperrt. Spieler ohne Cold Case sehen an ihrer Stelle einen Mini-Crewmate. Ohne Forgotten Fixes gibt es für sie keinen Haustier-Reiter.</p>"
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- all options */
+    {
+      id: "options",
+      title: { en: "All options", de: "Alle Optionen" },
+      intro: {
+        en: "The host options are in TOR's settings, General tab. Blizzards and Black Ice Patches follow the circle's switch in the list, below the Hollowmere Winter heading, but work on every map. The cookies have a menu of their own.",
+        de: "Die Host-Optionen stehen in TORs Einstellungen, Reiter General. Blizzards und Black Ice Patches folgen in der Liste auf den Schalter des Kreises, unter der Überschrift Hollowmere Winter, wirken aber auf jeder Karte. Die Plätzchen haben ein eigenes Menü."
+      },
+      entries: [
+        {
+          id: "opts-winter",
+          title: { en: "Host options", de: "Host-Optionen" },
+          summary: {
+            en: "All options with ID and default.",
+            de: "Alle Optionen mit ID und Standard."
+          },
+          body: {
+            en: hwOptTbl("en", [].concat(CC_OPTS_MAPS, CC_OPTS_SNOW, CC_OPTS_LOBBY, CC_OPTS_EVENTS, CC_OPTS_RULES, CC_OPTS_WEATHER).sort((a, b) => a[1] - b[1])),
+            de: hwOptTbl("de", [].concat(CC_OPTS_MAPS, CC_OPTS_SNOW, CC_OPTS_LOBBY, CC_OPTS_EVENTS, CC_OPTS_RULES, CC_OPTS_WEATHER).sort((a, b) => a[1] - b[1]))
+          }
+        },
+        {
+          id: "opts-local-winter",
+          title: { en: "Local settings", de: "Lokale Einstellungen" },
+          summary: {
+            en: "Set by every player for themselves in the config file.",
+            de: "Stellt jeder Spieler für sich in der Config-Datei ein."
+          },
+          body: {
+            en: tbl(["Setting", "Default", "What it does"], [
+              ["Enabled (<code>[General]</code>)", "On", "Master switch of the mod. Off means no patches are applied. The mod still shows up in the Mod Manager."],
+              ["ReduceFlashes (<code>[Accessibility]</code>)", "Off", "Softens the screen flashes of the mod on your screen only, for example the false alarm of the cookie Nothing?."],
+              ["DownloadSource (<code>[Assets]</code>)", "empty", "Test override for the download. Leave it empty."]
+            ]) + "<p>All entries live in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cfg</code>.</p>",
+            de: tbl(["Einstellung", "Standard", "Funktion"], [
+              ["Enabled (<code>[General]</code>)", "On", "Hauptschalter der Mod. Off heißt, es werden keine Patches angewendet. Im Mod Manager erscheint die Mod trotzdem."],
+              ["ReduceFlashes (<code>[Accessibility]</code>)", "Off", "Dämpft die Bildschirmblitze der Mod nur bei dir, zum Beispiel den Fehlalarm des Plätzchens Nothing?."],
+              ["DownloadSource (<code>[Assets]</code>)", "leer", "Test-Umleitung für den Download. Leer lassen."]
+            ]) + "<p>Alle Einträge stehen in <code>BepInEx\\config\\com.daunknown.unknownscoldcase.cfg</code>.</p>"
+          }
+        }
+      ]
+    },
+    /* ---------------------------------------------------------------- compatibility */
+    {
+      id: "compatibility",
+      title: { en: "Compatibility: who needs the mod", de: "Kompatibilität: wer die Mod braucht" },
+      intro: {
+        en: "Cold Case checks who has it, so a missing plugin never turns into a silent bug.",
+        de: "Cold Case prüft, wer die Mod hat, damit ein fehlendes Plugin nie zu einem stillen Fehler wird."
+      },
+      entries: [
+        {
+          id: "who-needs",
+          title: { en: "Who needs it", de: "Wer sie braucht" },
+          summary: {
+            en: "Maps and gameplay options: everybody. Pure looks: only who wants to see them.",
+            de: "Karten und Optionen mit Spielwirkung: alle. Reine Optik: nur wer sie sehen will."
+          },
+          body: {
+            en: tbl(["Feature", "Mod needed on"], [
+              ["Winter maps and the Winter Summoning Circle", "Every player, same version (also Unknown's Atlas)."],
+              ["Christmas Cookies, Footprints In The Snow, St. Nicholas Boots, Krampus Event, Mistletoe Truce, Snowed-In Vents, Blizzards, Black Ice Patches", "Every player, same version."],
+              ["Snowman Bodies, Lobby Snowball Fight, Lobby Christmas Tree", "The host, and every player who wants to see them."],
+              ["Winter costumes and pets", "Only the players who want to see them."]
+            ]),
+            de: tbl(["Feature", "Mod nötig bei"], [
+              ["Winterkarten und Winter Summoning Circle", "Jedem Spieler, gleiche Version (dazu Unknown's Atlas)."],
+              ["Christmas Cookies, Footprints In The Snow, St. Nicholas Boots, Krampus Event, Mistletoe Truce, Snowed-In Vents, Blizzards, Black Ice Patches", "Jedem Spieler, gleiche Version."],
+              ["Snowman Bodies, Lobby Snowball Fight, Lobby Christmas Tree", "Dem Host und jedem Spieler, der sie sehen will."],
+              ["Winter-Kostüme und Wintertiere", "Nur den Spielern, die sie sehen wollen."]
+            ])
+          }
+        },
+        {
+          id: "version-gate",
+          title: { en: "Version check", de: "Versionsabgleich" },
+          summary: {
+            en: "While a gameplay option is on and somebody is missing the mod, the host cannot start.",
+            de: "Ist eine Option mit Spielwirkung an und fehlt jemandem die Mod, kann der Host nicht starten."
+          },
+          body: {
+            en: "<ul><li>Every client reports its Cold Case version to the others, compared with all four parts.</li><li>If a gameplay option is on and somebody is missing the mod or has another version, the host sees <em>Unknown's Cold Case missing or different: ...</em> with the names, and the start is blocked.</li><li>The winter maps are checked by Unknown's Atlas: everybody needs the same version of the map.</li><li>A guest never plays with option values from their own config: on joining, the options are reset and the host's values apply. Without Cold Case on the host, its features stay off for the guest.</li></ul>",
+            de: "<ul><li>Jeder Client meldet den anderen seine Cold-Case-Version, verglichen mit allen vier Teilen.</li><li>Ist eine Option mit Spielwirkung an und fehlt jemandem die Mod oder er hat eine andere Version, sieht der Host <em>Unknown's Cold Case missing or different: ...</em> (bei deutscher Sprache <em>fehlt oder ist anders</em>) mit den Namen, und der Start ist blockiert.</li><li>Die Winterkarten prüft Unknown's Atlas: Alle brauchen dieselbe Version der Karte.</li><li>Ein Gast spielt nie mit Werten aus seiner eigenen Config: Beim Beitritt werden die Optionen zurückgesetzt und die Werte des Hosts gelten. Hat der Host Cold Case nicht, bleiben dessen Features beim Gast aus.</li></ul>"
+          }
+        }
+      ]
+    }
+  ]
+};
+
 /* ============================================================================
  * HOST TOOLS
  * ==========================================================================*/
@@ -7071,7 +8403,7 @@ const HOSTTOOLS = {
   key: "hosttools",
   name: "Host Tools",
   fullName: { en: "TOR - Host Tools", de: "TOR - Host Tools" },
-  version: "1.1.3",
+  version: "1.2.0",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/TOR-Host-Fix",
   download: "https://github.com/DaUnknown-0/TOR-Host-Fix/releases/latest",
@@ -7080,8 +8412,8 @@ const HOSTTOOLS = {
     de: "Reparaturen für TOR, die nur der Host braucht, plus ein Werkzeugkasten: Presets, Startcheck, Settings-Protokoll, Abendplan, Spielernotizen, Statistik und eine Verbindungsampel."
   },
   intro: {
-    en: "TOR - Host Tools (formerly TOR - Hostfix) is for the host only: nobody else needs the mod. The GUID, the DLL <code>HostFixPlugin.dll</code> and the repository stayed the same, so updates run in place. It fixes four host-side problems of TOR and brings the host tools that used to live in Forgotten Fixes, plus six new ones.",
-    de: "TOR - Host Tools (früher TOR - Hostfix) ist nur für den Host: niemand sonst braucht die Mod. GUID, DLL <code>HostFixPlugin.dll</code> und Repository blieben gleich, Updates laufen also in place. Sie behebt vier host-seitige Probleme von TOR und bringt die Host-Werkzeuge mit, die früher in Forgotten Fixes lagen, dazu sechs neue."
+    en: "TOR - Host Tools (formerly TOR - Hostfix) is for the host only: nobody else needs the mod. The GUID, the DLL <code>HostFixPlugin.dll</code> and the repository stayed the same, so updates run in place. It fixes five host-side problems of TOR and brings the host tools that used to live in Forgotten Fixes, plus six new ones.",
+    de: "TOR - Host Tools (früher TOR - Hostfix) ist nur für den Host: niemand sonst braucht die Mod. GUID, DLL <code>HostFixPlugin.dll</code> und Repository blieben gleich, Updates laufen also in place. Sie behebt fünf host-seitige Probleme von TOR und bringt die Host-Werkzeuge mit, die früher in Forgotten Fixes lagen, dazu sechs neue."
   },
   install: {
     en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download the latest <code>HostFixPlugin.dll</code> from the releases page.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code> (host only).</li><li>Start the game.</li></ol><p>An in-game auto-updater checks GitHub on the main menu and offers an update button. The version is shown at the top, for the host only.</p>",
@@ -7150,14 +8482,14 @@ const HOSTTOOLS = {
         },
         {
           id: "settings-resync",
-          title: { en: "Settings sync on start", de: "Einstellungen beim Start abgleichen" },
+          title: { en: "Settings sync on join and start", de: "Einstellungsabgleich beim Beitritt und Start" },
           summary: {
-            en: "When Start is pressed, the host sends every setting to all players once more.",
-            de: "Beim Druck auf Start sendet der Host alle Einstellungen noch einmal an alle."
+            en: "Settings reach guests grouped by mod, and when Start is pressed the host sends every setting once more.",
+            de: "Einstellungen kommen nach Mods gruppiert bei den Gästen an, und beim Druck auf Start sendet der Host alle noch einmal."
           },
           body: {
-            en: "<p>The Other Roles shares all options only when a player joins and afterwards just single changes. A player who missed a packet in a wave of joins kept wrong values and played the round with other settings than the host. Since 1.1.3 the host sends everything once more during the start countdown.</p><ul><li><strong>Spread out:</strong> 200 options and 900 bytes per packet, 0.15 seconds apart. About 850 options take some 3 seconds, so nobody is flooded.</li><li><strong>Countdown waits:</strong> The countdown cannot end before the last packet is out, also when it is skipped or shortened.</li><li><strong>With Forgotten Fixes:</strong> Its paced queue sends the sync. Without it Host Tools paces it the same way. The vanilla options go along.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (on by default).</p><p class='note'>It cannot repair a guest who lacks one of the host's mods: TOR's receiver stops at the first option it does not know.</p>",
-            de: "<p>The Other Roles teilt alle Optionen nur, wenn ein Spieler beitritt, danach nur noch einzelne Änderungen. Wer in einer Beitrittswelle ein Paket verpasst hat, behielt falsche Werte und spielte die Runde mit anderen Einstellungen als der Host. Seit 1.1.3 sendet der Host im Start-Countdown alles noch einmal.</p><ul><li><strong>Verteilt:</strong> 200 Optionen und 900 Bytes je Paket, 0,15 Sekunden Abstand. Rund 850 Optionen brauchen etwa 3 Sekunden, niemand wird überflutet.</li><li><strong>Countdown wartet:</strong> Der Countdown kann nicht enden, bevor das letzte Paket draußen ist, auch wenn er übersprungen oder verkürzt wird.</li><li><strong>Mit Forgotten Fixes:</strong> Dessen getaktete Warteschlange übernimmt den Abgleich. Ohne taktet Host Tools genauso selbst. Die Vanilla-Optionen gehen mit.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (standardmäßig an).</p><p class='note'>Einen Gast, dem eine Mod des Hosts fehlt, repariert das nicht: TORs Empfänger bricht bei der ersten unbekannten Option ab.</p>"
+            en: "<p>The Other Roles shares all options only when a player joins and afterwards just single changes. A player who missed a packet in a wave of joins kept wrong values and played the round with other settings than the host. Since 1.1.3 the host sends everything once more during the start countdown.</p><ul><li><strong>Spread out:</strong> 200 options and 900 bytes per packet, 0.15 seconds apart. About 850 options take some 3 seconds, so nobody is flooded.</li><li><strong>Countdown waits:</strong> The countdown cannot end before the last packet is out, also when it is skipped or shortened. Since 1.1.4 this also holds for someone who joins while the countdown is running.</li><li><strong>With Forgotten Fixes:</strong> Its paced queue sends the sync. Without it Host Tools paces it the same way. The vanilla options go along.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (on by default).</p><p><strong>Grouped by mod (1.1.4).</strong> TOR sends 200 options per packet, and a guest stops reading a packet at the first option it does not know. A guest with plain TOR lost about 180 TOR settings on every full sync, on join and at Start, because of the Host Tools option <em>Maximum Lobby Size</em>. Host Tools now sends the sync itself, TOR first, then one packet group per mod, never two mods in one packet, so an unknown option can only cost its own packet. A value outside an option's list (for example from an old preset import) is reset to the default before sending and reported in the log. With Forgotten Fixes installed, which already sends grouped packets, Host Tools leaves the sync to it.</p><p class='note'>A guest who lacks one of the host's mods still does not get that mod's settings.</p>",
+            de: "<p>The Other Roles teilt alle Optionen nur, wenn ein Spieler beitritt, danach nur noch einzelne Änderungen. Wer in einer Beitrittswelle ein Paket verpasst hat, behielt falsche Werte und spielte die Runde mit anderen Einstellungen als der Host. Seit 1.1.3 sendet der Host im Start-Countdown alles noch einmal.</p><ul><li><strong>Verteilt:</strong> 200 Optionen und 900 Bytes je Paket, 0,15 Sekunden Abstand. Rund 850 Optionen brauchen etwa 3 Sekunden, niemand wird überflutet.</li><li><strong>Countdown wartet:</strong> Der Countdown kann nicht enden, bevor das letzte Paket draußen ist, auch wenn er übersprungen oder verkürzt wird. Seit 1.1.4 gilt das auch für jemanden, der während des Countdowns beitritt.</li><li><strong>Mit Forgotten Fixes:</strong> Dessen getaktete Warteschlange übernimmt den Abgleich. Ohne taktet Host Tools genauso selbst. Die Vanilla-Optionen gehen mit.</li></ul><p>Config: <code>[HostTools] Resync Settings On Start</code> (standardmäßig an).</p><p><strong>Nach Mods gruppiert (1.1.4).</strong> TOR sendet 200 Optionen je Paket, und ein Gast hört bei der ersten ihm unbekannten Option auf, das Paket zu lesen. Ein Gast mit reinem TOR verlor wegen der Host-Tools-Option <em>Maximum Lobby Size</em> bei jedem vollen Abgleich rund 180 TOR-Einstellungen, beim Beitritt und beim Start. Host Tools sendet den Abgleich jetzt selbst, zuerst TOR, dann eine Paketgruppe je Mod, nie zwei Mods in einem Paket, sodass eine unbekannte Option nur noch ihr eigenes Paket kosten kann. Ein Wert außerhalb der Liste einer Option (etwa aus einem alten Preset-Import) wird vor dem Senden auf den Standard gesetzt und im Log gemeldet. Ist Forgotten Fixes installiert, das schon gruppiert sendet, überlässt Host Tools ihm den Abgleich.</p><p class='note'>Die Einstellungen einer Mod, die einem Gast fehlt, kommen bei ihm weiterhin nicht an.</p>"
           }
         }
       ]
@@ -7648,4 +8980,4 @@ const SMOKESCREEN = {
   ]
 };
 
-const MODS = { chance: CHANCE, hosttools: HOSTTOOLS, useful: USEFUL, unknowns: UNKNOWNS, nightfall: NIGHTFALL, atlas: ATLAS, halloween: HALLOWEEN, smokescreen: SMOKESCREEN };
+const MODS = { chance: CHANCE, hosttools: HOSTTOOLS, useful: USEFUL, unknowns: UNKNOWNS, nightfall: NIGHTFALL, atlas: ATLAS, halloween: HALLOWEEN, coldcase: COLDCASE, smokescreen: SMOKESCREEN };

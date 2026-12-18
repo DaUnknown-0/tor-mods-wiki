@@ -26,6 +26,7 @@
   --nightfall: #2d55b5;
   --atlas: #9a6d18;
   --halloween: #d1600b;
+  --coldcase: #1f7a9e;
   --crew-red: #c8323f;
   --task-green: #1f8a4c;
 
@@ -65,6 +66,7 @@ html[data-theme="dark"] {
   --nightfall: #7ea0ff;
   --atlas: #e3b64f;
   --halloween: #ff7518;
+  --coldcase: #8cd9ff;
   --crew-red: #f06a75;
   --task-green: #52d38a;
   color-scheme: dark;
@@ -76,6 +78,7 @@ body[data-page="unknowns"]  { --accent: var(--unknowns); }
 body[data-page="nightfall"] { --accent: var(--nightfall); }
 body[data-page="atlas"]     { --accent: var(--atlas); }
 body[data-page="halloween"] { --accent: var(--halloween); }
+body[data-page="coldcase"]  { --accent: var(--coldcase); }
 body[data-page="test"]      { --accent: #b9860c; }
 html[data-theme="dark"] body[data-page="test"] { --accent: #f2c14e; }
 
@@ -135,6 +138,7 @@ em { font-style: italic; }
 .crewmate.c-nightfall { color: var(--nightfall); }
 .crewmate.c-atlas     { color: var(--atlas); }
 .crewmate.c-halloween { color: var(--halloween); }
+.crewmate.c-coldcase  { color: var(--coldcase); }
 
 /* ---------------------------------------------------------------- topbar
  * transparent over the hero, frosted once the reading area scrolls under it */
@@ -530,6 +534,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent
 .mod-row.nightfall { --accent: var(--nightfall); }
 .mod-row.atlas     { --accent: var(--atlas); }
 .mod-row.halloween { --accent: var(--halloween); }
+.mod-row.coldcase  { --accent: var(--coldcase); }
 .mod-mark { display: block; padding-top: 6px; }
 .mod-mark .crewmate { --size: 22px; transition: transform .25s var(--ease); }
 .mod-row:hover .mod-mark .crewmate { transform: translateY(-3px) rotate(-6deg); }
@@ -558,6 +563,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent
 .hl.nightfall { --accent: var(--nightfall); }
 .hl.atlas     { --accent: var(--atlas); }
 .hl.halloween { --accent: var(--halloween); }
+.hl.coldcase  { --accent: var(--coldcase); }
 .hl-tag { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 
 /* ---------------------------------------------------------------- atlas map viewer */
