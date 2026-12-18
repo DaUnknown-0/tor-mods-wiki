@@ -8702,277 +8702,207 @@ const SMOKESCREEN = {
   key: "smokescreen",
   name: "Unknown's Smokescreen",
   fullName: { en: "Unknown's Smokescreen: stream protection for TOR", de: "Unknown's Smokescreen: Stream-Schutz für TOR" },
-  version: "1.0.0",
+  version: "1.0.1",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/UnknownsSmokescreen",
   download: "https://github.com/DaUnknown-0/UnknownsSmokescreen/releases/latest",
   tagline: {
-    en: "Local stream protection: in a protected round your stream only ever sees a normal Crewmate, while a capture-excluded overlay shows you your real role and HUD exactly where they always are.",
-    de: "Lokaler Stream-Schutz: In einer geschützten Runde sieht dein Stream immer nur einen normalen Crewmate, während ein von der Aufnahme ausgenommenes Overlay dir deine echte Rolle und dein HUD genau dort zeigt, wo sie immer sind."
+    en: "Local stream protection: a second window, \"Smokescreen Stream\", shows your game as a plain Crewmate. OBS captures that window, while your own game window stays exactly as it is.",
+    de: "Lokaler Stream-Schutz: Ein zweites Fenster, \"Smokescreen Stream\", zeigt dein Spiel als gewöhnlichen Crewmate. OBS nimmt dieses Fenster auf, dein eigenes Spielfenster bleibt genau so, wie es ist."
   },
   intro: {
-    en: "Unknown's Smokescreen is for players who stream or record The Other Roles. In a protected round the game window, and with it OBS, always shows a <strong>Crewmate</strong>: role text, intro, task list and ghost info. Your real role and HUD appear in a second, click-through window that Windows keeps out of every capture. Only you need the mod: it sends no network messages of its own, other players notice nothing, and the Mod-Check of Forgotten Fixes ignores it. By default it protects only while the Among Us <strong>Streamer Mode</strong> is on.",
-    de: "Unknown's Smokescreen ist für Spieler, die The Other Roles streamen oder aufnehmen. In einer geschützten Runde zeigt das Spielfenster, und damit OBS, immer einen <strong>Crewmate</strong>: Rollentext, Intro, Aufgabenliste und Geister-Info. Deine echte Rolle und dein HUD erscheinen in einem zweiten, klickdurchlässigen Fenster, das Windows aus jeder Aufnahme heraushält. Nur du brauchst die Mod: Sie sendet keine eigenen Netzwerknachrichten, die anderen Spieler merken nichts, und der Mod-Check von Forgotten Fixes ignoriert sie. Standardmäßig schützt sie nur, solange der <strong>Streamer-Modus</strong> von Among Us an ist."
+    en: "Unknown's Smokescreen is for players who stream or record The Other Roles. Your game window stays unchanged: you see your real role, every button and every hint as always. In addition the mod draws a <strong>public version</strong> of every frame into its own window, <strong>\"Smokescreen Stream\"</strong>, in which you are always an ordinary <strong>Crewmate</strong>. You capture that window in OBS instead of the game, so nothing private is ever part of the captured picture. Only you need the mod: it sends no network messages, other players notice nothing, and the Mod-Check of Forgotten Fixes ignores it. By default it runs while the Among Us <strong>Streamer Mode</strong> is on.",
+    de: "Unknown's Smokescreen ist für Spieler, die The Other Roles streamen oder aufnehmen. Dein Spielfenster bleibt unverändert: Du siehst deine echte Rolle, alle Knöpfe und alle Hinweise wie immer. Zusätzlich zeichnet die Mod jedes Bild in einer <strong>öffentlichen Fassung</strong> in ein eigenes Fenster, <strong>\"Smokescreen Stream\"</strong>, in dem du immer ein gewöhnlicher <strong>Crewmate</strong> bist. In OBS nimmst du dieses Fenster auf statt des Spiels, im aufgenommenen Bild steckt also nie etwas Privates. Nur du brauchst die Mod: Sie sendet keine Netzwerknachrichten, die anderen Spieler merken nichts, und der Mod-Check von Forgotten Fixes ignoriert sie. Standardmäßig läuft sie, solange der <strong>Streamer-Modus</strong> von Among Us an ist."
   },
   install: {
-    en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download <code>UnknownsSmokescreen.dll</code> from the latest release, or install it with the Mod Manager of <a href='useful.html'>Forgotten Fixes</a>, which also keeps it up to date.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code>. Only you need it.</li><li>Start the game, open <strong>Smokescreen...</strong> in the options (or press <strong>F3</strong>) and run the capture self test under <strong>Capture</strong> before your first stream.</li></ol><p>The settings are saved in <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>.</p>",
-    de: "<ol><li>Installiere <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> in dein Among-Us-BepInEx-Setup.</li><li>Lade <code>UnknownsSmokescreen.dll</code> aus dem neuesten Release oder installiere sie über den Mod Manager von <a href='useful.html'>Forgotten Fixes</a>, der sie auch aktuell hält.</li><li>Kopiere sie nach <code>&lt;Among Us&gt;/BepInEx/plugins/</code>. Nur du brauchst sie.</li><li>Starte das Spiel, öffne <strong>Smokescreen...</strong> in den Optionen (oder drücke <strong>F3</strong>) und lass vor dem ersten Stream den Aufnahme-Selbsttest unter <strong>Aufnahme</strong> laufen.</li></ol><p>Die Einstellungen liegen in <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>.</p>"
+    en: "<ol><li>Install <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> into your Among Us BepInEx setup.</li><li>Download <code>UnknownsSmokescreen.dll</code> from the latest release, or install it with the Mod Manager of <a href='useful.html'>Forgotten Fixes</a>, which also keeps it up to date.</li><li>Copy it into <code>&lt;Among Us&gt;/BepInEx/plugins/</code>. Only you need it.</li><li>Turn on the game's Streamer Mode (default), or set <strong>Activation</strong> to <code>Always</code> in the menu.</li><li>In OBS add a <strong>window capture</strong> of <strong>\"Smokescreen Stream\"</strong> and remove the game itself from the scene.</li><li>Make a short local recording before your first stream and watch it.</li></ol><p>The settings are saved in <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>.</p>",
+    de: "<ol><li>Installiere <a href='https://github.com/TheOtherRolesAU/TheOtherRoles'>The Other Roles</a> in dein Among-Us-BepInEx-Setup.</li><li>Lade <code>UnknownsSmokescreen.dll</code> aus dem neuesten Release oder installiere sie über den Mod Manager von <a href='useful.html'>Forgotten Fixes</a>, der sie auch aktuell hält.</li><li>Kopiere sie nach <code>&lt;Among Us&gt;/BepInEx/plugins/</code>. Nur du brauchst sie.</li><li>Schalte im Spiel den Streamer-Modus ein (Standard) oder stelle im Menü <strong>Activation</strong> auf <code>Always</code>.</li><li>Lege in OBS eine <strong>Fensteraufnahme</strong> von <strong>\"Smokescreen Stream\"</strong> an und nimm das Spiel selbst aus der Szene.</li><li>Mach vor dem ersten Stream eine kurze lokale Aufnahme und sieh sie dir an.</li></ol><p>Die Einstellungen liegen in <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>.</p>"
   },
   deps: {
-    en: "<ul><li><strong>The Other Roles 4.8.0</strong> (hard dependency) with BepInEx IL2CPP</li><li><strong>Windows 10 version 2004 or newer</strong> with desktop composition: the private window relies on <code>WDA_EXCLUDEFROMCAPTURE</code>. Wine/Proton, Remote Desktop and virtual machines may not support it; then the private HUD stays off and the menu says why.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): installs and updates Smokescreen through its Mod Manager.</li><li>Only the local player needs the mod.</li></ul>",
-    de: "<ul><li><strong>The Other Roles 4.8.0</strong> (harte Abhängigkeit) mit BepInEx IL2CPP</li><li><strong>Windows 10 ab Version 2004</strong> mit Desktop-Komposition: Das private Fenster braucht <code>WDA_EXCLUDEFROMCAPTURE</code>. Wine/Proton, Remote Desktop und virtuelle Maschinen können das nicht immer; dann bleibt das private HUD aus, und das Menü sagt, warum.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): installiert und aktualisiert Smokescreen über seinen Mod Manager.</li><li>Nur der lokale Spieler braucht die Mod.</li></ul>"
+    en: "<ul><li><strong>The Other Roles 4.8.0</strong> (hard dependency) with BepInEx IL2CPP</li><li><strong>Windows with desktop composition</strong> (always on from Windows 8). Direct3D 11 for the fast path; other graphics APIs use the slower path through main memory.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): installs and updates Smokescreen through its Mod Manager.</li><li>Only the local player needs the mod.</li></ul>",
+    de: "<ul><li><strong>The Other Roles 4.8.0</strong> (harte Abhängigkeit) mit BepInEx IL2CPP</li><li><strong>Windows mit Desktop-Komposition</strong> (ab Windows 8 immer an). Direct3D 11 für den schnellen Weg; andere Grafik-APIs nehmen den langsameren Weg über den Hauptspeicher.</li><li><strong>TOR - Forgotten Fixes</strong> (optional): installiert und aktualisiert Smokescreen über seinen Mod Manager.</li><li>Nur der lokale Spieler braucht die Mod.</li></ul>"
   },
   sections: [
     {
-      id: "camera",
-      title: { en: "Camera and private HUD", de: "Kamera und privates HUD" },
+      id: "stream-window",
+      title: { en: "The stream window", de: "Das Stream-Fenster" },
       intro: {
-        en: "The camera gets a steady Crewmate, you get the real game. Protected are Classic and Guesser rounds of TOR.",
-        de: "Die Kamera bekommt einen festen Crewmate, du bekommst das echte Spiel. Geschützt werden Classic- und Guesser-Runden von TOR."
+        en: "Your game stays as it is, the stream gets its own picture. Since 1.0.1 that picture has the same quality as the game.",
+        de: "Dein Spiel bleibt, wie es ist, der Stream bekommt ein eigenes Bild. Seit 1.0.1 hat dieses Bild dieselbe Qualität wie das Spiel."
       },
       entries: [
         {
-          id: "fixed-crewmate",
-          title: { en: "A fixed Crewmate for the camera", de: "Ein fester Crewmate für die Kamera" },
+          id: "how-it-works",
+          title: { en: "Two pictures: yours and the stream's", de: "Zwei Bilder: deins und das des Streams" },
           summary: {
-            en: "Role text, intro, task list and ghost info always show Crewmate. No random fake roles: a steady Crewmate gives viewers nothing to read.",
-            de: "Rollentext, Intro, Aufgabenliste und Geister-Info zeigen immer Crewmate. Keine zufälligen Scheinrollen: Ein fester Crewmate gibt Zuschauern nichts zu deuten."
+            en: "Every frame is drawn a second time as a public version into \"Smokescreen Stream\". The real picture never goes into that window.",
+            de: "Jedes Bild wird ein zweites Mal als öffentliche Fassung in \"Smokescreen Stream\" gezeichnet. Das echte Bild geht nie in dieses Fenster."
           },
           body: {
-            en: "<p>The public role display stays on Crewmate: the text above your head, the task list, role information as a ghost and the whole intro from its first frame (Crewmate colour, description and sound, and a neutral line-up). Role colours and descriptions of other teams never show there. Public names stay white with no team markers, whatever your role. Kill, sabotage, vent and ability buttons are invisible on stream but keep working (<em>Hide role buttons</em>), and coloured screen flashes of role abilities are hidden from the camera (<em>Hide role flashes</em>).</p><p><strong>End screen:</strong> it shows the real winner text, colours and the unchanged TOR role summary, also to the camera.</p>",
-            de: "<p>Die öffentliche Rollenanzeige bleibt auf Crewmate: der Text über dem Kopf, die Aufgabenliste, Rolleninformationen als Geist und das ganze Intro ab dem ersten Bild (Crewmate-Farbe, -Beschreibung und -Klang und eine neutrale Aufstellung). Rollenfarben und Beschreibungen anderer Teams erscheinen dort nie. Öffentliche Namen bleiben weiß und ohne Teamzeichen, egal welche Rolle du hast. Kill-, Sabotage-, Vent- und Fähigkeitsknöpfe sind im Stream unsichtbar, funktionieren aber weiter (<em>Rollenknöpfe verbergen</em>), und farbige Bildschirmblitze von Rollenfähigkeiten bleiben der Kamera verborgen (<em>Rollenblitze verbergen</em>).</p><p><strong>Endbildschirm:</strong> Er zeigt den echten Siegertext, die echten Farben und die unveränderte Rollenübersicht von TOR, auch der Kamera.</p>"
+            en: "<p>The stream window lies behind the game window and does not take focus. Where the screen holds nothing private (main menu, lobby, most of the end screen), the finished game picture is copied. In a round the mod redraws the camera stack and leaves out everything only you may see. Why this way round: until 1.0.0 the game window showed the Crewmate version and a capture-excluded overlay put your real role on top. That depended on the Windows capture protection and on the capture type in OBS. Now nothing private exists in the captured picture, so there is no protection that could fail.</p><p><strong>Show stream window</strong> in the menu brings it to the front for five seconds so you can pick it in OBS. It cannot be minimised, because OBS does not list minimised windows.</p>",
+            de: "<p>Das Stream-Fenster liegt hinter dem Spielfenster und nimmt keinen Fokus. Wo der Bildschirm nichts Privates zeigt (Hauptmenü, Lobby, fast der ganze Endbildschirm), wird das fertige Spielbild kopiert. In der Runde zeichnet die Mod den Kamerastapel nach und lässt alles weg, was nur du sehen darfst. Warum so herum: Bis 1.0.0 zeigte das Spielfenster die Crewmate-Fassung, und ein aufnahmegeschütztes Overlay legte die echte Rolle darüber. Das hing am Aufnahmeschutz von Windows und an der Aufnahmeart in OBS. Jetzt steckt im aufgenommenen Bild nichts Privates, es gibt also keinen Schutz, der versagen könnte.</p><p><strong>Show stream window</strong> im Menü holt es für fünf Sekunden nach vorn, damit du es in OBS auswählen kannst. Minimieren lässt es sich nicht, weil OBS minimierte Fenster nicht anzeigt.</p>"
           }
         },
         {
-          id: "private-hud",
-          title: { en: "Private HUD: two full pictures per frame", de: "Privates HUD: zwei volle Bilder pro Frame" },
+          id: "quality",
+          title: { en: "Same quality as the game", de: "Dieselbe Qualität wie das Spiel" },
           summary: {
-            en: "Every frame is rendered twice: the Crewmate version into the game window, the real view with your HUD into the protected window. F8 hides or shows it.",
-            de: "Jedes Bild wird zweimal gerendert: die Crewmate-Fassung ins Spielfenster, die echte Sicht mit deinem HUD ins geschützte Fenster. F8 blendet es aus und ein."
+            en: "Same resolution 1:1, same frame rate, same anti-aliasing. The window follows a resolution change and cannot be resized by hand.",
+            de: "Dieselbe Auflösung 1:1, dieselbe Bildrate, dieselbe Kantenglättung. Das Fenster folgt einem Auflösungswechsel und lässt sich nicht von Hand aufziehen."
           },
           body: {
-            en: "<p>Every visible game frame is rendered twice between the same game updates, at the same resolution: the Crewmate version into the game window and the full real view with your private HUD into the protected window. The measured cost of the latest change is about 0.16 ms per frame. Click areas and ability hotkeys are unchanged.</p><ul><li><strong>F8</strong> hides or shows the private HUD. Under <strong>HUD</strong> you can switch the key to <strong>Hold</strong>: the HUD is visible only while the key is held and disappears on release, focus loss or when the chat opens.</li><li>Teams and relations in the private view come from TOR and loaded extensions, including the name adapters of Unknown's Collection.</li><li>Name tags that are switched off or changed by a disguise are respected.</li></ul>",
-            de: "<p>Jedes sichtbare Spielbild wird zweimal zwischen denselben Spielupdates gerendert, in derselben Auflösung: die Crewmate-Fassung ins Spielfenster und die vollständige echte Sicht mit deinem privaten HUD ins geschützte Fenster. Gemessen kostet der letzte Umbau etwa 0,16 ms pro Bild. Klickflächen und Fähigkeitstasten bleiben unverändert.</p><ul><li><strong>F8</strong> blendet das private HUD aus und ein. Unter <strong>HUD</strong> lässt sich die Taste auf <strong>Halten</strong> stellen: Das HUD ist nur bei gedrückter Taste sichtbar und verschwindet beim Loslassen, bei Fokusverlust oder wenn der Chat aufgeht.</li><li>Teams und Beziehungen im privaten Bild kommen aus TOR und geladenen Erweiterungen, auch aus den Namensadaptern von Unknown's Collection.</li><li>Ausgeschaltete oder durch Verkleidung geänderte Namensschilder werden respektiert.</li></ul>"
+            en: "<ul><li><strong>Resolution:</strong> the picture area always has exactly the resolution of Among Us, so every frame goes in 1:1 without scaling. The window can be moved, but not resized or maximised. If Windows changes its size anyway (another monitor, a DPI change, snapping with Win+Arrow), the mod sets it back right away. A resolution change in the game moves the window along.</li><li><strong>Frame rate:</strong> every game frame goes into the stream window, so the stream runs as fast as the game, whatever its VSync or frame limit is set to.</li><li><strong>Anti-aliasing:</strong> the redrawn public picture uses the anti-aliasing setting of the game.</li></ul><p class='note'>Before 1.0.1 the window stopped following the game once it had been moved or resized, the picture was stretched into it and looked blurry, and the stream was limited to 60 pictures per second.</p>",
+            de: "<ul><li><strong>Auflösung:</strong> Die Bildfläche hat immer genau die Auflösung von Among Us, jedes Bild geht also 1:1 ohne Skalierung hinein. Das Fenster lässt sich verschieben, aber nicht aufziehen oder maximieren. Ändert Windows die Größe trotzdem (anderer Monitor, DPI-Wechsel, Andocken mit Win+Pfeil), stellt die Mod sie sofort zurück. Ein Auflösungswechsel im Spiel zieht das Fenster mit.</li><li><strong>Bildrate:</strong> Jedes Spielbild geht ins Stream-Fenster, der Stream läuft also so schnell wie das Spiel, egal wie VSync oder Bildratenlimit eingestellt sind.</li><li><strong>Kantenglättung:</strong> Das nachgezeichnete öffentliche Bild nutzt die Kantenglättung aus den Grafikeinstellungen des Spiels.</li></ul><p class='note'>Vor 1.0.1 folgte das Fenster dem Spiel nicht mehr, sobald es einmal verschoben oder aufgezogen war, das Bild wurde hineingestreckt und wirkte unscharf, und der Stream war auf 60 Bilder pro Sekunde begrenzt.</p>"
           }
         },
         {
-          id: "privacy",
-          title: { en: "Vision, chat and sounds", de: "Sicht, Chat und Klänge" },
+          id: "fail-closed",
+          title: { en: "When in doubt, a still image", de: "Im Zweifel ein Standbild" },
           summary: {
-            en: "The Privacy page decides whether viewers see your real vision radius, the chat and the role sounds.",
-            de: "Die Seite Privatsphäre entscheidet, ob Zuschauer deinen echten Sichtradius, den Chat und die Rollenklänge mitbekommen."
+            en: "Without a valid public picture the stream window shows a grey still image with the reason. The game keeps running.",
+            de: "Ohne gültige öffentliche Fassung zeigt das Stream-Fenster ein graues Standbild mit dem Grund. Das Spiel läuft weiter."
           },
           body: {
-            en: "<ul><li><strong>Vision:</strong> by default you and your viewers see your original vision radius. <strong>Vision: Crew</strong> gives both the crew radius, including lights out and Trickster effects; role logic and the optional recording feed keep the original radius.</li><li><strong>Chat:</strong> private by default (button, notification, input and history), so role messages stay hidden even when they land in the normal meeting chat; viewers then do not see the meeting chat either. <strong>Chat: Public</strong> shows everything, including role logs and team chats.</li><li><strong>Private meetings</strong> (default on): the Guesser selection, the Swapper controls and the Mayor switch are only shown privately; the vote rows stay visible for viewers.</li><li><strong>Role sounds: Muted</strong> (default) silences known TOR ability sounds for the local audio output, so you do not hear them either. Public bomb sounds and alarms stay.</li><li><strong>Leak watch</strong> (default on) samples visible masked text for role words and role colours and reports hits privately. A confirmed exception stores a checksum of the exact text.</li></ul>",
-            de: "<ul><li><strong>Sicht:</strong> Standardmäßig sehen du und deine Zuschauer deinen Originalradius. <strong>Sicht: Crew</strong> gibt beiden den Crew-Radius, einschließlich Lichtausfall und Trickster-Effekten; Rollenlogik und der optionale Aufnahme-Feed behalten den Originalradius.</li><li><strong>Chat:</strong> standardmäßig privat (Knopf, Benachrichtigung, Eingabe und Verlauf), Rollenmeldungen bleiben also verborgen, auch wenn sie im normalen Meeting-Chat landen; Zuschauer sehen dann auch den Meeting-Chat nicht. <strong>Chat: Öffentlich</strong> zeigt alles, auch Rollenlogs und Teamchats.</li><li><strong>Meeting privat</strong> (Standard an): Guesser-Auswahl, Swapper-Bedienung und der Mayor-Schalter erscheinen nur privat; die Abstimmungszeilen bleiben für Zuschauer sichtbar.</li><li><strong>Rollentöne: Stumm</strong> (Standard) schaltet bekannte TOR-Fähigkeitstöne für die lokale Tonausgabe stumm, du hörst sie also auch nicht. Öffentliche Bombentöne und Alarme bleiben.</li><li>Der <strong>Leckwächter</strong> (Standard an) prüft sichtbare maskierte Texte auf Rollenwörter und Rollenfarben und meldet Treffer privat. Eine bestätigte Ausnahme speichert eine Prüfsumme des exakten Texts.</li></ul>"
-          }
-        }
-      ]
-    },
-    {
-      id: "capture",
-      title: { en: "Window and capture protection", de: "Fenster und Aufnahmeschutz" },
-      intro: {
-        en: "The private window only appears once Windows confirms it is excluded from capture. Check your own OBS setup before the first stream.",
-        de: "Das private Fenster erscheint erst, wenn Windows bestätigt, dass es von der Aufnahme ausgenommen ist. Prüf vor dem ersten Stream dein eigenes OBS-Setup."
-      },
-      entries: [
-        {
-          id: "verified-protection",
-          title: { en: "Verified protection", de: "Geprüfter Schutz" },
-          summary: {
-            en: "The window shows only after WDA_EXCLUDEFROMCAPTURE is set and confirmed; on failure it stays off and the menu names the cause.",
-            de: "Das Fenster erscheint erst, wenn WDA_EXCLUDEFROMCAPTURE gesetzt und bestätigt ist; bei einem Fehler bleibt es aus, und das Menü nennt den Grund."
-          },
-          body: {
-            en: "<p>The private window is click-through, follows the game's client area in physical pixels (Per-Monitor DPI Awareness V2) and only appears while the game is in the foreground. Windowed and borderless work; exclusive fullscreen switches to borderless while the private HUD is active and is restored afterwards.</p><p>The window only appears after Windows has set <code>WDA_EXCLUDEFROMCAPTURE</code> and <code>GetWindowDisplayAffinity</code> confirms it. If that fails or protection is lost later, it stays off, and the menu names the cause and a next step. <strong>Capture, Retry private HUD</strong> recreates the window without a restart.</p>",
-            de: "<p>Das private Fenster ist klickdurchlässig, folgt dem Client-Bereich des Spiels in physischen Pixeln (Per-Monitor DPI Awareness V2) und erscheint nur, solange das Spiel im Vordergrund ist. Fenster und randloses Vollbild gehen; exklusives Vollbild wechselt bei aktivem privatem HUD zu randlos und wird danach wiederhergestellt.</p><p>Das Fenster erscheint erst, wenn Windows <code>WDA_EXCLUDEFROMCAPTURE</code> gesetzt hat und <code>GetWindowDisplayAffinity</code> das bestätigt. Scheitert das oder geht der Schutz später verloren, bleibt es aus, und das Menü nennt den Grund und einen nächsten Schritt. <strong>Aufnahme, Erneut versuchen</strong> legt das Fenster ohne Neustart neu an.</p>"
-          }
-        },
-        {
-          id: "self-test",
-          title: { en: "Capture self test", de: "Aufnahme-Selbsttest" },
-          summary: {
-            en: "Three capture paths are checked with synthetic pixels; at least two must pass, and any visible private sample blocks the HUD.",
-            de: "Drei Aufnahmewege werden mit künstlichen Pixeln geprüft; mindestens zwei müssen bestehen, und jede sichtbare private Probe sperrt das HUD."
-          },
-          body: {
-            en: "<p>Under <strong>Capture</strong> in the main menu you start the test by hand, one try per key press. Three capture paths are checked with synthetic pixels only: green means the path captured the open control before and during the private sample, red means the private sample was visible, grey means no clear result. At least two paths must pass, and any red result blocks the private HUD. The result is stored per layout, and no images are saved.</p><p class='note'>Before your first stream, also check your real OBS scene locally: game capture, window capture and display capture separately. The private overlay must be visible on your monitor and absent from every live source. A change of monitor, source or driver can change the result.</p>",
-            de: "<p>Unter <strong>Aufnahme</strong> im Hauptmenü startest du den Test von Hand, ein Versuch pro Tastendruck. Drei Aufnahmewege werden nur mit künstlichen Pixeln geprüft: Grün heißt, der Weg hat die offene Kontrolle vor und während der privaten Probe erfasst, Rot heißt, die private Probe war sichtbar, Grau heißt, kein eindeutiges Ergebnis. Mindestens zwei Wege müssen bestehen, und jedes rote Ergebnis sperrt das private HUD. Das Ergebnis wird je Layout gespeichert, Bilder werden keine gespeichert.</p><p class='note'>Prüf vor dem ersten Stream auch deine echte OBS-Szene lokal: Spielaufnahme, Fensteraufnahme und Bildschirmaufnahme einzeln. Das private Overlay muss auf deinem Monitor sichtbar sein und in jeder Live-Quelle fehlen. Ein Wechsel von Monitor, Quelle oder Treiber kann das Ergebnis ändern.</p>"
-          }
-        },
-        {
-          id: "obs-watch",
-          title: { en: "OBS watcher", de: "OBS-Wächter" },
-          summary: {
-            en: "Every three seconds it looks for OBS, Streamlabs and XSplit and warns privately if protection is expected to fail or the feed is released.",
-            de: "Alle drei Sekunden sucht er nach OBS, Streamlabs und XSplit und warnt privat, wenn der Schutz voraussichtlich versagt oder der Feed freigegeben ist."
-          },
-          body: {
-            en: "<p>The OBS watcher (<code>Capture / ObsWatch</code>, default on) looks for known process names every three seconds, among them OBS, Streamlabs and XSplit. If a protection problem is expected or the recording feed is released, a separate, capture-protected window warns you over the game. Finding a process says nothing about whether you are live or which scene is active. Overlays of other mods drawn with IMGUI are not covered by the private HUD; hide it with F8 to use such menus.</p>",
-            de: "<p>Der OBS-Wächter (<code>Capture / ObsWatch</code>, Standard an) sucht alle drei Sekunden nach bekannten Prozessnamen, darunter OBS, Streamlabs und XSplit. Ist ein Schutzproblem zu erwarten oder der Aufnahme-Feed freigegeben, warnt dich ein eigenes, aufnahmegeschütztes Fenster über dem Spiel. Ein gefundener Prozess sagt nichts darüber, ob du live bist oder welche Szene läuft. Overlays anderer Mods, die mit IMGUI gezeichnet werden, deckt das private HUD nicht ab; für solche Menüs blendest du es mit F8 aus.</p>"
-          }
-        }
-      ]
-    },
-    {
-      id: "recording",
-      title: { en: "Separate local recording", de: "Getrennte lokale Aufnahme" },
-      intro: {
-        en: "For a separate local recording of the real picture. Off by default, and never meant for a live scene.",
-        de: "Für eine getrennte lokale Aufnahme des echten Bilds. Standardmäßig aus und nie für eine Live-Szene gedacht."
-      },
-      entries: [
-        {
-          id: "recording-feed",
-          title: { en: "Recording feed", de: "Aufnahme-Feed" },
-          summary: {
-            en: "An optional window with the real picture. Every game start begins locked; it needs Allow feed and a click on Unlock feed.",
-            de: "Ein optionales Fenster mit dem echten Bild. Jeder Spielstart beginnt gesperrt; es braucht Feed erlauben und einen Klick auf Feed freigeben."
-          },
-          body: {
-            en: "<p><strong>Allow feed</strong> (<code>Overlay / RecordingFeed</code>, default off) permits a manual unlock under <strong>Capture, Unlock feed</strong>. Every new game instance starts locked. Only the unlock opens a capturable window with the real camera picture; it starts minimised, keeps the aspect ratio and runs at 5 to 30 fps (default 15). <strong>Lock feed</strong> or switching the permission off closes it, and every profile switch locks it again.</p><p class='note'>Use it only for a separate local recording. The window must never be part of the live scene and must stay off the streamed screen.</p>",
-            de: "<p><strong>Feed erlauben</strong> (<code>Overlay / RecordingFeed</code>, Standard aus) ermöglicht die manuelle Freigabe unter <strong>Aufnahme, Feed freigeben</strong>. Jede neue Spielinstanz startet gesperrt. Erst die Freigabe öffnet ein aufnehmbares Fenster mit dem echten Kamerabild; es startet minimiert, hält das Seitenverhältnis und läuft mit 5 bis 30 Bildern pro Sekunde (Standard 15). <strong>Feed sperren</strong> oder das Abschalten der Erlaubnis schließt es, und jeder Profilwechsel sperrt es wieder.</p><p class='note'>Nur für eine getrennte lokale Aufnahme verwenden. Das Fenster gehört niemals in die Live-Szene und muss vom gestreamten Bildschirm fernbleiben.</p>"
-          }
-        },
-        {
-          id: "replay-buffer",
-          title: { en: "Replay buffer", de: "Rückblick-Puffer" },
-          summary: {
-            en: "Up to 30 seconds of the real view in memory, saved as an image sequence with a player page after the round.",
-            de: "Bis zu 30 Sekunden echte Sicht im Speicher, nach der Runde als Bildfolge mit Abspielseite gespeichert."
-          },
-          body: {
-            en: "<p><code>Capture / DelayedReplay</code> (default off) keeps up to 30 seconds of the original view without sound in memory during protected rounds: at most 3 frames per second at up to 480 x 270, about 45 MiB. After the result, <strong>Save replay as image sequence</strong> writes the pictures and <code>Wiederholung.html</code> to <code>BepInEx/SmokescreenReplays</code>. A new round or an abort discards the buffer. The files contain your real view, including visible names and private HUD elements.</p>",
-            de: "<p><code>Capture / DelayedReplay</code> (Standard aus) hält in geschützten Runden bis zu 30 Sekunden Originalsicht ohne Ton im Speicher: höchstens 3 Bilder pro Sekunde mit bis zu 480 x 270, etwa 45 MiB. Nach dem Ergebnis schreibt <strong>Rückblick als Bildfolge speichern</strong> die Bilder und <code>Wiederholung.html</code> nach <code>BepInEx/SmokescreenReplays</code>. Eine neue Runde oder ein Abbruch verwirft den Puffer. Die Dateien enthalten deine echte Sicht, samt sichtbarer Namen und privater HUD-Elemente.</p>"
+            en: "<p>If the mod cannot produce a valid public picture for a frame (scene change, settings menu open, pause, an error), the stream window shows a grey still image instead, and the status line in your game window names the reason. The same happens if no fresh picture arrived for one second.</p><p>The picture reaches the window through the graphics card (Direct3D 11). If that path fails, the mod switches to a path through main memory (at most 960 x 540 and 15 pictures per second), and after that to the still image. The log names the reason in every case.</p><p class='note'>Without desktop composition (Windows 7 with a basic theme) a window capture of the covered stream window can show the game above it. The mod then shows a red bar in the game window.</p>",
+            de: "<p>Kann die Mod für ein Bild keine gültige öffentliche Fassung liefern (Szenenwechsel, offenes Einstellungsmenü, Pause, ein Fehler), zeigt das Stream-Fenster stattdessen ein graues Standbild, und die Statuszeile in deinem Spielfenster nennt den Grund. Dasselbe passiert, wenn eine Sekunde lang kein frisches Bild kam.</p><p>Das Bild gelangt über die Grafikkarte ins Fenster (Direct3D 11). Fällt dieser Weg aus, wechselt die Mod auf einen Weg über den Hauptspeicher (höchstens 960 x 540 und 15 Bilder pro Sekunde), danach auf das Standbild. Das Log nennt in jedem Fall den Grund.</p><p class='note'>Ohne Desktop-Komposition (Windows 7 mit Basis-Design) kann eine Fensteraufnahme des verdeckten Stream-Fensters das Spiel darüber zeigen. Die Mod zeigt dann einen roten Balken im Spielfenster.</p>"
           }
         }
       ]
     },
     {
       id: "viewers",
-      title: { en: "Viewers", de: "Zuschauer" },
+      title: { en: "What viewers see", de: "Was die Zuschauer sehen" },
       intro: {
-        en: "Optional extras for the audience: a results page for OBS and a short explanation in the game window.",
-        de: "Optionale Extras fürs Publikum: eine Ergebnisseite für OBS und eine kurze Erklärung im Spielfenster."
+        en: "In the stream you are always a plain Crewmate. Your game window shows everything as usual.",
+        de: "Im Stream bist du immer ein gewöhnlicher Crewmate. Dein Spielfenster zeigt alles wie gewohnt."
       },
       entries: [
         {
-          id: "browser-page",
-          title: { en: "OBS browser page", de: "OBS-Browserseite" },
+          id: "crewmate",
+          title: { en: "A fixed Crewmate", de: "Ein fester Crewmate" },
           summary: {
-            en: "A local page that stays empty during the round and shows names and real roles after the end screen.",
-            de: "Eine lokale Seite, die während der Runde leer bleibt und nach dem Endbildschirm Namen und echte Rollen zeigt."
+            en: "Names, role text, intro and task list always look like a Crewmate's. No random fake roles.",
+            de: "Namen, Rollentext, Intro und Aufgabenliste sehen immer aus wie bei einem Crewmate. Keine zufälligen Scheinrollen."
           },
           body: {
-            en: "<p>Under <strong>Viewers</strong> you can switch on a local <strong>OBS browser page</strong> (<code>Viewers / BrowserSource</code>, default off). Add the address shown in the menu, by default <code>http://127.0.0.1:18765/</code> (it also answers on <code>localhost</code>), as a browser source in OBS. During the round it stays empty; after the end screen it shows the player names and real TOR roles of the finished round until the next round starts. The page follows the game language (English or German), listens only on the local machine and uses no external resources. If the port is taken, pick another in the menu.</p>",
-            de: "<p>Unter <strong>Zuschauer</strong> lässt sich eine lokale <strong>OBS-Browserseite</strong> einschalten (<code>Viewers / BrowserSource</code>, Standard aus). Die im Menü gezeigte Adresse, standardmäßig <code>http://127.0.0.1:18765/</code> (sie antwortet auch auf <code>localhost</code>), kommt als Browserquelle in OBS. Während der Runde bleibt sie leer; nach dem Endbildschirm zeigt sie die Spielernamen und echten TOR-Rollen der beendeten Runde, bis die nächste beginnt. Die Seite folgt der Spielsprache (Englisch oder Deutsch), lauscht nur auf dem eigenen Rechner und nutzt keine externen Quellen. Ist der Port belegt, wählst du im Menü einen anderen.</p>"
+            en: "<ul><li><strong>Names</strong> are white, without the Lovers heart, without (G), (M), (J), § and $. The (L) or (D) tag in meetings stays, everybody sees it.</li><li><strong>Role:</strong> \"Crewmate\" in crew colour above your head, in meetings and in the intro.</li><li><strong>Task list</strong> starts with \"Crewmate: Find the Impostors\". Lines for role, modifier and Lovers are gone, and the box has the size of the public list, so its height gives nothing away.</li></ul>",
+            de: "<ul><li><strong>Namen</strong> sind weiß, ohne Herz der Lovers, ohne (G), (M), (J), § und $. Der Zusatz (L) oder (D) im Meeting bleibt, den sieht jeder.</li><li><strong>Rolle:</strong> \"Crewmate\" in Crew-Farbe über deinem Kopf, im Meeting und im Intro.</li><li><strong>Aufgabenliste</strong> beginnt mit \"Crewmate: Find the Impostors\". Zeilen für Rolle, Modifier und Lovers fehlen, und der Kasten hat die Größe der öffentlichen Liste, seine Höhe verrät also nichts.</li></ul>"
           }
         },
         {
-          id: "viewer-hint",
-          title: { en: "Viewer hint", de: "Zuschauerhinweis" },
+          id: "buttons",
+          title: { en: "Buttons, map and meeting", de: "Knöpfe, Karte und Meeting" },
           summary: {
-            en: "A short text in the game window that explains the fixed Crewmate and the missing ability buttons, the same for every role.",
-            de: "Ein kurzer Text im Spielfenster, der den festen Crewmate und die fehlenden Fähigkeitsknöpfe erklärt, gleich für jede Rolle."
+            en: "Only the buttons every player has. A crew map without sabotage, no Guesser or Swapper controls.",
+            de: "Nur die Knöpfe, die jeder Spieler hat. Eine Crew-Karte ohne Sabotage, keine Guesser- oder Swapper-Bedienung."
           },
           body: {
-            en: "<p><code>Viewers / Explanation</code> (default off) shows a role-free explanation at the top or bottom of the game window (<code>ExplanationPosition</code>). The text is the same for every role, so it gives nothing away. It disappears in minigames and at the end of the round.</p>",
-            de: "<p><code>Viewers / Explanation</code> (Standard aus) zeigt eine rollenfreie Erklärung oben oder unten im Spielfenster (<code>ExplanationPosition</code>). Der Text ist für jede Rolle gleich, verrät also nichts. In Minispielen und am Rundenende verschwindet er.</p>"
+            en: "<ul><li><strong>Buttons:</strong> Use, Report, Pet and, while garlic is active, the Garlic button with its cooldown, because every living player has it then. Kill, Vent, Sabotage and all role buttons are gone including cooldowns and charges.</li><li><strong>Map:</strong> blue like for the crew, without sabotage buttons. An admin map that a role opens away from the console is missing completely, and so is the admin map while the Hacker's hack colours the icons.</li><li><strong>Meeting:</strong> no Guesser targets, no Swapper boxes, anonymous votes grey.</li></ul>",
+            de: "<ul><li><strong>Knöpfe:</strong> Use, Report, Pet und bei aktivem Knoblauch der Garlic-Knopf mit Abklingzeit, weil ihn dann jeder lebende Spieler hat. Kill, Vent, Sabotage und alle Rollenknöpfe fehlen samt Abklingzeiten und Ladungen.</li><li><strong>Karte:</strong> blau wie bei der Crew, ohne Sabotage-Knöpfe. Eine Admin-Karte, die eine Rolle von unterwegs öffnet, fehlt ganz, ebenso die Admin-Karte, während der Hack des Hackers die Symbole einfärbt.</li><li><strong>Meeting:</strong> keine Guesser-Ziele, keine Swapper-Kästchen, anonyme Stimmen grau.</li></ul>"
+          }
+        },
+        {
+          id: "chat-world",
+          title: { en: "Chat, world and vision", de: "Chat, Welt und Sicht" },
+          summary: {
+            en: "Only messages everybody gets, no role markers in the world, and at most the crew's vision radius.",
+            de: "Nur Nachrichten, die alle bekommen, keine Rollenmarkierungen in der Welt und höchstens der Sichtradius der Crew."
+          },
+          body: {
+            en: "<ul><li><strong>Chat:</strong> only messages that every player receives. Role messages and team chats are missing. Outside of meetings the chat button is hidden while you are alive.</li><li><strong>World:</strong> arrows, markers, outlines and objects of single roles are gone. An invisible player that only your team sees as a shadow is missing completely.</li><li><strong>Vision:</strong> the smaller one of your real radius and the crew radius.</li><li>Displays from <a href='unknowns.html'>Unknown's Collection</a> are covered.</li></ul>",
+            de: "<ul><li><strong>Chat:</strong> nur Nachrichten, die alle Spieler bekommen. Rollenmeldungen und Teamchats fehlen. Außerhalb des Meetings fehlt der Chat-Knopf, solange du lebst.</li><li><strong>Welt:</strong> Pfeile, Markierungen, Umrisse und Objekte einzelner Rollen fehlen. Ein unsichtbarer Spieler, den nur dein Team als Schatten sieht, fehlt ganz.</li><li><strong>Sicht:</strong> der kleinere von deinem echten Radius und dem Crew-Radius.</li><li>Anzeigen von <a href='unknowns.html'>Unknown's Collection</a> sind abgedeckt.</li></ul>"
+          }
+        },
+        {
+          id: "menus-sounds",
+          title: { en: "Menus, end screen and sounds", de: "Menüs, Endbildschirm und Töne" },
+          summary: {
+            en: "Main menu, lobby and end screen go into the stream unchanged, except the patch notes of TOR - Host Tools. Private role sounds are muted.",
+            de: "Hauptmenü, Lobby und Endbildschirm gehen unverändert in den Stream, außer den Patchnotes von TOR - Host Tools. Private Rollentöne sind stumm."
+          },
+          body: {
+            en: "<ul><li><strong>Main menu, lobby and end screen</strong> go into the stream unchanged. Exception: the patch notes of <a href='hosttools.html'>TOR - Host Tools</a> (update announcement, \"New in\" card and update notes in the Mod Manager) would tell viewers which host tools you use. While one of them is open, the stream shows the plain main menu.</li><li><strong>Sounds:</strong> the stream window only carries the picture, OBS takes the sound from the game. So while the stream window runs, the game does not play private ability sounds of The Other Roles (hack, bite, shield, track and more), for you either. It can be switched off in the menu. Sounds of other mods and the team's intro sound are not covered.</li></ul>",
+            de: "<ul><li><strong>Hauptmenü, Lobby und Endbildschirm</strong> gehen unverändert in den Stream. Ausnahme: Die Patchnotes von <a href='hosttools.html'>TOR - Host Tools</a> (Update-Ankündigung, \"New in\"-Tafel und Update-Notizen im Mod Manager) würden Zuschauern verraten, welche Host-Werkzeuge du nutzt. Solange eine davon offen ist, zeigt der Stream das schlichte Hauptmenü.</li><li><strong>Töne:</strong> Das Stream-Fenster trägt nur das Bild, den Ton nimmt OBS vom Spiel. Solange das Stream-Fenster läuft, spielt das Spiel deshalb private Fähigkeitstöne von The Other Roles (Hack, Biss, Schild, Spur und weitere) nicht ab, auch nicht für dich. Abschaltbar im Menü. Töne anderer Mods und der Intro-Ton des Teams sind nicht abgedeckt.</li></ul>"
           }
         }
       ]
     },
     {
       id: "settings",
-      title: { en: "Settings and profiles", de: "Einstellungen und Profile" },
+      title: { en: "Menu, settings and limits", de: "Menü, Einstellungen und Grenzen" },
       intro: {
-        en: "Everything can be changed in the game: the Smokescreen... button in the Among Us options or F3.",
-        de: "Alles lässt sich im Spiel ändern: der Knopf Smokescreen... in den Optionen von Among Us oder F3."
+        en: "Button Smokescreen... in the Among Us options or F3. Menu and status line only appear in the game window, never in the stream.",
+        de: "Knopf Smokescreen... in den Optionen von Among Us oder F3. Menü und Statuszeile erscheinen nur im Spielfenster, nie im Stream."
       },
       entries: [
         {
           id: "menu",
-          title: { en: "The menu and output profiles", de: "Das Menü und die Ausgabeprofile" },
+          title: { en: "Menu and keys", de: "Menü und Tasten" },
           summary: {
-            en: "Open it from the options (main menu, lobby, Esc menu) or with F3; F5 switches the output profile and locks a released feed.",
-            de: "Öffnen über die Optionen (Hauptmenü, Lobby, Esc-Menü) oder mit F3; F5 wechselt das Ausgabeprofil und sperrt einen freigegebenen Feed."
+            en: "Activation, pause (F7), status line, role sounds and Show stream window, plus the current output path and the measured cost.",
+            de: "Activation, Pause (F7), Statuszeile, Rollentöne und Show stream window, dazu der aktuelle Ausgabeweg und die gemessenen Kosten."
           },
           body: {
-            en: "<p>The menu uses the look of the game's options, is operated with the mouse and closes with Esc. Changes apply at once and are saved. To bind a key, click its button and press the key (Esc cancels). The menu is normal game UI and visible on stream, but it only shows settings and neutral states (\"Protection: active\", \"Private HUD: capture-protected\"), never your role or team.</p>" + tbl(["Profile", "Optional outputs allowed"], [
-              ["Custom", "Feed, replay and viewer outputs as configured. Default."],
-              ["Live", "Replay and the configured viewer outputs; feed locked."],
-              ["Recording only", "Manually released feed and the configured replay; viewer outputs off."],
-              ["Private play", "Only the private, capture-protected HUD; feed, replay and viewer outputs off."]
-            ]) + "<p>Role mask, public mask, the Streamer Mode binding and the manual mask switches apply in every profile.</p>",
-            de: "<p>Das Menü übernimmt den Look der Spieloptionen, wird mit der Maus bedient und mit Esc geschlossen. Änderungen wirken sofort und werden gespeichert. Eine Taste belegst du, indem du auf ihren Knopf klickst und die Taste drückst (Esc bricht ab). Das Menü ist normales Spiel-UI und im Stream sichtbar, zeigt aber nur Einstellungen und neutrale Zustände (\"Schutz: aktiv\", \"Privates HUD: aufnahmegeschützt\"), nie Rolle oder Team.</p>" + tbl(["Profil", "Erlaubte optionale Ausgaben"], [
-              ["Eigene Einstellungen (Custom)", "Feed, Rückblick und Zuschauerausgaben wie eingestellt. Standard."],
-              ["Live", "Rückblick und die eingestellten Zuschauerausgaben; Feed gesperrt."],
-              ["Nur Aufnahme (Recording)", "Manuell freigegebener Feed und der eingestellte Rückblick; Zuschauerausgaben aus."],
-              ["Privat spielen (Private)", "Nur das private, aufnahmegeschützte HUD; Feed, Rückblick und Zuschauerausgaben aus."]
-            ]) + "<p>Rollenmaske, öffentliche Maske, die Bindung an den Streamer-Modus und die manuellen Maskenschalter gelten in jedem Profil.</p>"
+            en: tbl(["Entry", "Config", "Default", "What it does"], [
+              ["Activation", "General / Activation", "StreamerMode", "StreamerMode: active while the game's Streamer Mode is on. Always: always. Off: no window, no cost."],
+              ["Pause stream", "General / PauseKey", "F7", "Still image in the stream until the next press. Only for the session."],
+              ["Status line", "General / StatusOverlay", "true", "Small line at the bottom left of the game window: live, paused, fallback or still image with the reason."],
+              ["Mute private role sounds", "Audio / NeutralRoleSounds", "true", "Private role sounds are not played while the stream window runs."],
+              ["Show stream window", "", "", "Brings the stream window in front of the game for five seconds."],
+              ["Open menu", "General / MenuKey", "F3", "Esc closes it."]
+            ]) + "<p>File: <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>. <code>Enabled</code> and <code>OnlyInStreamerMode</code> from 1.0.0 are converted into <code>Activation</code> once, <code>NeutralRoleSounds</code> keeps its value. All other old entries have no effect anymore.</p>",
+            de: tbl(["Eintrag", "Config", "Standard", "Wirkung"], [
+              ["Activation", "General / Activation", "StreamerMode", "StreamerMode: aktiv, solange der Streamer-Modus des Spiels an ist. Always: immer. Off: kein Fenster, keine Kosten."],
+              ["Pause stream", "General / PauseKey", "F7", "Standbild im Stream bis zum nächsten Druck. Gilt nur für die Sitzung."],
+              ["Status line", "General / StatusOverlay", "true", "Kleine Zeile links unten im Spielfenster: live, paused, fallback oder still image mit Grund."],
+              ["Mute private role sounds", "Audio / NeutralRoleSounds", "true", "Private Rollentöne werden nicht abgespielt, solange das Stream-Fenster läuft."],
+              ["Show stream window", "", "", "Holt das Stream-Fenster fünf Sekunden vor das Spiel."],
+              ["Menü öffnen", "General / MenuKey", "F3", "Esc schließt."]
+            ]) + "<p>Datei: <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>. <code>Enabled</code> und <code>OnlyInStreamerMode</code> aus 1.0.0 werden einmal in <code>Activation</code> übernommen, <code>NeutralRoleSounds</code> behält seinen Wert. Alle anderen alten Einträge haben keine Wirkung mehr.</p>"
           }
         },
         {
-          id: "config",
-          title: { en: "Config file", de: "Config-Datei" },
+          id: "cost",
+          title: { en: "Cost", de: "Kosten" },
           summary: {
-            en: "All settings in BepInEx/config/com.daunknown.smokescreen.cfg, with their defaults.",
-            de: "Alle Einstellungen in BepInEx/config/com.daunknown.smokescreen.cfg, mit ihren Standardwerten."
+            en: "About 2 ms per frame at 1920 x 1080 windowed and about 1 ms at 2560 x 1440 borderless.",
+            de: "Etwa 2 ms pro Bild bei 1920 x 1080 im Fenster und etwa 1 ms bei 2560 x 1440 randlos."
           },
           body: {
-            en: tbl(["Setting", "Default", "What it does"], [
-              ["General / Enabled", "true", "Turns protection on."],
-              ["General / OnlyInStreamerMode", "true", "Protect only while the Among Us Streamer Mode is on."],
-              ["General / MenuKey", "F3", "Opens and closes the menu."],
-              ["Profiles / Active", "Custom", "Active output profile."],
-              ["Profiles / SwitchKey", "F5", "Switches to the next output profile."],
-              ["Mask / HideRoleButtons", "true", "Hides role buttons from the camera."],
-              ["Mask / HideRoleFlashes", "true", "Shows role flashes only privately."],
-              ["Overlay / PrivateOverlay", "true", "Shows the private real HUD."],
-              ["Overlay / ToggleKey", "F8", "Shows or hides the private HUD."],
-              ["Overlay / HoldKey", "false", "Shows the HUD only while the key is held."],
-              ["Overlay / FramesPerSecond", "15", "Target rate of the released recording feed."],
-              ["Overlay / RecordingFeed", "false", "Permission for the manual unlock of the capturable feed window."],
-              ["Capture / ObsWatch", "true", "Private warning on capture programs and protection problems."],
-              ["Capture / DelayedReplay", "false", "Buffers the real view for a later image export."],
-              ["Viewers / BrowserSource", "false", "Local OBS browser page with the roles after the round."],
-              ["Viewers / Port", "18765", "Port on 127.0.0.1."],
-              ["Viewers / Explanation", "false", "Role-free viewer hint in the game window."],
-              ["Viewers / ExplanationPosition", "Top", "Hint at the top or the bottom."]
-            ]),
-            de: tbl(["Einstellung", "Standard", "Funktion"], [
-              ["General / Enabled", "true", "Schaltet den Schutz ein."],
-              ["General / OnlyInStreamerMode", "true", "Nur schützen, solange der Streamer-Modus von Among Us an ist."],
-              ["General / MenuKey", "F3", "Öffnet und schließt das Menü."],
-              ["Profiles / Active", "Custom", "Aktives Ausgabeprofil."],
-              ["Profiles / SwitchKey", "F5", "Wechselt zum nächsten Ausgabeprofil."],
-              ["Mask / HideRoleButtons", "true", "Verbirgt Rollenknöpfe vor der Kamera."],
-              ["Mask / HideRoleFlashes", "true", "Zeigt Rollenblitze nur privat."],
-              ["Overlay / PrivateOverlay", "true", "Zeigt das private echte HUD."],
-              ["Overlay / ToggleKey", "F8", "Blendet das private HUD ein und aus."],
-              ["Overlay / HoldKey", "false", "Zeigt das HUD nur bei gedrückter Taste."],
-              ["Overlay / FramesPerSecond", "15", "Zielrate des freigegebenen Aufnahme-Feeds."],
-              ["Overlay / RecordingFeed", "false", "Erlaubnis zur manuellen Freigabe des aufnehmbaren Feed-Fensters."],
-              ["Capture / ObsWatch", "true", "Privater Hinweis bei Aufnahmeprogrammen und Schutzproblemen."],
-              ["Capture / DelayedReplay", "false", "Puffert die echte Sicht für einen späteren Bildexport."],
-              ["Viewers / BrowserSource", "false", "Lokale OBS-Browserseite mit den Rollen nach der Runde."],
-              ["Viewers / Port", "18765", "Port auf 127.0.0.1."],
-              ["Viewers / Explanation", "false", "Rollenfreier Zuschauerhinweis im Spielfenster."],
-              ["Viewers / ExplanationPosition", "Top", "Hinweis oben oder unten."]
-            ])
+            en: "<p>The public version is drawn in addition to every frame. Measured on Skeld: about 2 ms per frame at 1920 x 1080 windowed and about 1 ms at 2560 x 1440 borderless. The menu shows the current value. With <code>Activation</code> set to <code>Off</code>, or outside Streamer Mode with the default, the mod costs nothing.</p><p class='note'>Since 1.0.1 every game frame goes into the stream window. On monitors with a high refresh rate each hand-over can wait for the Windows compositor more often, which may cost the game a little frame rate.</p>",
+            de: "<p>Die öffentliche Fassung wird zu jedem Bild zusätzlich gezeichnet. Gemessen auf der Skeld: etwa 2 ms pro Bild bei 1920 x 1080 im Fenster und etwa 1 ms bei 2560 x 1440 randlos. Das Menü zeigt den aktuellen Wert. Mit <code>Activation</code> auf <code>Off</code>, oder mit dem Standard außerhalb des Streamer-Modus, kostet die Mod nichts.</p><p class='note'>Seit 1.0.1 geht jedes Spielbild ins Stream-Fenster. Auf Monitoren mit hoher Bildwiederholrate kann jede Übergabe öfter auf den Windows-Compositor warten, was das Spiel etwas Bildrate kosten kann.</p>"
+          }
+        },
+        {
+          id: "api",
+          title: { en: "Interface for other mods", de: "Schnittstelle für andere Mods" },
+          summary: {
+            en: "PublicFrame.RegisterPrivate and RegisterPrivateTree hide a mod's own private visuals from the stream.",
+            de: "PublicFrame.RegisterPrivate und RegisterPrivateTree verbergen die eigenen privaten Anzeigen einer Mod vor dem Stream."
+          },
+          body: {
+            en: "<p>A mod registers what only the local player may see through the public type <code>UnknownsSmokescreen.Masking.PublicFrame</code>. Registered renderers are missing from the public version and stay unchanged in the game window.</p>" + tbl(["Static method", "Effect"], [
+              ["RegisterPrivate(Renderer renderer)", "The renderer is missing publicly."],
+              ["RegisterPrivateTree(GameObject root)", "Every renderer under root is missing publicly, also ones added later."],
+              ["UnregisterPrivate(renderer), UnregisterPrivateTree(root)", "Removes the registration."]
+            ]) + "<p>Call it on the Unity main thread, without a hard dependency, for example via <code>AccessTools.TypeByName(\"UnknownsSmokescreen.Masking.PublicFrame\")</code>; without Smokescreen nothing happens. Destroyed objects drop out of the list by themselves. IMGUI is never drawn into the public version. The old interface <code>UnknownsSmokescreen.PrivateVisuals</code> from 1.0.0 is gone.</p>",
+            de: "<p>Was nur der lokale Spieler sehen darf, meldet eine Mod über den öffentlichen Typ <code>UnknownsSmokescreen.Masking.PublicFrame</code> an. Angemeldete Renderer fehlen in der öffentlichen Fassung und bleiben im Spielfenster unverändert.</p>" + tbl(["Statische Methode", "Wirkung"], [
+              ["RegisterPrivate(Renderer renderer)", "Der Renderer fehlt öffentlich."],
+              ["RegisterPrivateTree(GameObject root)", "Jeder Renderer unter root fehlt öffentlich, auch später hinzugefügte."],
+              ["UnregisterPrivate(renderer), UnregisterPrivateTree(root)", "Hebt die Anmeldung auf."]
+            ]) + "<p>Aufruf auf dem Unity-Hauptthread, ohne harte Abhängigkeit, etwa über <code>AccessTools.TypeByName(\"UnknownsSmokescreen.Masking.PublicFrame\")</code>; ohne Smokescreen passiert nichts. Zerstörte Objekte fallen von selbst aus der Liste. IMGUI landet nie in der öffentlichen Fassung. Die alte Schnittstelle <code>UnknownsSmokescreen.PrivateVisuals</code> aus 1.0.0 gibt es nicht mehr.</p>"
           }
         },
         {
           id: "limits",
           title: { en: "Limits", de: "Grenzen" },
           summary: {
-            en: "Visible actions stay visible, IMGUI menus of other mods are missing from the private picture, and new role objects of other mods are not covered automatically.",
-            de: "Sichtbare Handlungen bleiben sichtbar, IMGUI-Menüs anderer Mods fehlen im privaten Bild, und neue Rollenobjekte anderer Mods sind nicht automatisch abgedeckt."
+            en: "Visible actions stay visible, sound has no public version, and displays of other mods are only covered if they register.",
+            de: "Sichtbare Handlungen bleiben sichtbar, der Ton hat keine öffentliche Fassung, und Anzeigen anderer Mods sind nur abgedeckt, wenn sie sich anmelden."
           },
           body: {
-            en: "<ul><li>Visible actions such as killing, transforming, movement and publicly visible effects can still give your role away. The fixed public role does not change your real role.</li><li>IMGUI menus of other mods are drawn outside the camera stack and are missing from the private picture; hide the private window with F8 to use them.</li><li>Camera components and command buffers of other mods can be missing from the private picture, and new role objects of other mod versions are not covered automatically. Mods can register their own objects through the public <code>UnknownsSmokescreen.PrivateVisuals</code> API (version 1): <code>RegisterRenderer</code>, <code>RegisterTree</code>, <code>RegisterText</code> and <code>Unregister</code>.</li><li>The first opening of the capture watcher can take about 57 ms.</li></ul>",
-            de: "<ul><li>Sichtbare Handlungen wie Töten, Verwandeln, Bewegung und öffentlich sichtbare Effekte können deine Rolle weiter verraten. Die feste öffentliche Rolle ändert deine echte Rolle nicht.</li><li>IMGUI-Menüs anderer Mods werden außerhalb des Kamerastapels gezeichnet und fehlen im privaten Bild; für sie blendest du das private Fenster mit F8 aus.</li><li>Kamerakomponenten und CommandBuffer anderer Mods können im privaten Bild fehlen, und neue Rollenobjekte anderer Mod-Versionen sind nicht automatisch abgedeckt. Mods können eigene Objekte über die öffentliche Schnittstelle <code>UnknownsSmokescreen.PrivateVisuals</code> (Version 1) anmelden: <code>RegisterRenderer</code>, <code>RegisterTree</code>, <code>RegisterText</code> und <code>Unregister</code>.</li><li>Das erste Öffnen des Aufnahme-Wächters kann etwa 57 ms dauern.</li></ul>"
+            en: "<ul><li>Visible actions such as killing, venting, transforming and publicly visible effects can still give your role away. The public Crewmate does not change your real role.</li><li>Sound has no public version of its own. Only the private ability sounds of The Other Roles are muted.</li><li>The mask only knows displays of other mods if they register (see above). Unknown's Collection is covered.</li><li>The window capture is verified with a rebuild of the capture paths OBS uses, not with every OBS version. Make a short local recording before your first stream.</li></ul>",
+            de: "<ul><li>Sichtbare Handlungen wie Töten, Venten, Verwandeln und öffentlich sichtbare Effekte können deine Rolle weiter verraten. Der öffentliche Crewmate ändert deine echte Rolle nicht.</li><li>Der Ton hat keine eigene öffentliche Fassung. Stummgeschaltet werden nur die privaten Fähigkeitstöne von The Other Roles.</li><li>Anzeigen anderer Mods kennt die Maske nur, wenn sie sich anmelden (siehe oben). Unknown's Collection ist abgedeckt.</li><li>Geprüft ist die Fensteraufnahme mit einem Nachbau der Aufnahmewege von OBS, nicht mit jeder OBS-Version. Mach vor dem ersten Stream eine kurze lokale Aufnahme.</li></ul>"
           }
         }
       ]
