@@ -665,7 +665,7 @@
       { mod: "atlas", de: "Fünf neue Karten, zuletzt Amberhive: ein lebender Bienenstock mit Drehbrücke und Honigfluten", en: "Five new maps, the newest Amberhive: a living beehive with a rotating bridge and honey floods" },
       { mod: "halloween", de: "Kostüme mit eigenen Kill-Szenen, Trick or Treat und zwei Spukkarten", en: "Costumes with their own kill scenes, Trick or Treat and two haunted maps" },
       { mod: "coldcase", de: "Vier Winterkarten, Beschwörungskreis und Plätzchen mit 51 Effekten", en: "Four winter maps, a summoning circle and cookies with 51 effects" },
-      { mod: "smokescreen", de: "Stream-Schutz: Die Kamera sieht immer einen Crewmate, du dein echtes HUD", en: "Stream protection: the camera always sees a Crewmate, you see your real HUD" },
+      { mod: "smokescreen", de: "Stream-Schutz: Ein eigenes Stream-Fenster zeigt immer einen Crewmate, dein Spiel bleibt unverändert", en: "Stream protection: its own stream window always shows a Crewmate, your game stays unchanged" },
     ];
     const hl = highlights
       .map(
