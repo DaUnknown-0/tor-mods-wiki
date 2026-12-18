@@ -7,7 +7,8 @@
  * in the dark, glows around lit windows and lamps) and moves the camera along
  * the points the scene brings ("cam_0" ... with "cam_i_look") as you scroll.
  * Names the scenes use:  objects "spin_<axis>_<rpm>_*" turn, "bob_*" float,
- * "ghost" floats and fades, "*noshadow*" casts no shadow; materials "glow_*", "win_*", "pumpkin_glow",
+ * "ghost" floats and fades, "pulse_<seconds>_<phase%>_*" grows and fades out again and again (radio rings),
+ * "*noshadow*" casts no shadow; materials "glow_*", "win_*", "pumpkin_glow",
  * "lantern_glow" flicker and get a halo, "screen_*" glow steadily.
  * Per page: haloScale shrinks the halos, lampLight scales the warm lamp lights.
  * bg3d.js keeps drawing the chapter emblem on its own transparent canvas above.
@@ -57,13 +58,22 @@ export const CONFIG = {
   atlas: { file: "scenes/atlas.glb", sky: ["#120e2c", "#c46a52", "#4a2c4c"], fog: ["#4a3050", 0.009], exposure: 1.05, stars: 300,
     hemi: [0xb0a0ff, 0x2a1a20, 0.6], dir: { color: 0xffc89a, i: 2.0, pos: [-60, 25, -50], target: [0, 0, 0] },
     motes: { n: 60, col: 0xffd0a0, area: [60, 20, 60, 0] } },
+  hosttools: { file: "scenes/hosttools.glb", sky: ["#02030a", "#060c1c", "#0c1630"], fog: ["#080e1c", 0.012], exposure: 1.3, stars: 0,
+    hemi: [0x9ab0d8, 0x10141c, 0.9], dir: { color: 0xd8e4ff, i: 1.0, pos: [-6, 14, 10], target: [0, 0, 0] },
+    spot: { pos: [0, 4.4, 1.8], target: [0, 1.2, 1.8], color: 0xffe2b8, i: 60, angle: 0.55 },
+    motes: { n: 50, col: 0x9ad8ff, area: [14, 4, 12, 6] }, haloScale: 0.3, lampLight: 0.7 },
   coldcase: { file: "scenes/coldcase.glb", sky: ["#02040c", "#0b1838", "#2a4470"], fog: ["#16264a", 0.009], exposure: 1.1, stars: 1200,
     hemi: [0x8aa4e0, 0x141a2c, 0.7], dir: { color: 0xc4d6ff, i: 1.5, pos: [-50, 50, 20], target: [0, 0, -15] },
     moon: { pos: [70, 64, -175], size: 40, halo: 180, disc: ["#f8f8f2", "#e2e6ee", "#bcc4d4"], haloCol: "190,215,255" },
     snow: { n: 1100, col: 0xffffff, area: [80, 24, 90, 26], fall: 1.1 }, mist: { n: 16, col: "190,210,240", area: [60, 50, 10] },
     haloScale: 0.4, lampLight: 0.9 },
+  smokescreen: { file: "scenes/smokescreen.glb", sky: ["#05040c", "#120c26", "#1e1840"], fog: ["#140e26", 0.016], exposure: 1.2, stars: 0,
+    hemi: [0x8a70e0, 0x0c0a16, 0.8], dir: { color: 0xc8c0ff, i: 0.6, pos: [-4, 10, 8], target: [2, 0, -3] },
+    spot: { pos: [0.15, 1.75, -3.2], target: [2.85, 1.0, -2.55], color: 0xf0eaff, i: 25, angle: 0.5 },
+    mist: { n: 9, col: "170,150,210", area: [10, 9, 3], y: 1.4, scale: 0.3 }, motes: { n: 90, col: 0xc8b8ff, area: [10, 2.6, 10, 4] },
+    haloScale: 0.3 },
 };
-const CFG = CONFIG[PAGE === "hosttools" ? "useful" : PAGE === "smokescreen" ? "unknowns" : PAGE];
+const CFG = CONFIG[PAGE];
 
 function radialTexture(stops, size = 128) {
   const c = doc.createElement("canvas");
@@ -184,10 +194,11 @@ function boot() {
     for (let i = 0; i < (mob ? mi.n / 2 : mi.n); i++) {
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: rnd(0.2, 0.4), fog: true }));
       const x = rnd(-0.5, 0.5) * mi.area[0], z = -Math.random() * mi.area[1] + mi.area[2];
-      m.position.set(x, 0.8, z); m.scale.set(rnd(18, 34), rnd(4, 7), 1);
+      const k = mi.scale || 1;           // optional height and size for smaller spaces (rooms)
+      m.position.set(x, mi.y || 0.8, z); m.scale.set(rnd(18, 34) * k, rnd(4, 7) * k, 1);
       scene.add(m); list.push({ m, x, v: rnd(0.4, 1.2), ph: Math.random() * TAU });
     }
-    updates.push((t) => { for (const e of list) e.m.position.x = e.x + Math.sin(t * 0.05 * e.v + e.ph) * 6; });
+    updates.push((t) => { for (const e of list) e.m.position.x = e.x + Math.sin(t * 0.05 * e.v + e.ph) * 6 * (mi.scale || 1); });
     updates.ground = list;
   }
   function drift(key, color, size, additive, rise) {
@@ -270,7 +281,7 @@ function boot() {
 
   /* ------------------------------------------------------------ the model */
   const FLICK = /^(glow_|win_|pumpkin_glow|lantern_glow)/, flick = [];
-  const spins = [], bobs = [];
+  const spins = [], bobs = [], pulses = [];
   let ghost = null, ghostMats = [], ghostY = 0, sparkAt = null;
   const camKeys = [];
   let ready = false;
@@ -287,7 +298,7 @@ function boot() {
     return [...map.values()].map((e) => e.multiplyScalar(1 / e.n));
   }
   const glowColor = (name) => /win_c|green|screen/.test(name) ? "150,240,180" : /thruster|window|blue|ice/.test(name) ? "140,210,255"
-    : /beacon|red/.test(name) ? "255,80,70" : /violet|purple/.test(name) ? "190,140,255" : "255,175,90";
+    : /beacon|red/.test(name) ? "255,80,70" : /violet|purple/.test(name) ? "190,140,255" : /white/.test(name) ? "235,230,255" : "255,175,90";
 
   new GLTFLoader().load("assets/" + CFG.file, (gltf) => {
     const m = gltf.scene;
@@ -296,6 +307,12 @@ function boot() {
       const sm = /^spin_([xyz])_(-?[\d.]+)_/.exec(nm);
       if (sm) spins.push({ o, axis: sm[1], rpm: parseFloat(sm[2]) });
       if (/^bob_/.test(nm)) bobs.push({ o, y: o.position.y, ph: Math.random() * TAU });
+      const pm = /^pulse_(\d+)_(\d+)_/.exec(nm);
+      if (pm) {                         // each ring gets its own material so it can fade on its own
+        const mats = [];
+        o.traverse((c) => { if (c.isMesh) { c.material = c.material.clone(); c.material.transparent = true; c.material.depthWrite = false; mats.push(c.material); } });
+        pulses.push({ o, per: parseFloat(pm[1]) || 3, ph: parseFloat(pm[2]) / 100, mats });
+      }
       if (nm === "ghost") ghost = o;
       if (nm === "sparks") sparkAt = o;
       if (!o.isMesh) return;
@@ -428,6 +445,11 @@ function boot() {
     for (const w of warm) w.l.intensity = w.base * fl(w.ph, 3);
     for (const s of spins) s.o.rotation[axisMap[s.axis]] += (anim ? dt : 0) * s.rpm / 60 * TAU * (s.axis === "y" ? -1 : 1);
     for (const b of bobs) b.o.position.y = b.y + Math.sin(t * 0.6 + b.ph) * 0.35;
+    for (const p of pulses) {
+      const f = (t / p.per + p.ph) % 1;
+      p.o.scale.setScalar(0.15 + 0.85 * f);
+      for (const pmat of p.mats) pmat.opacity = 0.9 * (1 - f) * Math.min(1, f * 6);
+    }
     if (ghost) {
       ghost.position.y = ghostY + Math.sin(t * 0.9) * 0.35;
       ghost.rotation.y += anim ? dt * 0.15 : 0;
