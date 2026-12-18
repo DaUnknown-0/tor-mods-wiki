@@ -3,7 +3,7 @@
  * Every page has a scene built once in Blender (Assets/Branding/wiki_scenes/
  * <page>.py, Halloween: wiki_halloween/build_scene.py) and exported to
  * assets/scenes/<page>.glb. This module loads it, adds what lives in the
- * browser (sky, stars, moon or sun, light, mist, bats, fireflies, sparks, eyes
+ * browser (sky, stars, moon or sun, light, mist, bats, fireflies, snow, sparks, eyes
  * in the dark, glows around lit windows and lamps) and moves the camera along
  * the points the scene brings ("cam_0" ... with "cam_i_look") as you scroll.
  * Names the scenes use:  objects "spin_<axis>_<rpm>_*" turn, "bob_*" float,
@@ -57,6 +57,11 @@ export const CONFIG = {
   atlas: { file: "scenes/atlas.glb", sky: ["#120e2c", "#c46a52", "#4a2c4c"], fog: ["#4a3050", 0.009], exposure: 1.05, stars: 300,
     hemi: [0xb0a0ff, 0x2a1a20, 0.6], dir: { color: 0xffc89a, i: 2.0, pos: [-60, 25, -50], target: [0, 0, 0] },
     motes: { n: 60, col: 0xffd0a0, area: [60, 20, 60, 0] } },
+  coldcase: { file: "scenes/coldcase.glb", sky: ["#02040c", "#0b1838", "#2a4470"], fog: ["#16264a", 0.009], exposure: 1.1, stars: 1200,
+    hemi: [0x8aa4e0, 0x141a2c, 0.7], dir: { color: 0xc4d6ff, i: 1.5, pos: [-50, 50, 20], target: [0, 0, -15] },
+    moon: { pos: [70, 64, -175], size: 40, halo: 180, disc: ["#f8f8f2", "#e2e6ee", "#bcc4d4"], haloCol: "190,215,255" },
+    snow: { n: 1100, col: 0xffffff, area: [80, 24, 90, 26], fall: 1.1 }, mist: { n: 16, col: "190,210,240", area: [60, 50, 10] },
+    haloScale: 0.4, lampLight: 0.9 },
 };
 const CFG = CONFIG[PAGE === "hosttools" ? "useful" : PAGE === "smokescreen" ? "unknowns" : PAGE];
 
@@ -203,6 +208,21 @@ function boot() {
   drift("embers", CFG.embers && CFG.embers.col, 3, true, true);
   drift("fireflies", CFG.fireflies && CFG.fireflies.col, 3.5, true, false);
   drift("motes", CFG.motes && CFG.motes.col, 2, true, false);
+  if (CFG.snow) {                         // falling flakes: soft dots that sway a little and start again at the top
+    const c = CFG.snow, n = mob ? c.n / 2 | 0 : c.n, P = points(n, c.col, 5, false), seed = [];
+    P.m.map = radialTexture([[0, "rgba(255,255,255,1)"], [0.45, "rgba(255,255,255,.7)"], [1, "rgba(255,255,255,0)"]], 32);
+    P.m.opacity = 0.85; P.m.fog = false; P.m.needsUpdate = true;
+    for (let i = 0; i < n; i++) seed.push({ x: rnd(-0.5, 0.5) * c.area[0], y: Math.random() * c.area[1], z: -Math.random() * c.area[2] + c.area[3], v: rnd(0.7, 1.5), ph: Math.random() * TAU });
+    updates.push((t) => {
+      for (let i = 0; i < n; i++) {
+        const e = seed[i];
+        P.arr[i * 3] = e.x + Math.sin(t * 0.5 * e.v + e.ph) * 0.9;
+        P.arr[i * 3 + 1] = c.area[1] - (e.y + t * e.v * c.fall) % c.area[1];
+        P.arr[i * 3 + 2] = e.z + Math.cos(t * 0.35 * e.v + e.ph) * 0.9;
+      }
+      P.g.attributes.position.needsUpdate = true;
+    });
+  }
 
   if (CFG.bats) {
     const b = CFG.bats, mat = new THREE.MeshBasicMaterial({ color: 0x07050b, side: THREE.DoubleSide, fog: true });

@@ -108,6 +108,7 @@
           ${link("nightfall.html", "nav_nightfall")}
           ${link("atlas.html", "nav_atlas")}
           ${link("halloween.html", "nav_halloween")}
+          ${link("coldcase.html", "nav_coldcase")}
           ${link("smokescreen.html", "nav_smokescreen")}
         </nav>
         <div class="topbar-actions">
@@ -280,6 +281,7 @@
       : p.indexOf("nightfall") >= 0 ? "nightfall"
       : p.indexOf("atlas") >= 0 ? "atlas"
       : p.indexOf("halloween") >= 0 ? "halloween"
+      : p.indexOf("coldcase") >= 0 ? "coldcase"
       : p.indexOf("smokescreen") >= 0 ? "smokescreen"
       : "home";
   }
@@ -596,7 +598,7 @@
     const extra = mod ? `
           <li><a href="#install"><span class="side-n">${String(mod.sections.length + 1).padStart(2, "0")}</span>${t("install_title")}</a></li>
           <li><a href="#requirements"><span class="side-n">${String(mod.sections.length + 2).padStart(2, "0")}</span>${t("deps_title")}</a></li>` : "";
-    const site = [["index.html", "nav_home"], ["chance.html", "nav_chance"], ["useful.html", "nav_useful"], ["hosttools.html", "nav_hosttools"], ["unknowns.html", "nav_unknowns"], ["nightfall.html", "nav_nightfall"], ["atlas.html", "nav_atlas"], ["halloween.html", "nav_halloween"], ["smokescreen.html", "nav_smokescreen"]]
+    const site = [["index.html", "nav_home"], ["chance.html", "nav_chance"], ["useful.html", "nav_useful"], ["hosttools.html", "nav_hosttools"], ["unknowns.html", "nav_unknowns"], ["nightfall.html", "nav_nightfall"], ["atlas.html", "nav_atlas"], ["halloween.html", "nav_halloween"], ["coldcase.html", "nav_coldcase"], ["smokescreen.html", "nav_smokescreen"]]
       .map(([p, k]) => `<li><a href="${p}" class="${page === navKey(p) ? "active" : ""}">${t(k)}</a></li>`).join("");
     side.innerHTML = `
       <div class="sidebar-inner">
@@ -662,6 +664,7 @@
       { mod: "nightfall", de: "Ich-Perspektive, sobald sich der Werwolf verwandelt", en: "First person the moment the werewolf transforms" },
       { mod: "atlas", de: "Fünf neue Karten, zuletzt Amberhive: ein lebender Bienenstock mit Drehbrücke und Honigfluten", en: "Five new maps, the newest Amberhive: a living beehive with a rotating bridge and honey floods" },
       { mod: "halloween", de: "Kostüme mit eigenen Kill-Szenen, Trick or Treat und zwei Spukkarten", en: "Costumes with their own kill scenes, Trick or Treat and two haunted maps" },
+      { mod: "coldcase", de: "Vier Winterkarten, Beschwörungskreis und Plätzchen mit 51 Effekten", en: "Four winter maps, a summoning circle and cookies with 51 effects" },
       { mod: "smokescreen", de: "Stream-Schutz: Die Kamera sieht immer einen Crewmate, du dein echtes HUD", en: "Stream protection: the camera always sees a Crewmate, you see your real HUD" },
     ];
     const hl = highlights
@@ -683,7 +686,7 @@
           <section class="doc-section" id="mods">
             <h2>${t("home_explore")}</h2>
             <div class="mod-list">
-              ${row(CHANCE)}${row(HOSTTOOLS)}${row(USEFUL)}${row(UNKNOWNS)}${row(NIGHTFALL)}${row(ATLAS)}${row(HALLOWEEN)}${row(SMOKESCREEN)}
+              ${row(CHANCE)}${row(HOSTTOOLS)}${row(USEFUL)}${row(UNKNOWNS)}${row(NIGHTFALL)}${row(ATLAS)}${row(HALLOWEEN)}${row(COLDCASE)}${row(SMOKESCREEN)}
             </div>
           </section>
 
@@ -946,6 +949,7 @@
     else if (page === "nightfall") renderModPage(NIGHTFALL);
     else if (page === "atlas") renderModPage(ATLAS);
     else if (page === "halloween") renderModPage(HALLOWEEN);
+    else if (page === "coldcase") renderModPage(COLDCASE);
     else if (page === "smokescreen") renderModPage(SMOKESCREEN);
     else if (page === "test" && window.TORTEST) { TORTEST.render(); dressTestPage(); } // hidden board, see wireSecretDoor
     wireBackTop();
