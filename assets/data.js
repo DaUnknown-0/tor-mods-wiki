@@ -2476,7 +2476,7 @@ const UNKNOWNS = {
   key: "unknowns",
   name: "Unknown's Collection",
   fullName: { en: "Unknown's Collection — custom roles for TOR", de: "Unknown's Collection — eigene Rollen für TOR" },
-  version: "1.7.0",
+  version: "1.7.1",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsCollection",
   download: "https://github.com/DaUnknown-0/UnknownsCollection/releases/latest",
@@ -5375,8 +5375,8 @@ const UNKNOWNS = {
             de: "Vier Rollen, die in seltenen Fällen hängen blieben."
           },
           body: {
-            en: "<ul><li><strong>Mixer:</strong> knows Judge, Bellringer, Mistweaver and Hunter. The Hunter is only taken away, never given.</li><li><strong>King:</strong> if the advisor leaves the game, a new one is chosen after the next meeting. Not if the advisor dies.</li><li><strong>Collector:</strong> relics only lie where players can walk (Submerged as before).</li><li><strong>Shade:</strong> if the Shade leaves the game, hidden bodies can be found and reported again.</li></ul>",
-            de: "<ul><li><strong>Mixer:</strong> kennt Judge, Bellringer, Mistweaver und Hunter. Der Hunter wird nur weggenommen, nie vergeben.</li><li><strong>King:</strong> Verlässt der Advisor das Spiel, gibt es nach dem nächsten Meeting einen neuen. Bei seinem Tod nicht.</li><li><strong>Collector:</strong> Relikte liegen nur noch dort, wo man hinlaufen kann (Submerged wie bisher).</li><li><strong>Shade:</strong> Verlässt der Shade das Spiel, lassen sich versteckte Leichen wieder finden und melden.</li></ul>"
+            en: "<ul><li><strong>Mixer:</strong> knows Judge, Bellringer, Mistweaver and Hunter. The Hunter is only taken away, never given.</li><li><strong>King:</strong> if the advisor leaves the game, a new one is chosen after the next meeting. Not if the advisor dies.</li><li><strong>Collector:</strong> relics only lie where players can walk (Submerged as before; on Polus, the Airship and Mira HQ since 1.7.1).</li><li><strong>Shade:</strong> if the Shade leaves the game, hidden bodies can be found and reported again.</li></ul>",
+            de: "<ul><li><strong>Mixer:</strong> kennt Judge, Bellringer, Mistweaver und Hunter. Der Hunter wird nur weggenommen, nie vergeben.</li><li><strong>King:</strong> Verlässt der Advisor das Spiel, gibt es nach dem nächsten Meeting einen neuen. Bei seinem Tod nicht.</li><li><strong>Collector:</strong> Relikte liegen nur noch dort, wo man hinlaufen kann (Submerged wie bisher, auf Polus, Airship und Mira HQ seit 1.7.1).</li><li><strong>Shade:</strong> Verlässt der Shade das Spiel, lassen sich versteckte Leichen wieder finden und melden.</li></ul>"
           }
         },
         {
