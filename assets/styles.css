@@ -656,11 +656,23 @@ tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent
   .brand-collective .lg-quer, html[data-theme="light"] body.scrolled .brand-collective .lg-light { display: none; }
   .brand-collective .lg-icon { display: block; width: 32px; height: 32px; }
 }
-/* seven nav links: compact in the middle range, the drawer takes over below 1100px */
-@media (max-width: 1360px) {
-  .topnav { gap: 0; margin-left: 0; }
-  .nav-link { padding: 6px 7px; font-size: .84rem; }
+/* ten nav links: compact in the middle range, the collective badge shrinks to its icon first,
+   the links scroll sideways if it still gets tight; the drawer takes over below 1100px */
+@media (max-width: 1780px) {
+  .topnav { gap: 0; margin-left: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .nav-link { padding: 6px 5px; font-size: .84rem; }
   .topbar-inner { gap: 18px; }
+  .topbar-actions, .brand, .brand-collective { flex-shrink: 0; }
+}
+@media (max-width: 1440px) and (min-width: 721px) {
+  .brand-collective .lg-quer { display: none !important; }
+  .brand-collective .lg-icon { display: block !important; width: 32px; height: 32px; }
+}
+@media (max-width: 1290px) and (min-width: 1101px) {
+  .brand { font-size: 0; gap: 0; }           /* only the mark, the first link says Home */
+  .nav-link { padding: 6px 4px; font-size: .78rem; }
+  .topbar-inner { gap: 12px; }
 }
 @media (max-width: 1100px) {
   .topnav { display: none; }

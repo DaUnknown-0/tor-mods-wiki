@@ -72,7 +72,7 @@ export const CONFIG = {
     mote: { n: 320, area: [10, 6, 20], at: [0, 0.3, 1], size: 0.02, rise: 0.05, col: "#d8b8ff", i: 0.9 } },
   nightfall: { sky: ["#02040e", "#0a1630", "#24406a"], haze: ["#2a4468", 0.02, 0.10, 0.7, 0], exposure: 1.1, stars: 1300,
     glow: { dir: [-0.50, 0.215, -0.84], col: "#cfe0ff", p: [26, 0.4] }, moon: { dir: [-0.50, 0.215, -0.84], size: 96, col: "#eef3ff" }, clouds: [0.35, "#34507c", "#0a1426", 1.4],
-    env: 0.8, occ: 1.8, rim: ["#9ac0ff", 0.3], bloom: [0.5, 1.0], grade: [1.0, "#04070e"], torch: { col: "#ffe2b4", i: 90, deg: 25 },
+    env: 0.8, occ: 1.8, rim: ["#9ac0ff", 0.3], bloom: [0.5, 1.0], grade: [1.0, "#04070e"], torch: { col: "#ffe2b4", i: 90, deg: 25, dim: [3, 0.3] },
     firefly: { n: 90, area: [22, 2.6, 26], at: [0, 0.4, -6], size: 0.05, rise: 0.8, col: "#c8ff7a", i: 2.4 }, ember: { n: 60, area: [1.2, 3.4, 1.2], at: [6.6, 0.5, -12.4], size: 0.045, rise: 0.8, col: "#ff9a40", i: 3 } },
   atlas: { sky: ["#0c0a18", "#1c1420", "#3a2420"], haze: ["#6a4438", 0.016, 0, 0.15, 0], exposure: 1.05, stars: 0,
     env: 1.0, occ: 1.8, rim: ["#ffd8a8", 0.28], bloom: [0.5, 1.0], mirror: { y: 0, k: 0.3 }, grade: [1.04, "#0a0708"],
@@ -344,10 +344,10 @@ vec4 w = modelMatrix * q; vWp = w.xyz; gl_Position = projectionMatrix * viewMatr
   function addHalos(list) {                 // [x, y, z, size, r, g, b, strength, kind]  kind: 0 steady, 1 lamp, 2 beacon, 3 fire
     if (!list.length) return;
     const L = list.map((h) => ({ iP: h.slice(0, 3), iS: [h[3], h[3]], iC: [h[4], h[5], h[6], h[7]], iX: [rand() * TAU, h[8] || 0] }));
-    billboards(L, BB_HEAD + `void main(){ vQ = position.xy; float k = 1.0, t = uT, p = iX.x;
+    billboards(L, BB_HEAD + `void main(){ vQ = position.xy; float k = 1.0, t = uT, p = iX.x; vH = iX.y > 2.5 && iS.x > 4.0 ? position.y * iS.y : 9.0;
         if (iX.y > 2.5) k = 0.74 + 0.2 * sin(t * 7.0 + p) * sin(t * 3.1 + p * 2.0) + 0.08 * sin(t * 17.0 + p); else if (iX.y > 1.5) k = sin(t * 3.0 + p) > 0.3 ? 1.0 : 0.08; else if (iX.y > 0.5) k = 0.86 + 0.14 * sin(t * 2.0 + p) * sin(t * 0.7 + p * 2.0);
         vec4 mv = viewMatrix * vec4(iP, 1.0); float d = -mv.z; vC = iC; vC.a *= k * smoothstep(0.3, 2.0 + iS.x * 0.3, d) * exp(-d * 0.006); mv.xy += position.xy * iS; mv.z += max(min(0.35, iS.x * 0.3), min(iS.x * 0.65, d * 0.028)); gl_Position = projectionMatrix * mv; }`,
-      "varying vec2 vQ; varying vec4 vC; varying float vH; void main(){ float r = length(vQ); if (r > 1.0) discard; float a = pow(1.0 - r, 3.0) * 0.55 + 0.45 * exp(-r * r * 26.0); gl_FragColor = vec4(vC.rgb * vC.a * a, 1.0); }", true, {});
+      "varying vec2 vQ; varying vec4 vC; varying float vH; void main(){ float r = length(vQ); if (r > 1.0) discard; float a = (pow(1.0 - r, 3.0) * 0.55 + 0.45 * exp(-r * r * 26.0)) * smoothstep(-0.5, 0.5, vH); /* a big campfire glow fades out above the ground instead of being cut by it */ gl_FragColor = vec4(vC.rgb * vC.a * a, 1.0); }", true, {});
   }
   function puffTex() {                      // one soft tileable noise, made here
     const N = 128, d = new Uint8Array(N * N * 4), oct = [8, 16, 32].map((n) => ({ n, v: Array.from({ length: n * n }, rand) }));
@@ -705,7 +705,8 @@ vec4 w = modelMatrix * q; vWp = w.xyz; gl_Position = projectionMatrix * viewMatr
       fps.translateX((asp - 1) * 0.40 * fk + cpx * 0.02 + Math.sin(t * 0.9) * 0.006); fps.translateY(Math.sin(t * 1.8) * 0.005 + (asp < 0.6 ? 0.02 : 0)); fps.rotateY(-cpx * 0.05); fps.rotateX(-cpy * 0.04);
       if (torch) {
         torch.position.copy(camera.position); torch.target.position.set(0.10 + cpx * 0.25, -0.20 - cpy * 0.12, -1).applyQuaternion(camera.quaternion).multiplyScalar(6).add(camera.position);
-        torch.position.lerp(torch.target.position, 0.22); torch.target.updateMatrixWorld(); torch.intensity = CFG.torch.i * (Math.sin(t * 0.7) * Math.sin(t * 11.3) > 0.97 ? 0.55 : 1);
+        torch.position.lerp(torch.target.position, 0.22); torch.target.updateMatrixWorld(); const dm = CFG.torch.dim, dk = dm ? 1 - (1 - dm[1]) * Math.max(0, 1 - Math.abs(shown * (camKeys.length - 1) - dm[0])) : 1;   // dimmed at one stop that has light of its own (the campfire)
+        torch.intensity = CFG.torch.i * dk * (Math.sin(t * 0.7) * Math.sin(t * 11.3) > 0.97 ? 0.55 : 1);
       }
     }
     for (const u of updates) u(t, dt);
