@@ -756,11 +756,19 @@ html[data-fx="on"] .hero::after { transform: translateX(calc(var(--hp, 0) * 70%)
 html.has-s3d .hero, html.has-s3d[data-fx="on"] .hero { background: transparent; }
 html.has-s3d .hero-scene, html.has-s3d .hero-strips { display: none; }
 html.has-s3d .hero-frame { box-shadow: none; transform: none !important; border-radius: 0 !important; }
-html.has-s3d .hero-frame::after {          /* a soft dark pool behind the title and the TOC */
+html.has-s3d .hero-frame { width: 100%; }
+html.has-s3d .hero::before, html.has-s3d .hero::after, html.has-s3d .hero-frame::before { display: none; }
+html.has-s3d .hero-frame::after {          /* a soft dark pool behind the title and the TOC, no visible edge */
   background:
-    radial-gradient(52% 46% at 50% 48%, rgba(4, 4, 8, .5), rgba(4, 4, 8, 0) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(4, 4, 8, .45) 100%);
+    radial-gradient(min(560px, 62vw) 52% at 50% 50%, rgba(4, 5, 12, .74), rgba(4, 5, 12, .52) 52%, rgba(4, 5, 12, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .26) 14%, rgba(0, 0, 0, 0) 26%);
 }
+@media (max-width: 760px) {                /* phones: the text runs over the full width, so the pool does too */
+  html.has-s3d .hero-frame::after { background: linear-gradient(180deg, rgba(4, 5, 12, .5) 0%, rgba(4, 5, 12, .68) 20%, rgba(4, 5, 12, .62) 55%, rgba(4, 5, 12, .3) 76%, rgba(4, 5, 12, 0) 92%); }
+}
+html.has-s3d .hero .lead { color: #e9e4d8; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 1px 18px rgba(0, 0, 0, .8); }
+html.has-s3d .hero .kicker { color: #ded8ca; text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 1px 14px rgba(0, 0, 0, .8); }
+html.has-s3d .toc { text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 1px 14px rgba(0, 0, 0, .85); }
 html.has-s3d .reading, html.has-s3d #footer {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1);

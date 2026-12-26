@@ -1376,6 +1376,7 @@ function boot() {
     const hero = doc.querySelector(".hero");
     return hero ? hero.getBoundingClientRect().bottom >= innerHeight - 2 : false;
   }
+  let wiped = false;
   function frame(now) {
     raf = 0;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
@@ -1387,6 +1388,7 @@ function boot() {
       renderer.render(scene, camera);
       idleGap = 0; dirty = false;
     }
+    if (covered && overlay()) { if (!wiped) { renderer.clear(); wiped = true; } } else wiped = false;   // no old picture in front of the page scene
     placeCaption(!covered);
     if (moving() && !doc.hidden) raf = requestAnimationFrame(frame);
   }
