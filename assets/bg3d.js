@@ -297,7 +297,7 @@ function boot() {
   /* ================================================================ scenes */
   const SCENES = {};
 
-  /* ---- home / test: the drifting field */
+  /* ---- home: the drifting field */
   function fieldScene(set) {
     const objs = [];
     return {
@@ -329,7 +329,6 @@ function boot() {
     };
   }
   SCENES.home = () => fieldScene([[crewmate, 5], [asteroid, 3], [satellite, 1], [dice, 1], [gear, 1], [crystal, 1], [pine, 1]]);
-  SCENES.test = () => fieldScene([[crewmate, 5], [asteroid, 4]]);
 
   /* ---- chance: roulette wheel + tumbling dice */
   SCENES.chance = () => {
@@ -910,7 +909,7 @@ function boot() {
   SCENES.hosttools = (...a) => SCENES.useful(...a);
   SCENES.smokescreen = (...a) => SCENES.unknowns(...a);
   const PAGE_CYCLE = {
-    home: ["crewmate"], test: ["crewmate", "crystal"], chance: ["dice", "wheel", "lock"], useful: ["gear", "shield", "sliders", "plug"], hosttools: ["sliders", "gear", "shield", "plug"],
+    home: ["crewmate"], chance: ["dice", "wheel", "lock"], useful: ["gear", "shield", "sliders", "plug"], hosttools: ["sliders", "gear", "shield", "plug"],
     unknowns: ["crewmate", "knife", "crystal"], nightfall: ["moon", "tree", "eye"], atlas: ["dome", "tower", "ferris", "clock"], halloween: ["moon", "tree", "eye"], smokescreen: ["eye", "lock", "shield", "crewmate"],
   };
   const PAGE_RULES = { nightfall: [[/world/, "tree"]], atlas: [[/world/, "tower"], [/ejections/, "ferris"]] };

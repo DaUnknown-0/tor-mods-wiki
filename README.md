@@ -1,11 +1,17 @@
 # TOR Mods Wiki
 
-A static, wiki-style site for five companion mods for *The Other Roles*:
+A static, wiki-style site for our mods for *The Other Roles*:
 
-- **Chance Modifier** (`chance.html`)
+- **Home** (`index.html`): every mod at a glance, with highlights and links
 - **Forgotten Fixes / Useful TOR Stuff** (`useful.html`)
+- **Host Tools** (`hosttools.html`)
 - **Unknown's Collection** (`unknowns.html`)
-- **Home** (`index.html`) — all mods merged with highlights and links
+- **Chance Modifier** (`chance.html`)
+- **Unknown's Atlas** (`atlas.html`)
+- **Unknown's Halloween** (`halloween.html`)
+- **Unknown's Cold Case** (`coldcase.html`)
+- **Nightfall** (`nightfall.html`)
+- **Unknown's Smokescreen** (`smokescreen.html`)
 
 ## Features
 
@@ -27,7 +33,7 @@ A static, wiki-style site for five companion mods for *The Other Roles*:
 - **Atlas map viewer**: both maps as tabs (the in-game logos), click for a
   full-size pan/zoom view (mouse, wheel, touch and pinch).
 - **Theme switch as circular reveal** (View Transitions API, graceful fallback).
-- Each change is a **clickable accordion** — click the title to read the explanation.
+- Each change is a **clickable accordion**: click the title to read the explanation.
 - **Live search** filters every feature on a mod page (press `/` to focus it).
 - Sticky **section sidebar** with scroll-spy, **expand/collapse all**, back-to-top.
 - No build step, pure HTML/CSS/JS. Everything is self-hosted, so no page loads
@@ -55,7 +61,7 @@ python -m http.server 8000
 
 1. Push this `website/` folder to a repository.
 2. In **Settings → Pages**, set the source to the branch and either the repo root
-   (if these files are at the root) or `/docs` — or copy the contents of `website/`
+   (if these files are at the root) or `/docs`, or copy the contents of `website/`
    to wherever your Pages source points.
 3. The `.nojekyll` file is included so the `assets/` folder is served as-is.
 

@@ -133,7 +133,6 @@
     if (vt) vt.addEventListener("click", openView);
     const mt = el.querySelector(".menu-toggle");
     if (mt) mt.addEventListener("click", () => setDrawer(!document.body.classList.contains("sidebar-open")));
-    wireSecretDoor(el);
     wireScrolledBar();
   }
 
@@ -241,38 +240,6 @@
     window.__updateScrolled = update;
   }
 
-  /* ---------- hidden entrance to the prerelease test board ----------
-   * Five quick clicks on the crewmate next to the wordmark open test.html. The
-   * crewmate sits inside the brand link, so every click has to be swallowed and
-   * the normal navigation replayed by hand - otherwise the first click would
-   * already leave the page and the burst could never finish. A burst that stops
-   * short of five still goes home, so the logo keeps behaving like a logo. */
-  const SECRET_CLICKS = 5;
-  const SECRET_WINDOW = 550; // ms between clicks
-  function wireSecretDoor(topbar) {
-    const brand = topbar.querySelector(".brand");
-    const crew = brand && brand.querySelector(".crewmate");
-    if (!crew) return;
-    const home = brand.getAttribute("href") || "index.html";
-    let hits = 0;
-    let timer = null;
-    crew.style.cursor = "pointer";
-    crew.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      hits++;
-      clearTimeout(timer);
-      if (hits >= SECRET_CLICKS) {
-        hits = 0;
-        location.href = "test.html";
-        return;
-      }
-      timer = setTimeout(() => {
-        hits = 0;
-        if (page !== "home" || home !== "index.html") location.href = home;
-      }, SECRET_WINDOW);
-    });
-  }
   function navKey(p) {
     return p.indexOf("chance") >= 0 ? "chance"
       : p.indexOf("useful") >= 0 ? "useful"
@@ -903,33 +870,6 @@
     }
   }
 
-  /* ---------- test board: give prerelease.js's markup the shared shell ----------
-   * prerelease.js renders a plain header plus the checklist; this wraps the header
-   * into the framed hero (so hero.js can mount its scene) and the rest into the
-   * reading column, without touching the board's own logic. */
-  function dressTestPage() {
-    const main = document.getElementById("content");
-    const hero = main && main.querySelector(".test-hero");
-    if (!hero || hero.classList.contains("hero")) return;
-    hero.classList.add("hero");
-    hero.dataset.scene = "test";
-    const content = document.createElement("div");
-    content.className = "hero-content";
-    while (hero.firstChild) content.appendChild(hero.firstChild);
-    const h1 = content.querySelector("h1");
-    if (h1) h1.classList.add("hero-title");
-    hero.insertAdjacentHTML("afterbegin", stripsHTML() + '<div class="hero-frame"><div class="hero-scene" aria-hidden="true"><canvas></canvas><div class="hero-grain"></div></div></div>');
-    hero.querySelector(".hero-frame").appendChild(content);
-    const layout = document.createElement("div");
-    layout.className = "layout";
-    layout.innerHTML = '<aside id="sidebar"></aside><div class="reading"></div>';
-    const reading = layout.querySelector(".reading");
-    while (hero.nextSibling) reading.appendChild(hero.nextSibling);
-    main.appendChild(layout);
-    renderSidebar(null);
-    renderRail([]);
-  }
-
   /* ---------- helpers ---------- */
   function escapeAttr(s) {
     return String(s).replace(/"/g, "&quot;");
@@ -951,7 +891,6 @@
     else if (page === "halloween") renderModPage(HALLOWEEN);
     else if (page === "coldcase") renderModPage(COLDCASE);
     else if (page === "smokescreen") renderModPage(SMOKESCREEN);
-    else if (page === "test" && window.TORTEST) { TORTEST.render(); dressTestPage(); } // hidden board, see wireSecretDoor
     wireBackTop();
     wireUcScramble();
     if (window.TORHERO) TORHERO.mount();

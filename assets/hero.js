@@ -162,9 +162,8 @@
    * px/py: parallax offsets in px for the far layer (scenes scale them). */
 
   /* ------------------------------------------------ space / planet horizon */
-  function SpaceScene(variant) {
-    const rand = mulberry(variant === "test" ? 77 : 11);
-    const amber = variant === "test";
+  function SpaceScene() {
+    const rand = mulberry(11);
     let stars, dust, bg, horizonAt, W, H, ship, shoot = null, crew;
     const s = {};
     s.init = (w, h, q) => {
@@ -174,7 +173,7 @@
         x: rand(), y: rand(), r: 0.6 + rand() * 1.4, a: 0.15 + rand() * 0.35,
         vx: -0.004 - rand() * 0.008, vy: -0.002 + rand() * 0.004, d: 0.6 + rand() * 0.8
       });
-      ship = { on: variant !== "test", ph: rand() * 100 };
+      ship = { ph: rand() * 100 };
       crew = { x: 0.08 + rand() * 0.06, y: 0.5 + rand() * 0.1, rot: rand() * TAU, size: 0 };
     };
     s.build = (w, h) => {
@@ -183,11 +182,7 @@
       const c = bg.getContext("2d");
       const bw = bg.width, bh = bg.height;
       const sky = c.createLinearGradient(0, 0, 0, bh);
-      if (amber) {
-        sky.addColorStop(0, "#07060a"); sky.addColorStop(0.4, "#181120"); sky.addColorStop(0.68, "#3a2a2a"); sky.addColorStop(0.72, "#6b4a30");
-      } else {
-        sky.addColorStop(0, "#04050b"); sky.addColorStop(0.38, "#0b1631"); sky.addColorStop(0.62, "#16315f"); sky.addColorStop(0.72, "#3b5b8f");
-      }
+      sky.addColorStop(0, "#04050b"); sky.addColorStop(0.38, "#0b1631"); sky.addColorStop(0.62, "#16315f"); sky.addColorStop(0.72, "#3b5b8f");
       c.fillStyle = sky; c.fillRect(0, 0, bw, bh);
       const R = Math.max(bw * 1.35, bh * 1.6);
       const cx = bw * 0.5, cy = bh * 0.7 + R;
@@ -201,18 +196,18 @@
       const f = (r) => clamp((r - r0) / (r1 - r0), 0, 1);
       g.addColorStop(0, "rgba(0,0,0,0)");
       g.addColorStop(f(R * 0.982), "rgba(255,120,60,0)");
-      g.addColorStop(f(R * 0.998), amber ? "rgba(255,190,90,.95)" : "rgba(255,150,80,.95)");
-      g.addColorStop(f(R * 1.008), amber ? "rgba(255,140,50,.75)" : "rgba(255,92,40,.78)");
-      g.addColorStop(f(R * 1.04), amber ? "rgba(200,110,50,.35)" : "rgba(205,86,64,.36)");
-      g.addColorStop(f(R * 1.1), amber ? "rgba(120,80,60,.2)" : "rgba(84,112,182,.28)");
+      g.addColorStop(f(R * 0.998), "rgba(255,150,80,.95)");
+      g.addColorStop(f(R * 1.008), "rgba(255,92,40,.78)");
+      g.addColorStop(f(R * 1.04), "rgba(205,86,64,.36)");
+      g.addColorStop(f(R * 1.1), "rgba(84,112,182,.28)");
       g.addColorStop(f(R * 1.3), "rgba(20,40,100,0)");
       c.fillStyle = g; c.fillRect(0, 0, bw, bh);
       // planet body
       const p = c.createRadialGradient(cx, cy, R * 0.94, cx, cy, R);
-      p.addColorStop(0, "#030304"); p.addColorStop(0.7, "#060506"); p.addColorStop(0.97, "#1c110d"); p.addColorStop(1, amber ? "#7a4a20" : "#6e3a22");
+      p.addColorStop(0, "#030304"); p.addColorStop(0.7, "#060506"); p.addColorStop(0.97, "#1c110d"); p.addColorStop(1, "#6e3a22");
       c.fillStyle = p; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
       // city lights on the night side, faint
-      c.fillStyle = amber ? "rgba(255,200,120,.35)" : "rgba(255,190,130,.3)";
+      c.fillStyle = "rgba(255,190,130,.3)";
       const lr = mulberry(5);
       for (let i = 0; i < 90; i++) {
         const x = lr() * bw, y = horizonAt(x) + 6 + lr() * (bh * 0.3);
@@ -233,7 +228,7 @@
         rrect(ctx, 66, 10, 30, 24, 12); ctx.fill();
         ctx.beginPath(); ctx.ellipse(94, 22, 7, 8, 0, 0, TAU); ctx.fill();
       };
-      ctx.fillStyle = amber ? "rgba(255,190,110,.55)" : "rgba(255,150,90,.55)";
+      ctx.fillStyle = "rgba(255,150,90,.55)";
       ctx.save(); ctx.translate(0, 1.6); parts(); ctx.restore();
       ctx.fillStyle = "#0a0b12"; parts();
       // engines
@@ -280,14 +275,12 @@
         }
       }
       // the Skeld, backlit, drifting from right to left just above the rim
-      if (ship.on) {
-        const size = clamp(w * 0.15, 120, 230);
-        const cycle = 140;
-        const p = ((t + ship.ph) % cycle) / cycle;
-        const x = w * 1.1 - p * (w * 1.2 + size);
-        const y = h * 0.1 + Math.sin(t * 0.25) * 6 + (x / w - 0.5) * h * 0.05;
-        drawShip(ctx, x + px * 0.8, y + py * 0.8, size, t);
-      }
+      const size = clamp(w * 0.15, 120, 230);
+      const cycle = 140;
+      const sp = ((t + ship.ph) % cycle) / cycle;
+      const sx = w * 1.1 - sp * (w * 1.2 + size);
+      const sy = h * 0.1 + Math.sin(t * 0.25) * 6 + (sx / w - 0.5) * h * 0.05;
+      drawShip(ctx, sx + px * 0.8, sy + py * 0.8, size, t);
       // a small crewmate tumbling far away
       const cx = crew.x * w + px * 1.1 + Math.sin(t * 0.13) * 30;
       const cy = crew.y * h + py * 1.1 + Math.cos(t * 0.11) * 18;
@@ -1089,7 +1082,7 @@
   }
 
   const SCENES = {
-    home: () => SpaceScene("home"), test: () => SpaceScene("test"),
+    home: SpaceScene,
     chance: DiceScene, useful: StationScene, hosttools: StationScene, unknowns: NebulaScene, smokescreen: NebulaScene, nightfall: MoonScene, atlas: AtlasScene,
     halloween: ManorScene
   };

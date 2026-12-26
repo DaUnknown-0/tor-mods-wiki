@@ -28,7 +28,7 @@ const UI = {
     download: "Download latest",
     back_top: "Back to top",
     home_hero_kicker: "Companion mods for The Other Roles",
-    home_hero_title: "Eight mods. One wiki.",
+    home_hero_title: "Nine mods. One wiki.",
     home_hero_sub: "Randomized chaos, a pile of quality-of-life fixes, brand-new custom roles, a first-person view, new maps and stream protection for The Other Roles 4.8.0. Click any feature to read what it does.",
     home_explore: "Explore the mods",
     home_combined: "Combined feature highlights",
@@ -63,7 +63,7 @@ const UI = {
     download: "Neueste Version laden",
     back_top: "Nach oben",
     home_hero_kicker: "Begleit-Mods für The Other Roles",
-    home_hero_title: "Acht Mods. Ein Wiki.",
+    home_hero_title: "Neun Mods. Ein Wiki.",
     home_hero_sub: "Zufalls-Chaos, ein Haufen Komfort-Fixes, brandneue eigene Rollen, eine Ich-Perspektive, neue Karten und ein Stream-Schutz für The Other Roles 4.8.0. Klick auf ein Feature, um zu lesen, was es macht.",
     home_explore: "Mods erkunden",
     home_combined: "Kombinierte Feature-Highlights",
@@ -520,7 +520,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "1.8.1",
+  version: "1.9.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/Useful-TOR-stuff",
   download: "https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest",
@@ -2359,6 +2359,112 @@ const USEFUL = {
           }
         }
       ]
+    },
+    {
+      id: "news-190",
+      title: { en: "One window for all news, safer updates (1.9.0)", de: "Ein Fenster für alle Neuigkeiten, sicherere Updates (1.9.0)" },
+      intro: {
+        en: "Patch notes of all mods in one place, visible downloads, last round's settings and checked updates.",
+        de: "Patchnotes aller Mods an einem Ort, sichtbare Downloads, Einstellungen der letzten Runde und geprüfte Updates."
+      },
+      entries: [
+        {
+          id: "whats-new-190",
+          title: { en: "What's new for all mods", de: "Neuigkeiten aller Mods" },
+          summary: {
+            en: "One window lists every updated mod, with the notes of all versions you skipped.",
+            de: "Ein Fenster listet jede aktualisierte Mod, mit den Notizen aller übersprungenen Versionen."
+          },
+          body: {
+            en: "<p>Since 1.9.0 there is one window instead of one card per mod: on the left the updated mods, on the right the notes of every version since your old one, newest first. Up and down change the mod, Page Up, Page Down and the mouse wheel turn the text, <strong>Mark all as read</strong> or Esc closes it.</p>",
+            de: "<p>Seit 1.9.0 gibt es ein Fenster statt einer Karte je Mod: links die aktualisierten Mods, rechts die Notizen jeder Version seit deiner alten, die neueste zuerst. Hoch und Runter wechseln die Mod, Bild auf, Bild ab und das Mausrad blättern, <strong>Mark all as read</strong> oder Esc schließt.</p>"
+          }
+        },
+        {
+          id: "download-line",
+          title: { en: "Download line", de: "Download-Zeile" },
+          summary: {
+            en: "Shows what all mods are still loading; the host also sees which guest is not ready yet.",
+            de: "Zeigt, was alle Mods noch laden; der Host sieht auch, welcher Gast noch nicht fertig ist."
+          },
+          body: {
+            en: "<p>Atlas, Collection, Halloween and Cold Case load maps, costumes and films after the installation. The line adds everything up in MB: main menu bottom right, lobby bottom left, only while something is loading. Below it the host reads which guests are still loading, in percent.</p><p class='note'>Best wait in the main menu until the line is gone before you join a lobby.</p>",
+            de: "<p>Atlas, Collection, Halloween und Cold Case laden Karten, Kostüme und Filme nach der Installation. Die Zeile zählt alles in MB zusammen: Hauptmenü unten rechts, Lobby unten links, nur solange etwas lädt. Darunter liest der Host, welche Gäste noch laden, in Prozent.</p><p class='note'>Am besten im Hauptmenü warten, bis die Zeile weg ist, bevor du einer Lobby beitrittst.</p>"
+          }
+        },
+        {
+          id: "last-round-settings",
+          title: { en: "Last round's settings", de: "Einstellungen der letzten Runde" },
+          summary: {
+            en: "The host sees what was changed since the last round and can take it back.",
+            de: "Der Host sieht, was seit der letzten Runde geändert wurde, und kann es zurücknehmen."
+          },
+          body: {
+            en: "<p>Entry <strong>Last round's settings</strong> in the lobby menu, group Host. It lists every changed setting as \"now > last round\" and puts single ones or all of them back. The entry only appears when something was changed.</p>",
+            de: "<p>Eintrag <strong>Last round's settings</strong> im Lobby-Menü, Gruppe Host. Er listet jede geänderte Einstellung als \"jetzt > letzte Runde\" und setzt einzelne oder alle zurück. Der Eintrag erscheint nur, wenn etwas geändert wurde.</p>"
+          }
+        },
+        {
+          id: "settings-code-190",
+          title: { en: "Settings codes that do not fit", de: "Einstellungscodes, die nicht passen" },
+          summary: {
+            en: "Settings you do not have are left out and named, the rest is applied.",
+            de: "Einstellungen, die es bei dir nicht gibt, werden ausgelassen und genannt, der Rest gilt."
+          },
+          body: {
+            en: "<p>When you paste a settings code from another version or mod set, settings that do not fit are skipped. A note names them. The tick is green when everything was applied and yellow when something was left out.</p>",
+            de: "<p>Fügst du einen Einstellungscode aus einer anderen Version oder Mod-Auswahl ein, werden unpassende Einstellungen übersprungen. Ein Hinweis nennt sie. Der Haken ist grün, wenn alles übernommen wurde, und gelb, wenn etwas fehlt.</p>"
+          }
+        },
+        {
+          id: "catalog-updates",
+          title: { en: "Updates for mods without an updater", de: "Updates für Mods ohne eigenen Updater" },
+          summary: {
+            en: "Forgotten Fixes also updates Unknown's Smokescreen up to 1.0.1.4.",
+            de: "Forgotten Fixes aktualisiert auch Unknown's Smokescreen bis 1.0.1.4."
+          },
+          body: {
+            en: "<p>Smokescreen has its own updater since 1.1.0. Older versions do not, so Forgotten Fixes takes over: the update appears in the Mod Manager like for every other mod. Mod sync, <em>All Mods</em> and modpacks use the same checks as an update.</p>",
+            de: "<p>Smokescreen hat seit 1.1.0 einen eigenen Updater. Ältere Fassungen haben keinen, deshalb übernimmt Forgotten Fixes: Das Update erscheint im Mod Manager wie bei jeder anderen Mod. Mod-Abgleich, <em>All Mods</em> und Modpacks nutzen dieselben Prüfungen wie ein Update.</p>"
+          }
+        },
+        {
+          id: "fair-log-190",
+          title: { en: "Secrets stay out of the log and the stream", de: "Geheimes bleibt aus Log und Stream" },
+          summary: {
+            en: "Lines with roles are written after the round; private displays are hidden by Smokescreen.",
+            de: "Zeilen mit Rollen stehen erst nach der Runde im Log; private Anzeigen blendet Smokescreen aus."
+          },
+          body: {
+            en: "<p>Who shot, shielded or lost a role is written to <code>LogOutput.log</code> only after the round. With <a href='smokescreen.html'>Unknown's Smokescreen</a> 1.1.0 or newer, private buttons, marks, texts and sounds of Forgotten Fixes are missing in the stream.</p>",
+            de: "<p>Wer geschossen, geschildet oder eine Rolle verloren hat, steht erst nach der Runde in <code>LogOutput.log</code>. Mit <a href='smokescreen.html'>Unknown's Smokescreen</a> ab 1.1.0 fehlen private Knöpfe, Marken, Texte und Töne von Forgotten Fixes im Stream.</p>"
+          }
+        },
+        {
+          id: "smaller-190",
+          title: { en: "A third of the size", de: "Ein Drittel der Größe" },
+          summary: {
+            en: "The DLL is 3.7 MB instead of 10 MB.",
+            de: "Die DLL hat 3,7 statt 10 MB."
+          },
+          body: {
+            en: "<p>The costume \"Unknown\" (2.1 MB) and the pet Bit are loaded once at the first start instead of lying in the DLL, sounds and language files are packed.</p>",
+            de: "<p>Das Kostüm \"Unknown\" (2,1 MB) und das Haustier Bit laden einmal beim ersten Start, statt in der DLL zu liegen, Klänge und Sprachdateien sind gepackt.</p>"
+          }
+        },
+        {
+          id: "updates-190",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.9.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.9.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -2370,7 +2476,7 @@ const UNKNOWNS = {
   key: "unknowns",
   name: "Unknown's Collection",
   fullName: { en: "Unknown's Collection — custom roles for TOR", de: "Unknown's Collection — eigene Rollen für TOR" },
-  version: "1.6.0",
+  version: "1.7.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsCollection",
   download: "https://github.com/DaUnknown-0/UnknownsCollection/releases/latest",
@@ -5228,6 +5334,100 @@ const UNKNOWNS = {
           }
         }
       ]
+    },
+    {
+      id: "news-170",
+      title: { en: "Changes in 1.7.0", de: "Änderungen in 1.7.0" },
+      intro: {
+        en: "Roles are really lost, the Shifter can swap them, and the role guide shows long texts.",
+        de: "Rollen gehen wirklich verloren, der Shifter kann sie tauschen, und die Rollenhilfe zeigt lange Texte."
+      },
+      entries: [
+        {
+          id: "role-loss",
+          title: { en: "Sidekick and Eraser", de: "Sidekick und Eraser" },
+          summary: {
+            en: "Both now also take away roles of Unknown's Collection.",
+            de: "Beide nehmen jetzt auch Rollen aus Unknown's Collection weg."
+          },
+          body: {
+            en: "<p>Until 1.6.0 a recruited or erased player kept the role of this mod on top of the new one. Modifiers, the Poltergeist and the thralls of the Necromancer stay on purpose.</p>",
+            de: "<p>Bis 1.6.0 behielt ein angeworbener oder gelöschter Spieler die Rolle dieser Mod zusätzlich. Modifier, der Poltergeist und die Thralls des Necromancer bleiben absichtlich.</p>"
+          }
+        },
+        {
+          id: "shifter-uc",
+          title: { en: "Shifter", de: "Shifter" },
+          summary: {
+            en: "The Shifter of The Other Roles can swap crew roles of Unknown's Collection.",
+            de: "Der Shifter von The Other Roles kann Crew-Rollen aus Unknown's Collection tauschen."
+          },
+          body: {
+            en: "<p>Charges and counters start again. The King and the Mixer cannot be swapped. Everybody in the lobby needs the same version.</p>",
+            de: "<p>Ladungen und Zähler beginnen neu. King und Mixer lassen sich nicht tauschen. Alle in der Lobby brauchen dieselbe Version.</p>"
+          }
+        },
+        {
+          id: "roles-170",
+          title: { en: "Mixer, King, Collector, Shade", de: "Mixer, King, Collector, Shade" },
+          summary: {
+            en: "Four roles that got stuck in rare cases.",
+            de: "Vier Rollen, die in seltenen Fällen hängen blieben."
+          },
+          body: {
+            en: "<ul><li><strong>Mixer:</strong> knows Judge, Bellringer, Mistweaver and Hunter. The Hunter is only taken away, never given.</li><li><strong>King:</strong> if the advisor leaves the game, a new one is chosen after the next meeting. Not if the advisor dies.</li><li><strong>Collector:</strong> relics only lie where players can walk (Submerged as before).</li><li><strong>Shade:</strong> if the Shade leaves the game, hidden bodies can be found and reported again.</li></ul>",
+            de: "<ul><li><strong>Mixer:</strong> kennt Judge, Bellringer, Mistweaver und Hunter. Der Hunter wird nur weggenommen, nie vergeben.</li><li><strong>King:</strong> Verlässt der Advisor das Spiel, gibt es nach dem nächsten Meeting einen neuen. Bei seinem Tod nicht.</li><li><strong>Collector:</strong> Relikte liegen nur noch dort, wo man hinlaufen kann (Submerged wie bisher).</li><li><strong>Shade:</strong> Verlässt der Shade das Spiel, lassen sich versteckte Leichen wieder finden und melden.</li></ul>"
+          }
+        },
+        {
+          id: "guide-170",
+          title: { en: "Role guide", de: "Rollenhilfe" },
+          summary: {
+            en: "Opens on your own role, turns pages and searches in the descriptions.",
+            de: "Öffnet mit deiner eigenen Rolle, blättert und sucht auch in den Beschreibungen."
+          },
+          body: {
+            en: "<p>Long texts have pages, turned with a click on the text or the mouse wheel. From three letters on, the search also finds roles by their description.</p>",
+            de: "<p>Lange Texte haben Seiten, geblättert wird mit einem Klick auf den Text oder dem Mausrad. Ab drei Buchstaben findet die Suche Rollen auch über ihre Beschreibung.</p>"
+          }
+        },
+        {
+          id: "keys-170",
+          title: { en: "Keys", de: "Tasten" },
+          summary: {
+            en: "J and K of the Poltergeist rest while you type, Esc closes the Gambler window.",
+            de: "J und K des Poltergeists ruhen beim Tippen, Esc schließt das Fenster des Gamblers."
+          },
+          body: {
+            en: "<p>J changes the hex, K the disguise. Both do nothing while the chat, the search or a window is open.</p>",
+            de: "<p>J wechselt den Hex, K die Verkleidung. Beide tun nichts, solange der Chat, die Suche oder ein Fenster offen ist.</p>"
+          }
+        },
+        {
+          id: "downloads-170",
+          title: { en: "Download progress", de: "Download-Anzeige" },
+          summary: {
+            en: "Main menu and lobby show how many MB are still missing.",
+            de: "Hauptmenü und Lobby zeigen, wie viele MB noch fehlen."
+          },
+          body: {
+            en: "<p>Together with <a href='useful.html'>Forgotten Fixes</a> 1.9.0 a small line shows the progress, in the main menu at the bottom right and in the lobby at the bottom left, only while something is loading. The DLL is 4.2 MB instead of 6 MB.</p>",
+            de: "<p>Zusammen mit <a href='useful.html'>Forgotten Fixes</a> 1.9.0 zeigt eine kleine Zeile den Fortschritt, im Hauptmenü unten rechts und in der Lobby unten links, nur solange etwas lädt. Die DLL hat 4,2 statt 6 MB.</p>"
+          }
+        },
+        {
+          id: "updates-170",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.7.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.7.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -5575,7 +5775,7 @@ const ATLAS = {
   key: "atlas",
   name: "Unknown's Atlas",
   fullName: { en: "Unknown's Atlas: new maps for Among Us", de: "Unknown's Atlas: neue Karten für Among Us" },
-  version: "1.2.1",
+  version: "1.3.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsAtlas",
   download: "https://github.com/DaUnknown-0/UnknownsAtlas/releases",
@@ -6346,6 +6546,124 @@ const ATLAS = {
           }
         }
       ]
+    },
+    {
+      id: "news-130",
+      title: { en: "Changes in 1.3.0", de: "Änderungen in 1.3.0" },
+      intro: {
+        en: "A preview in the map picker, a picture instead of a black intro, and crisis stations on the map.",
+        de: "Eine Vorschau in der Kartenauswahl, ein Bild statt eines schwarzen Vorspanns und Krisen-Stationen auf der Karte."
+      },
+      entries: [
+        {
+          id: "map-hint",
+          title: { en: "Name and description in the map picker", de: "Name und Beschreibung in der Kartenauswahl" },
+          summary: {
+            en: "Move the mouse over a map symbol: name, one sentence and the mod it comes from.",
+            de: "Maus über ein Kartensymbol: Name, ein Satz und die Mod, aus der die Karte kommt."
+          },
+          body: {
+            en: "<p>Before, you had to click to find out which map it is, and the click already changed the map for everybody.</p>",
+            de: "<p>Bisher musste man klicken, um zu erfahren, welche Karte es ist, und der Klick änderte die Karte schon für alle.</p>"
+          }
+        },
+        {
+          id: "intro-fallback",
+          title: { en: "Intro without the film", de: "Vorspann ohne Film" },
+          summary: {
+            en: "Whoever has not downloaded the film yet sees the map, its name and the subtitles.",
+            de: "Wer den Film noch nicht geladen hat, sieht die Karte, ihren Namen und die Untertitel."
+          },
+          body: {
+            en: "<p>In time with everybody else, instead of a black screen (Polaris Express and Amberhive).</p>",
+            de: "<p>Im gleichen Takt wie alle anderen, statt eines schwarzen Bildes (Polaris Express und Amberhive).</p>"
+          }
+        },
+        {
+          id: "intro-vote",
+          title: { en: "Skip the intro together", de: "Vorspann gemeinsam überspringen" },
+          summary: {
+            en: "More than half of the players end it for all, the host can still do it alone.",
+            de: "Mehr als die Hälfte der Spieler beendet ihn für alle, der Host kann es weiter allein."
+          },
+          body: {
+            en: "<p>Same key as before. The number of votes is shown at the edge of the screen. Votes only count if host and player both have 1.3.0 or newer.</p>",
+            de: "<p>Dieselbe Taste wie bisher. Die Zahl der Stimmen steht am Bildrand. Stimmen zählen nur, wenn Host und Spieler beide 1.3.0 oder neuer haben.</p>"
+          }
+        },
+        {
+          id: "crisis-map",
+          title: { en: "Crisis stations on the overview map", de: "Krisen-Stationen auf der Übersichtskarte" },
+          summary: {
+            en: "Orange as long as nobody is there, green as soon as somebody holds the station.",
+            de: "Orange, solange niemand dort ist, grün, sobald jemand die Station hält."
+          },
+          body: {
+            en: "<p>For the extra sabotages on the original maps. The impostor vision set in The Other Roles (Jackal, Sidekick, Spy, Jester, Thief) now also applies during Blackout and Blizzard, and held stations survive the host leaving.</p>",
+            de: "<p>Für die Zusatz-Sabotagen auf den Originalkarten. Die Impostor-Sicht aus The Other Roles (Jackal, Sidekick, Spy, Jester, Thief) gilt jetzt auch bei Blackout und Blizzard, und gehaltene Stationen überstehen einen Host-Wechsel.</p>"
+          }
+        },
+        {
+          id: "crisis-versions",
+          title: { en: "Why the extra sabotages are off", de: "Warum die Zusatz-Sabotagen aus sind" },
+          summary: {
+            en: "The host reads in the lobby who has another version of Atlas.",
+            de: "Der Host liest in der Lobby, wer eine andere Version von Atlas hat."
+          },
+          body: {
+            en: "<p>One differing version switches the extra sabotages off for the round. The names are shown in the lobby and once more at the start.</p>",
+            de: "<p>Eine abweichende Version schaltet die Zusatz-Sabotagen für die Runde aus. Die Namen stehen in der Lobby und noch einmal beim Start.</p>"
+          }
+        },
+        {
+          id: "calm-130",
+          title: { en: "Reduce Flashes and Shaking", de: "Weniger Blitze und Wackeln" },
+          summary: {
+            en: "One local switch for all of Unknown's mods.",
+            de: "Ein lokaler Schalter für alle Mods von Unknown."
+          },
+          body: {
+            en: "<p>The switch is on the toggle page of <a href='unknowns.html'>Unknown's Collection</a> (config <code>Accessibility/ReduceFlashes</code>, off by default) and applies to Atlas, Halloween and Cold Case at once. In Atlas the camera does not shake or tilt, alarm lights glow softly, lightning and fireworks are dimmed, radio static stands still and the train does not rattle. It only changes your own screen.</p>",
+            de: "<p>Der Schalter steht auf der Schalterseite von <a href='unknowns.html'>Unknown's Collection</a> (Config <code>Accessibility/ReduceFlashes</code>, ab Werk aus) und gilt gleichzeitig für Atlas, Halloween und Cold Case. In Atlas wackelt und kippt die Kamera nicht, Alarmlicht leuchtet schwach, Blitze und Feuerwerk sind gedämpft, Funkrauschen steht still und der Zug rattert nicht. Er ändert nur dein eigenes Bild.</p>"
+          }
+        },
+        {
+          id: "downloads-130",
+          title: { en: "Download progress", de: "Download-Anzeige" },
+          summary: {
+            en: "Main menu and lobby show how many MB are still missing.",
+            de: "Hauptmenü und Lobby zeigen, wie viele MB noch fehlen."
+          },
+          body: {
+            en: "<p>Together with <a href='useful.html'>Forgotten Fixes</a> 1.9.0 a small line shows the progress, in the main menu at the bottom right and in the lobby at the bottom left, only while something is loading. The chosen map comes first, then its intro, the other maps and the other intros. Intros load silently and are not part of the number.</p>",
+            de: "<p>Zusammen mit <a href='useful.html'>Forgotten Fixes</a> 1.9.0 zeigt eine kleine Zeile den Fortschritt, im Hauptmenü unten rechts und in der Lobby unten links, nur solange etwas lädt. Zuerst kommt die gewählte Karte, dann ihr Vorspann, die übrigen Karten und die übrigen Vorspanne. Vorspanne laden still und zählen nicht mit.</p>"
+          }
+        },
+        {
+          id: "live-trust",
+          title: { en: "Map corrections only from the official project", de: "Kartenkorrekturen nur aus dem offiziellen Projekt" },
+          summary: {
+            en: "Your game checks where a correction comes from, and the last good state lies on your disk.",
+            de: "Dein Spiel prüft, woher eine Korrektur stammt, und der letzte gute Stand liegt auf deiner Platte."
+          },
+          body: {
+            en: "<p>A guest only accepts states that belong to the branch <code>main</code> of the asset repository. Without a connection to GitHub the host plays with the last state from the disk.</p>",
+            de: "<p>Ein Gast nimmt nur Stände an, die zum Zweig <code>main</code> des Asset-Repos gehören. Ohne Verbindung zu GitHub spielt der Host mit dem letzten Stand von der Platte.</p>"
+          }
+        },
+        {
+          id: "updates-130",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.3.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.3.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -6460,7 +6778,7 @@ const HALLOWEEN = {
   key: "halloween",
   name: "Unknown's Halloween",
   fullName: { en: "Unknown's Halloween: costumes, kill scenes, candy and haunted maps", de: "Unknown's Halloween: Kostüme, Kill-Szenen, Süßigkeiten und Spukkarten" },
-  version: "1.2.1",
+  version: "1.3.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsHalloween",
   download: "https://github.com/DaUnknown-0/UnknownsHalloween/releases/latest",
@@ -7677,6 +7995,112 @@ const HALLOWEEN = {
           }
         }
       ]
+    },
+    {
+      id: "news-130",
+      title: { en: "Changes in 1.3.0", de: "Änderungen in 1.3.0" },
+      intro: {
+        en: "One click to play without Halloween, roles that are really lost, and repaired candy and radio.",
+        de: "Ein Klick für eine Runde ohne Halloween, Rollen, die wirklich verloren gehen, und reparierte Süßigkeiten und Radio."
+      },
+      entries: [
+        {
+          id: "pause-halloween",
+          title: { en: "Play without Halloween", de: "Play without Halloween" },
+          summary: {
+            en: "A button next to START for the host when somebody does not have the mod.",
+            de: "Ein Knopf neben START für den Host, wenn jemandem die Mod fehlt."
+          },
+          body: {
+            en: "<p>It switches off everything that changes the round: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Cobweb Trap, Ghost Cold Spots, Zombie Outbreak, Sole Survivor, Masquerade, candy, omens and spooks. In the next lobby, or with <strong>Halloween back on</strong>, everything is as before. If <a href='coldcase.html'>Cold Case</a> blocks the start too, it is one button for both.</p>",
+            de: "<p>Er schaltet alles aus, was die Runde verändert: Xenomorph, Banshee, Scaredy-Cat, Haunted Mirrors, Phantom Parade, Cobweb Trap, Ghost Cold Spots, Zombie Outbreak, Sole Survivor, Masquerade, Süßigkeiten, Omens und Spooks. In der nächsten Lobby oder mit <strong>Halloween back on</strong> ist alles wie vorher. Sperrt auch <a href='coldcase.html'>Cold Case</a> den Start, ist es ein Knopf für beide.</p>"
+          }
+        },
+        {
+          id: "roles-130",
+          title: { en: "Xenomorph and Banshee", de: "Xenomorph und Banshee" },
+          summary: {
+            en: "Sidekick, Eraser and Mixer really take the role away.",
+            de: "Sidekick, Eraser und Mixer nehmen die Rolle wirklich weg."
+          },
+          body: {
+            en: "<p>Together with a running transformation or scream. Before, a round with a recruited Xenomorph could end without a winner.</p>",
+            de: "<p>Samt laufender Verwandlung oder Schrei. Bisher konnte eine Runde mit einem angeworbenen Xenomorph ohne Sieger hängen bleiben.</p>"
+          }
+        },
+        {
+          id: "shield-candy-130",
+          title: { en: "Iron Taffy and Hard Candy", de: "Iron Taffy und Hard Candy" },
+          summary: {
+            en: "Only used up by an attack that would really have killed.",
+            de: "Verbraucht nur ein Angriff, der wirklich getötet hätte."
+          },
+          body: {
+            en: "<p>The shield of the Medic and the first kill shield go first, and a handcuffed impostor no longer wastes the candy.</p>",
+            de: "<p>Das Schild des Medics und das Erstkill-Schild gehen vor, und ein gefesselter Impostor verschwendet die Süßigkeit nicht mehr.</p>"
+          }
+        },
+        {
+          id: "hollowmere-130",
+          title: { en: "Hollowmere Manor", de: "Hollowmere Manor" },
+          summary: {
+            en: "Portable toilet, radio desk and the old radio.",
+            de: "Dixi, Funkpult und das alte Radio."
+          },
+          body: {
+            en: "<ul><li><strong>Portable toilet:</strong> whoever moves more than 2.5 units away or stays longer than the hiding time is out.</li><li><strong>Radio desk, Selected Players:</strong> new lists start empty, only the host adds names. Existing lists stay.</li><li><strong>Old radio:</strong> static, Morse code and then the whispering voice, which was silent before.</li></ul>",
+            de: "<ul><li><strong>Dixi:</strong> Wer sich weiter als 2,5 Einheiten entfernt oder länger als die Versteckzeit bleibt, ist draußen.</li><li><strong>Funkpult, Selected Players:</strong> Neue Listen beginnen leer, nur der Host trägt Namen ein. Vorhandene Listen bleiben.</li><li><strong>Altes Radio:</strong> Rauschen, Morsezeichen und danach die Flüsterstimme, die bisher stumm war.</li></ul>"
+          }
+        },
+        {
+          id: "small-130",
+          title: { en: "Scaredy-Cat, Shadow Pact, start check", de: "Scaredy-Cat, Shadow Pact, Startprüfung" },
+          summary: {
+            en: "Three smaller corrections.",
+            de: "Drei kleinere Korrekturen."
+          },
+          body: {
+            en: "<ul><li>The Scaredy-Cat also screams at bodies that turned into snowmen (Cold Case).</li><li>A second try at the Shadow Pact tells the player who tried, not only the host.</li><li>Cobweb Trap and Ghost Cold Spots are part of the check before the start.</li></ul>",
+            de: "<ul><li>Die Scaredy-Cat schreit auch bei Leichen, die zu Schneemännern geworden sind (Cold Case).</li><li>Beim zweiten Versuch am Shadow Pact bekommt der Spieler selbst den Hinweis, nicht nur der Host.</li><li>Cobweb Trap und Ghost Cold Spots gehören zur Prüfung vor dem Start.</li></ul>"
+          }
+        },
+        {
+          id: "calm-130",
+          title: { en: "Reduce Flashes and Shaking", de: "Weniger Blitze und Wackeln" },
+          summary: {
+            en: "One local switch for all of Unknown's mods.",
+            de: "Ein lokaler Schalter für alle Mods von Unknown."
+          },
+          body: {
+            en: "<p>The switch is on the toggle page of <a href='unknowns.html'>Unknown's Collection</a> (config <code>Accessibility/ReduceFlashes</code>, off by default) and applies to Atlas, Halloween and Cold Case at once. In Halloween it covers eject scenes, the upper floor task, spooks and the summoning. It only changes your own screen.</p>",
+            de: "<p>Der Schalter steht auf der Schalterseite von <a href='unknowns.html'>Unknown's Collection</a> (Config <code>Accessibility/ReduceFlashes</code>, ab Werk aus) und gilt gleichzeitig für Atlas, Halloween und Cold Case. In Halloween gilt er für Rauswürfe, die Aufgabe im Obergeschoss, Spooks und die Beschwörung. Er ändert nur dein eigenes Bild.</p>"
+          }
+        },
+        {
+          id: "downloads-130",
+          title: { en: "Download progress", de: "Download-Anzeige" },
+          summary: {
+            en: "Main menu and lobby show how many MB are still missing.",
+            de: "Hauptmenü und Lobby zeigen, wie viele MB noch fehlen."
+          },
+          body: {
+            en: "<p>Together with <a href='useful.html'>Forgotten Fixes</a> 1.9.0 a small line shows the progress, in the main menu at the bottom right and in the lobby at the bottom left, only while something is loading. Controls, costumes and maps come first, films last.</p>",
+            de: "<p>Zusammen mit <a href='useful.html'>Forgotten Fixes</a> 1.9.0 zeigt eine kleine Zeile den Fortschritt, im Hauptmenü unten rechts und in der Lobby unten links, nur solange etwas lädt. Bedienung, Kostüme und Karten kommen zuerst, Filme zuletzt.</p>"
+          }
+        },
+        {
+          id: "updates-130",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.3.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.3.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -7791,7 +8215,7 @@ const COLDCASE = {
   key: "coldcase",
   name: "Unknown's Cold Case",
   fullName: { en: "Unknown's Cold Case: winter maps, Christmas Cookies and December lobbies", de: "Unknown's Cold Case: Winterkarten, Christmas Cookies und Dezember-Lobbys" },
-  version: "1.0.1",
+  version: "1.1.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsColdCase",
   download: "https://github.com/DaUnknown-0/UnknownsColdCase/releases/latest",
@@ -8402,6 +8826,100 @@ const COLDCASE = {
           }
         }
       ]
+    },
+    {
+      id: "news-110",
+      title: { en: "Changes in 1.1.0", de: "Änderungen in 1.1.0" },
+      intro: {
+        en: "New Year fireworks, winter titles and one click to play without Cold Case.",
+        de: "Neujahrs-Feuerwerk, Winter-Titel und ein Klick für eine Runde ohne Cold Case."
+      },
+      entries: [
+        {
+          id: "new-year",
+          title: { en: "New Year fireworks", de: "Neujahrs-Feuerwerk" },
+          summary: {
+            en: "From December 31 to the end of January 1 in the lobby and under the open sky of the winter maps.",
+            de: "Vom 31. Dezember bis zum Ende des 1. Januar in der Lobby und unter freiem Himmel der Winterkarten."
+          },
+          body: {
+            en: "<p>It gets livelier during the evening, a countdown runs for the last ten seconds, and at midnight (clock of your own computer) there are a greeting and a minute of big fireworks. In the lobby everybody sees the same rockets. Decoration only, never in a meeting. Needs Unknown's Atlas 1.3.0, with an older one only the countdown appears.</p>" + tbl(["Option", "ID", "Default"], [["New Year Fireworks", "2246", "On"]]),
+            de: "<p>Es wird im Lauf des Abends lebhafter, die letzten zehn Sekunden läuft ein Countdown, und um Mitternacht (Uhr des eigenen Rechners) gibt es einen Gruß und eine Minute großes Feuerwerk. In der Lobby sehen alle dieselben Raketen. Nur Optik, nie im Meeting. Braucht Unknown's Atlas 1.3.0, mit einem älteren erscheint nur der Countdown.</p>" + tbl(["Option", "ID", "Standard"], [["New Year Fireworks", "2246", "On"]])
+          }
+        },
+        {
+          id: "winter-titles",
+          title: { en: "Winter titles of the evening", de: "Winter-Titel des Abends" },
+          summary: {
+            en: "Cookie Monster, Snowball Champion and Naughty List in the statistics of Forgotten Fixes.",
+            de: "Cookie Monster, Snowball Champion und Naughty List in der Statistik von Forgotten Fixes."
+          },
+          body: {
+            en: "<p>Most cookies eaten, most snowball hits (the lobby fight counts too) and most often in the sack of the Krampus.</p>",
+            de: "<p>Die meisten gegessenen Plätzchen, die meisten Schneeball-Treffer (die Schlacht in der Lobby zählt mit) und am häufigsten im Sack des Krampus.</p>"
+          }
+        },
+        {
+          id: "pause-coldcase",
+          title: { en: "Play without Cold Case", de: "Play without Cold Case" },
+          summary: {
+            en: "A button next to START for the host when somebody does not have the mod.",
+            de: "Ein Knopf neben START für den Host, wenn jemandem die Mod fehlt."
+          },
+          body: {
+            en: "<p>It switches off the winter extras that change the round. They come back in the next lobby or with a second click. The message at START names the features that need the mod; the winter maps are no longer among them, Unknown's Atlas checks those itself.</p>",
+            de: "<p>Er schaltet die Winter-Extras aus, die die Runde verändern. Sie kommen in der nächsten Lobby oder mit einem zweiten Klick zurück. Die Meldung am START nennt die Funktionen, die die Mod brauchen; die Winterkarten gehören nicht mehr dazu, die prüft Unknown's Atlas selbst.</p>"
+          }
+        },
+        {
+          id: "protection-110",
+          title: { en: "Cookies and Frau Perchta's blessing", de: "Plätzchen und Frau Perchtas Segen" },
+          summary: {
+            en: "Only used up by an attack that would really have killed, and the blessing covers the crew only.",
+            de: "Verbraucht nur ein Angriff, der wirklich getötet hätte, und der Segen gilt nur für die Crew."
+          },
+          body: {
+            en: "<p>The shield of the Medic and the first kill shield go first. Attacks from far away (Warlock, Vampire, Ninja, a bomb) now use the protection up as well. The blessing from the summoning circle no longer covers neutral roles.</p>",
+            de: "<p>Das Schild des Medics und das Erstkill-Schild gehen vor. Angriffe aus der Ferne (Warlock, Vampire, Ninja, eine Bombe) verbrauchen den Schutz jetzt ebenfalls. Der Segen aus dem Beschwörungskreis gilt nicht mehr für neutrale Rollen.</p>"
+          }
+        },
+        {
+          id: "calm-110",
+          title: { en: "Reduce Flashes and Shaking", de: "Weniger Blitze und Wackeln" },
+          summary: {
+            en: "One local switch for all of Unknown's mods.",
+            de: "Ein lokaler Schalter für alle Mods von Unknown."
+          },
+          body: {
+            en: "<p>The switch is on the toggle page of <a href='unknowns.html'>Unknown's Collection</a> (config <code>Accessibility/ReduceFlashes</code>, off by default) and applies to Atlas, Halloween and Cold Case at once. In Cold Case it covers the summoning, the Krampus and the fireworks. It only changes your own screen.</p>",
+            de: "<p>Der Schalter steht auf der Schalterseite von <a href='unknowns.html'>Unknown's Collection</a> (Config <code>Accessibility/ReduceFlashes</code>, ab Werk aus) und gilt gleichzeitig für Atlas, Halloween und Cold Case. In Cold Case gilt er für die Beschwörung, den Krampus und das Feuerwerk. Er ändert nur dein eigenes Bild.</p>"
+          }
+        },
+        {
+          id: "downloads-110",
+          title: { en: "Download progress", de: "Download-Anzeige" },
+          summary: {
+            en: "Main menu and lobby show how many MB are still missing.",
+            de: "Hauptmenü und Lobby zeigen, wie viele MB noch fehlen."
+          },
+          body: {
+            en: "<p>Together with <a href='useful.html'>Forgotten Fixes</a> 1.9.0 a small line shows the progress, in the main menu at the bottom right and in the lobby at the bottom left, only while something is loading. The chosen winter map comes first, intros last.</p>",
+            de: "<p>Zusammen mit <a href='useful.html'>Forgotten Fixes</a> 1.9.0 zeigt eine kleine Zeile den Fortschritt, im Hauptmenü unten rechts und in der Lobby unten links, nur solange etwas lädt. Die gewählte Winterkarte kommt zuerst, Vorspanne zuletzt.</p>"
+          }
+        },
+        {
+          id: "updates-110",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.1.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.1.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -8413,7 +8931,7 @@ const HOSTTOOLS = {
   key: "hosttools",
   name: "Host Tools",
   fullName: { en: "TOR - Host Tools", de: "TOR - Host Tools" },
-  version: "1.2.0",
+  version: "1.3.0",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/TOR-Host-Fix",
   download: "https://github.com/DaUnknown-0/TOR-Host-Fix/releases/latest",
@@ -8701,6 +9219,64 @@ const HOSTTOOLS = {
           }
         }
       ]
+    },
+    {
+      id: "news-130",
+      title: { en: "Settings page in your language (1.3.0)", de: "Einstellungsseite in deiner Sprache (1.3.0)" },
+      intro: {
+        en: "The browser page follows the language of the game and no longer costs frames.",
+        de: "Die Seite im Browser folgt der Sprache des Spiels und kostet keine Bilder mehr."
+      },
+      entries: [
+        {
+          id: "page-language",
+          title: { en: "The page speaks 26 languages", de: "Die Seite spricht 26 Sprachen" },
+          summary: {
+            en: "Tabs, sections, settings, buttons and messages follow the language of Among Us.",
+            de: "Reiter, Abschnitte, Einstellungen, Knöpfe und Meldungen folgen der Sprache von Among Us."
+          },
+          body: {
+            en: "<p>Change the language in the game and the page (usually <code>http://127.0.0.1:32200/</code>) follows by itself. While a round is running the controls are locked, because settings can only be changed in the lobby.</p>",
+            de: "<p>Stell die Sprache im Spiel um, und die Seite (meist <code>http://127.0.0.1:32200/</code>) folgt von selbst. Während einer Runde sind die Bedienelemente gesperrt, weil sich Einstellungen nur in der Lobby ändern lassen.</p>"
+          }
+        },
+        {
+          id: "page-cost",
+          title: { en: "No more hitches from the open page", de: "Keine Ruckler mehr durch die offene Seite" },
+          summary: {
+            en: "The list is built once, afterwards only the selected values are sent.",
+            de: "Die Liste entsteht einmal, danach gehen nur noch die gewählten Werte hinaus."
+          },
+          body: {
+            en: "<p>The game used to put about 900 settings together again every three seconds. Now it does that once per change. A hidden tab asks nothing, and during a round the page asks every 15 seconds and gets almost nothing back.</p>",
+            de: "<p>Das Spiel stellte bisher alle drei Sekunden rund 900 Einstellungen neu zusammen. Jetzt nur noch einmal je Änderung. Ein verborgener Tab fragt nichts, und während einer Runde fragt die Seite alle 15 Sekunden und bekommt fast nichts zurück.</p>"
+          }
+        },
+        {
+          id: "stats-maps-130",
+          title: { en: "Statistics know every map", de: "Die Statistik kennt jede Karte" },
+          summary: {
+            en: "Rounds on maps of Atlas, Halloween and Cold Case are listed under their own name.",
+            de: "Runden auf Karten von Atlas, Halloween und Cold Case stehen unter ihrem Namen."
+          },
+          body: {
+            en: "<p>They used to be counted as \"The Skeld\". Rounds that were already recorded stay as they are.</p>",
+            de: "<p>Bisher zählten sie als \"The Skeld\". Schon aufgezeichnete Runden bleiben, wie sie sind.</p>"
+          }
+        },
+        {
+          id: "updates-130",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.3.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.3.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
     }
   ]
 };
@@ -8712,7 +9288,7 @@ const SMOKESCREEN = {
   key: "smokescreen",
   name: "Unknown's Smokescreen",
   fullName: { en: "Unknown's Smokescreen: stream protection for TOR", de: "Unknown's Smokescreen: Stream-Schutz für TOR" },
-  version: "1.0.1",
+  version: "1.1.0",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/UnknownsSmokescreen",
   download: "https://github.com/DaUnknown-0/UnknownsSmokescreen/releases/latest",
@@ -8831,7 +9407,7 @@ const SMOKESCREEN = {
             de: "Hauptmenü, Lobby und Endbildschirm gehen unverändert in den Stream, außer den Patchnotes von TOR - Host Tools. Private Rollentöne sind stumm."
           },
           body: {
-            en: "<ul><li><strong>Main menu, lobby and end screen</strong> go into the stream unchanged. Exception: the patch notes of <a href='hosttools.html'>TOR - Host Tools</a> (update announcement, \"New in\" card and update notes in the Mod Manager) would tell viewers which host tools you use. While one of them is open, the stream shows the plain main menu.</li><li><strong>Sounds:</strong> the stream window only carries the picture, OBS takes the sound from the game. So while the stream window runs, the game does not play private ability sounds of The Other Roles (hack, bite, shield, track and more), for you either. It can be switched off in the menu. Sounds of other mods and the team's intro sound are not covered.</li></ul>",
+            en: "<ul><li><strong>Main menu, lobby and end screen</strong> go into the stream unchanged. Exception: the patch notes of <a href='hosttools.html'>TOR - Host Tools</a> (update announcement, \"New in\" card and update notes in the Mod Manager) would tell viewers which host tools you use. While one of them is open, the stream shows the plain main menu.</li><li><strong>Sounds:</strong> the stream window only carries the picture, OBS takes the sound from the game. So while the stream window runs, the game does not play private ability sounds of The Other Roles (hack, bite, shield, track and more), for you either. It can be switched off in the menu. Sounds of other mods are covered if they ask Smokescreen (Unknown's Collection 1.7.0, Unknown's Halloween 1.3.0 and Forgotten Fixes 1.9.0 do). The team's intro sound is not covered.</li></ul>",
             de: "<ul><li><strong>Hauptmenü, Lobby und Endbildschirm</strong> gehen unverändert in den Stream. Ausnahme: Die Patchnotes von <a href='hosttools.html'>TOR - Host Tools</a> (Update-Ankündigung, \"New in\"-Tafel und Update-Notizen im Mod Manager) würden Zuschauern verraten, welche Host-Werkzeuge du nutzt. Solange eine davon offen ist, zeigt der Stream das schlichte Hauptmenü.</li><li><strong>Töne:</strong> Das Stream-Fenster trägt nur das Bild, den Ton nimmt OBS vom Spiel. Solange das Stream-Fenster läuft, spielt das Spiel deshalb private Fähigkeitstöne von The Other Roles (Hack, Biss, Schild, Spur und weitere) nicht ab, auch nicht für dich. Abschaltbar im Menü. Töne anderer Mods und der Intro-Ton des Teams sind nicht abgedeckt.</li></ul>"
           }
         }
@@ -8849,13 +9425,13 @@ const SMOKESCREEN = {
           id: "menu",
           title: { en: "Menu and keys", de: "Menü und Tasten" },
           summary: {
-            en: "Activation, pause (F7), status line, role sounds and Show stream window, plus the current output path and the measured cost.",
-            de: "Activation, Pause (F7), Statuszeile, Rollentöne und Show stream window, dazu der aktuelle Ausgabeweg und die gemessenen Kosten."
+            en: "Activation, pause (F5), status line, role sounds and Show stream window, plus the current output path and the measured cost.",
+            de: "Activation, Pause (F5), Statuszeile, Rollentöne und Show stream window, dazu der aktuelle Ausgabeweg und die gemessenen Kosten."
           },
           body: {
             en: tbl(["Entry", "Config", "Default", "What it does"], [
               ["Activation", "General / Activation", "StreamerMode", "StreamerMode: active while the game's Streamer Mode is on. Always: always. Off: no window, no cost."],
-              ["Pause stream", "General / PauseKey", "F7", "Still image in the stream until the next press. Only for the session."],
+              ["Pause stream", "General / PauseKey", "F5", "Still image in the stream until the next press. Only for the session."],
               ["Status line", "General / StatusOverlay", "true", "Small line at the bottom left of the game window: live, paused, fallback or still image with the reason."],
               ["Mute private role sounds", "Audio / NeutralRoleSounds", "true", "Private role sounds are not played while the stream window runs."],
               ["Show stream window", "", "", "Brings the stream window in front of the game for five seconds."],
@@ -8863,7 +9439,7 @@ const SMOKESCREEN = {
             ]) + "<p>File: <code>BepInEx/config/com.daunknown.smokescreen.cfg</code>. <code>Enabled</code> and <code>OnlyInStreamerMode</code> from 1.0.0 are converted into <code>Activation</code> once, <code>NeutralRoleSounds</code> keeps its value. All other old entries have no effect anymore.</p>",
             de: tbl(["Eintrag", "Config", "Standard", "Wirkung"], [
               ["Activation", "General / Activation", "StreamerMode", "StreamerMode: aktiv, solange der Streamer-Modus des Spiels an ist. Always: immer. Off: kein Fenster, keine Kosten."],
-              ["Pause stream", "General / PauseKey", "F7", "Standbild im Stream bis zum nächsten Druck. Gilt nur für die Sitzung."],
+              ["Pause stream", "General / PauseKey", "F5", "Standbild im Stream bis zum nächsten Druck. Gilt nur für die Sitzung."],
               ["Status line", "General / StatusOverlay", "true", "Kleine Zeile links unten im Spielfenster: live, paused, fallback oder still image mit Grund."],
               ["Mute private role sounds", "Audio / NeutralRoleSounds", "true", "Private Rollentöne werden nicht abgespielt, solange das Stream-Fenster läuft."],
               ["Show stream window", "", "", "Holt das Stream-Fenster fünf Sekunden vor das Spiel."],
@@ -8913,6 +9489,88 @@ const SMOKESCREEN = {
           body: {
             en: "<ul><li>Visible actions such as killing, venting, transforming and publicly visible effects can still give your role away. The public Crewmate does not change your real role.</li><li>Sound has no public version of its own. Only the private ability sounds of The Other Roles are muted.</li><li>The mask only knows displays of other mods if they register (see above). Unknown's Collection is covered.</li><li>The window capture is verified with a rebuild of the capture paths OBS uses, not with every OBS version. Make a short local recording before your first stream.</li></ul>",
             de: "<ul><li>Sichtbare Handlungen wie Töten, Venten, Verwandeln und öffentlich sichtbare Effekte können deine Rolle weiter verraten. Der öffentliche Crewmate ändert deine echte Rolle nicht.</li><li>Der Ton hat keine eigene öffentliche Fassung. Stummgeschaltet werden nur die privaten Fähigkeitstöne von The Other Roles.</li><li>Anzeigen anderer Mods kennt die Maske nur, wenn sie sich anmelden (siehe oben). Unknown's Collection ist abgedeckt.</li><li>Geprüft ist die Fensteraufnahme mit einem Nachbau der Aufnahmewege von OBS, nicht mit jeder OBS-Version. Mach vor dem ersten Stream eine kurze lokale Aufnahme.</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      id: "news-110",
+      title: { en: "What 1.1.0 adds", de: "Was 1.1.0 dazubringt" },
+      intro: {
+        en: "A preview in the menu, fewer still images, and more things viewers cannot see.",
+        de: "Eine Vorschau im Menü, weniger Standbilder und mehr, was Zuschauer nicht sehen."
+      },
+      entries: [
+        {
+          id: "preview-110",
+          title: { en: "Preview and state in the menu", de: "Vorschau und Zustand im Menü" },
+          summary: {
+            en: "The F3 menu shows the stream picture and whether it is live, paused or a still image.",
+            de: "Das F3-Menü zeigt das Stream-Bild und ob es live, pausiert oder ein Standbild ist."
+          },
+          body: {
+            en: "<p>With the menu open the stream keeps running in the main menu and in the lobby; the menu itself is missing there. <strong>Add to OBS</strong> hands over the window without searching for it.</p><p class='note'>The pause key is now F5, because F7 also opens a host tool. If your config still has the old default it is changed once, a key you chose yourself stays.</p>",
+            de: "<p>Bei offenem Menü läuft der Stream in Hauptmenü und Lobby weiter; das Menü selbst fehlt dort. <strong>Add to OBS</strong> übergibt das Fenster ohne Suchen.</p><p class='note'>Die Pausentaste ist jetzt F5, weil F7 auch ein Host-Werkzeug öffnet. Steht in deiner Config noch der alte Standard, wird er einmal umgestellt, eine selbst gewählte Taste bleibt.</p>"
+          }
+        },
+        {
+          id: "still-110",
+          title: { en: "Fewer still images", de: "Weniger Standbilder" },
+          summary: {
+            en: "Scene changes keep the last public picture for at most one second.",
+            de: "Beim Szenenwechsel bleibt das letzte öffentliche Bild, höchstens eine Sekunde."
+          },
+          body: {
+            en: "<p>\"Stream paused\" is only shown when you paused it yourself, otherwise the still image says \"One moment\".</p>",
+            de: "<p>\"Stream paused\" steht nur da, wenn du selbst pausiert hast, sonst sagt das Standbild \"One moment\".</p>"
+          }
+        },
+        {
+          id: "viewers-110",
+          title: { en: "What viewers no longer see", de: "Was Zuschauer nicht mehr sehen" },
+          summary: {
+            en: "Your own transformation, a changed vision radius, role flashes and displays nobody registered.",
+            de: "Deine eigene Verwandlung, eine veränderte Sicht, Rollenblitze und nicht angemeldete Anzeigen."
+          },
+          body: {
+            en: "<ul><li><strong>Your figure</strong> keeps its normal look with its pet while you are transformed or invisible (Ninja, Morphling, Werewolf, Hunter, Copycat, Skinwalker, Scout, Shade, Xenomorph).</li><li><strong>Vision</strong> is always that of a crewmate, also in a werewolf night. Colorblind stays private.</li><li><strong>Map and flashes:</strong> marks of single roles, role flashes and \"Lights are out\" are missing.</li><li><strong>Task list:</strong> roles that lose their tasks keep the list they were given.</li><li><strong>Unknown displays</strong> of other mods on the HUD and the map are left out during a round, the log names each of them once.</li></ul>",
+            de: "<ul><li><strong>Deine Figur</strong> behält ihr gewöhnliches Aussehen samt Pet, solange du verwandelt oder unsichtbar bist (Ninja, Morphling, Werewolf, Hunter, Copycat, Skinwalker, Scout, Shade, Xenomorph).</li><li><strong>Die Sicht</strong> ist immer die eines Crewmates, auch in der Werwolf-Nacht. Colorblind bleibt privat.</li><li><strong>Karte und Blitze:</strong> Marken einzelner Rollen, Rollenblitze und \"Lights are out\" fehlen.</li><li><strong>Aufgabenliste:</strong> Rollen, die ihre Aufgaben verlieren, behalten im Stream die zugeteilte Liste.</li><li><strong>Unbekannte Anzeigen</strong> anderer Mods am HUD und auf der Karte fehlen in der Runde, das Log nennt jede einmal.</li></ul>"
+          }
+        },
+        {
+          id: "nightfall-110",
+          title: { en: "With Nightfall", de: "Mit Nightfall" },
+          summary: {
+            en: "While you play in 3D the stream shows the normal view from above.",
+            de: "Spielst du in 3D, zeigt der Stream die gewöhnliche Sicht von oben."
+          },
+          body: {
+            en: "<p>With the vision radius of a crewmate and without role buttons, with every version of <a href='nightfall.html'>Unknown's Nightfall</a>.</p>",
+            de: "<p>Mit der Sichtweite eines Crewmates und ohne Rollenknöpfe, mit jeder Version von <a href='nightfall.html'>Unknown's Nightfall</a>.</p>"
+          }
+        },
+        {
+          id: "api-110",
+          title: { en: "For mod authors: AppDomain names", de: "Für Mod-Autoren: AppDomain-Namen" },
+          summary: {
+            en: "Register private displays without a reference to Smokescreen.",
+            de: "Private Anzeigen anmelden, ohne auf Smokescreen zu verweisen."
+          },
+          body: {
+            en: "<p><code>UnknownsSmokescreen.HideTree</code> and <code>UnknownsSmokescreen.HideRenderer</code> take a GameObject or a Renderer, <code>UnknownsSmokescreen.MutePrivateSounds</code> tells you whether private sounds should stay silent. The table is in the README of the repository.</p>",
+            de: "<p><code>UnknownsSmokescreen.HideTree</code> und <code>UnknownsSmokescreen.HideRenderer</code> nehmen ein GameObject oder einen Renderer, <code>UnknownsSmokescreen.MutePrivateSounds</code> sagt, ob private Töne stumm bleiben sollen. Die Tabelle steht in der README des Repos.</p>"
+          }
+        },
+        {
+          id: "updater-110",
+          title: { en: "Smokescreen updates itself", de: "Smokescreen aktualisiert sich selbst" },
+          summary: {
+            en: "Through the Mod Manager, or with a button in the main menu.",
+            de: "Über den Mod Manager oder mit einem Knopf im Hauptmenü."
+          },
+          body: {
+            en: "<p>Versions up to 1.0.1.4 have no updater. With <a href='useful.html'>Forgotten Fixes</a> 1.9.0 they still get the update, without it you change to 1.1.0 once by hand.</p>",
+            de: "<p>Fassungen bis 1.0.1.4 haben keinen Updater. Mit <a href='useful.html'>Forgotten Fixes</a> 1.9.0 bekommen sie das Update trotzdem, ohne muss man einmal von Hand auf 1.1.0 wechseln.</p>"
           }
         }
       ]
