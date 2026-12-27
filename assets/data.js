@@ -520,7 +520,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "1.9.0",
+  version: "1.10.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/Useful-TOR-stuff",
   download: "https://github.com/DaUnknown-0/Useful-TOR-stuff/releases/latest",
@@ -2071,6 +2071,19 @@ const USEFUL = {
           body: {
             en: "<p>An in-game UI listing the installed companion mods, their versions, update status, and per-mod enable/disable toggles. Asset-cached, so repeatedly opening it or toggling no longer leaks textures, sprites, or materials.</p><p>Since 1.1.0 it also has an <strong>Update All</strong> header button (sequential, with a summary line) and shows each updatable mod's <strong>release notes</strong> in its entry — both from the already-fetched GitHub JSON (no extra API calls), and both degrade gracefully for older installed updaters that lack the new hooks.</p>",
             de: "<p>Eine In-Game-UI, die die installierten Begleit-Mods, ihre Versionen, den Update-Status und Per-Mod-Enable/Disable-Toggles auflistet. Asset-gecacht, sodass wiederholtes Öffnen oder Umschalten keine Texturen, Sprites oder Materialien mehr leakt.</p><p>Seit 1.1.0 gibt es zudem einen <strong>Update-All</strong>-Header-Button (sequentiell, mit Zusammenfassungs-Zeile) und die Anzeige der <strong>Release Notes</strong> jedes aktualisierbaren Mods in seinem Eintrag — beides aus dem bereits geladenen GitHub-JSON (keine zusätzlichen API-Calls) und beides degradiert sauber für ältere installierte Updater ohne die neuen Hooks.</p>"
+          }
+        },
+        {
+          id: "rust-test-version",
+          title: { en: "Rust test version", de: "Rust-Testversion" },
+          badges: [{ en: "since 1.10.0", de: "seit 1.10.0" }],
+          summary: {
+            en: "A button that switches to the Rust version of the mods and back, with the next start.",
+            de: "Ein Knopf, der mit dem nächsten Start auf die Rust-Fassung der Mods umstellt und wieder zurück."
+          },
+          body: {
+            en: "<p>The mods are being rebuilt in the programming language Rust, so that they load faster and use less memory. Since 1.10.0 the Mod Manager has the button <strong>Rust Test Version</strong> right below <strong>Test Versions</strong>. Turned on, every mod that already exists in Rust runs in Rust after the next start; turned off, the original mods are back after the next start. The window names the mods that switch and the ones that stay as they are, and your settings stay in both directions.</p><ul><li><strong>Test Versions</strong> has to be on, or switched on for the next start. Otherwise the button is grey and says why. Turning test versions off also turns the Rust version off.</li><li>The first test version, 1.10.0.1, contains Forgotten Fixes. The other mods stay as they are and follow one by one.</li><li>Rust versions are numbered <code>1.10.0.X</code> and have a repository of their own: <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. They never arrive as a normal update, only through this button.</li><li>Every file is checked by size and checksum first. If the game does not reach the main menu with the Rust version, or a file is damaged, the original mods are active again at the next start, and the Mod Manager says why.</li><li>All players in a lobby need exactly the same Rust version.</li><li>The Rust version exists for the 32-bit game only (Steam, itch.io).</li></ul>",
+            de: "<p>Die Mods werden in der Programmiersprache Rust neu gebaut, damit sie schneller laden und weniger Speicher brauchen. Seit 1.10.0 hat der Mod Manager direkt unter <strong>Testversionen</strong> den Knopf <strong>Rust-Testversion</strong>. Eingeschaltet laufen nach dem nächsten Start alle Mods in Rust, die es dort schon gibt; ausgeschaltet sind nach dem nächsten Start die Original-Mods zurück. Das Fenster nennt, welche Mods wechseln und welche bleiben, und deine Einstellungen bleiben in beide Richtungen.</p><ul><li>Die <strong>Testversionen</strong> müssen an sein oder für den nächsten Start eingeschaltet. Sonst ist der Knopf grau und sagt, warum. Testversionen aus schaltet auch die Rust-Fassung aus.</li><li>Die erste Testversion 1.10.0.1 enthält Forgotten Fixes. Die übrigen Mods bleiben, wie sie sind, und folgen nach und nach.</li><li>Rust-Versionen heißen <code>1.10.0.X</code> und haben ein eigenes Repository: <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. Sie kommen nie als normales Update, nur über diesen Knopf.</li><li>Jede Datei wird vorher über Größe und Prüfsumme geprüft. Erreicht das Spiel mit der Rust-Fassung das Hauptmenü nicht oder ist eine Datei beschädigt, sind beim nächsten Start wieder die Original-Mods aktiv, und der Mod Manager nennt den Grund.</li><li>Alle Spieler einer Lobby brauchen exakt dieselbe Rust-Version.</li><li>Die Rust-Fassung gibt es nur für das 32-Bit-Spiel (Steam, itch.io).</li></ul>"
           }
         },
         {
