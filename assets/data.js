@@ -171,7 +171,7 @@ const CHANCE = {
   key: "chance",
   name: "Chance Modifier",
   fullName: { en: "TOR — Unknown Chaos (Chance Modifier)", de: "TOR — Unknown Chaos (Chance Modifier)" },
-  version: "1.4.0",
+  version: "1.5.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/TOR-Chance",
   download: "https://github.com/DaUnknown-0/TOR-Chance/releases/latest",
@@ -506,6 +506,40 @@ const CHANCE = {
           body: {
             en: "<p>The RPCs that re-roll stats, reassign roles, and activate the modifier (<strong>SetValues (200)</strong>, <strong>ChaosReassign (201)</strong> and <strong>Activation (250)</strong>) are accepted only when the sender is the lobby host (<code>OwnerId == HostId</code>). Non-host senders are logged and the RPC is consumed. The version handshake (RPC 251) stays open to all clients by design.</p><p>Since 1.3.1 every incoming message is also checked against its real sender, and the updater only replaces the plugin with a real plugin file and gives up after a timeout.</p>",
             de: "<p>Die RPCs, die Stats neu auslosen, Rollen neu zuweisen und den Modifier aktivieren (<strong>SetValues (200)</strong>, <strong>ChaosReassign (201)</strong> und <strong>Activation (250)</strong>) werden nur akzeptiert, wenn der Sender der Lobby-Host ist (<code>OwnerId == HostId</code>). Nicht-Host-Sender werden geloggt und der RPC verworfen. Der Version-Handshake (RPC 251) bleibt bewusst für alle Clients offen.</p><p>Seit 1.3.1 wird außerdem jede eingehende Nachricht gegen ihren echten Absender geprüft, und der Updater ersetzt das Plugin nur durch eine echte Plugin-Datei und gibt nach einer Zeitgrenze auf.</p>"
+          }
+        }
+      ]
+    },
+    {
+      id: "news-150",
+      title: { en: "Changes in 1.5.0", de: "Änderungen in 1.5.0" },
+      intro: {
+        en: "Two new sounds and the safer updater the other mods already have. Rules, chances and options are unchanged.",
+        de: "Zwei neue Klänge und der sicherere Updater, den die anderen Mods schon haben. Regeln, Chancen und Optionen sind unverändert."
+      },
+      entries: [
+        {
+          id: "sounds-150",
+          title: { en: "New sounds", de: "Neue Klänge" },
+          summary: {
+            en: "Both sounds of the mod are made from real recordings now.",
+            de: "Beide Klänge der Mod stammen jetzt aus echten Aufnahmen."
+          },
+          body: {
+            en: "<ul><li><strong>The modifier activates:</strong> rolling dice and a music box.</li><li><strong>Chaos changes your role:</strong> dice, a slot machine and a short burst of magic.</li></ul><p>They are as long and about as loud as the old ones. All recordings are CC0, the list is in <code>SOUNDS.md</code>.</p>",
+            de: "<ul><li><strong>Der Modifier wird aktiv:</strong> rollende Würfel und eine Spieluhr.</li><li><strong>Chaos ändert deine Rolle:</strong> Würfel, ein Spielautomat und ein kurzer Zauberwindstoß.</li></ul><p>Sie sind so lang und etwa so laut wie die alten. Alle Aufnahmen sind CC0, die Liste steht in <code>SOUNDS.md</code>.</p>"
+          }
+        },
+        {
+          id: "updates-150",
+          title: { en: "Safer updates", de: "Sicherere Updates" },
+          summary: {
+            en: "Every download is checked with a checksum, may take as long as it needs, and a failed update never leaves you without the mod.",
+            de: "Jeder Download wird mit einer Prüfsumme verglichen, darf so lange dauern, wie er braucht, und ein fehlgeschlagenes Update lässt dich nie ohne die Mod zurück."
+          },
+          body: {
+            en: "<ul><li><strong>Checksum:</strong> since 1.5.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
+            de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.5.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
           }
         }
       ]
@@ -6791,7 +6825,7 @@ const HALLOWEEN = {
   key: "halloween",
   name: "Unknown's Halloween",
   fullName: { en: "Unknown's Halloween: costumes, kill scenes, candy and haunted maps", de: "Unknown's Halloween: Kostüme, Kill-Szenen, Süßigkeiten und Spukkarten" },
-  version: "1.3.0",
+  version: "1.4.0",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/UnknownsHalloween",
   download: "https://github.com/DaUnknown-0/UnknownsHalloween/releases/latest",
@@ -7620,7 +7654,7 @@ const HALLOWEEN = {
               ["Mephisto", "Demon with poison: death after 6 s or at the meeting, green body."],
               ["Cthulhu", "Demon with stormfire like lightning."],
               ["Shadow Pact", "A page that only Impostors see. Once per game it absorbs one demonic attack before the next meeting."]
-            ]) + "<p>Every being has its own voice lines and stingers. You can put your own sounds into <code>BepInEx\\config\\UnknownsHalloween\\sounds\\summon_&lt;being&gt;.wav</code> (or <code>.ogg</code>) to replace them.</p><p><strong>Kill scenes (1.1.5).</strong> Whoever dies to a being sees its own scene, rendered in Blender (120 frames, 1280 x 800, 24 fps): Diablo burns the victim with a jet of flame, Baal's tentacles and a pillar of fire, Mephisto's poison fog, Cthulhu's lightning in a thunderstorm, and the restless ghost that comes through the wall and passes through the victim. The scenes are downloaded in the background; until they are there, the old pentagram scene plays.</p>",
+            ]) + "<p>Every being has its own voice lines and stingers. You can put your own sounds into <code>BepInEx\\config\\UnknownsHalloween\\sounds\\summon_&lt;being&gt;.wav</code> (or <code>.ogg</code>) to replace them.</p><p><strong>Kill scenes (redrawn in 1.4.0).</strong> Whoever dies to a being sees its own scene, drawn by hand (120 frames, 1280 x 800, 24 fps), with their own character as the victim: Diablo burns the victim with a jet of flame, Baal's tentacles and a pillar of fire, Mephisto's poison fog, Cthulhu's lightning in a thunderstorm, and the restless ghost that comes through the wall and passes through the victim. The scenes are downloaded in the background; until they are there, the old pentagram scene plays.</p>",
             de: "<p><strong>Das Buch.</strong> Auf dem Lesetisch der Long Library (<strong>READ</strong>). Höchstens die Hälfte der Spieler darf es lesen; der Host vergibt die Erlaubnis als geheime Aufgabenzeile in der Aufgabenliste. Es beginnt mit einer Seite, die den Kerzenkreis mit seinen Nummern zeigt (1 oben, dann im Uhrzeigersinn, wie im Seance Parlour); die Warnung hat eine eigene Seite mit dem Poltergeist. Auf Hard steht ein zweites, verstecktes Buch im Arbeitszimmer (Study).</p><p><strong>Die Kerzen.</strong> Das Pentagramm im Seance Parlour hat fünf Kerzen (<strong>LIGHT</strong>). Wer sie anzündet, ist egal, der Host merkt sich die Reihenfolge, und wer die fünfte anzündet, beschwört. <em>Summoning Circle</em> (ID 1954) legt die Regeln fest:</p><ul><li><strong>Easy</strong> (Standard): Eine feste Reihenfolge ruft ein gutes Wesen (Tyrael, Castiel oder Bobby, gewürfelt), jede andere einen Dämon.</li><li><strong>Hard</strong>: Jedes Wesen hat seine eigene Reihenfolge auf den Buchseiten; Castiel und Bobby stehen im versteckten zweiten Buch. Jede andere Reihenfolge ruft einen gewürfelten Dämon.</li><li><strong>Off</strong>: das alte Ritual. Brennen alle fünf Kerzen, steht der Dämon des Kreises auf.</li></ul><p>Wer beschwört, ohne ein Buch gelesen zu haben, ruft einen ruhelosen Geist (4 s, seit 1.1.3 mit eigenem Bild). <em>Summoning Without Reading</em> (ID 1957) bestimmt, was der tut: <strong>Instant Kill</strong> (Standard, die Leiche liegt in zwei Hälften) oder <strong>No Kill</strong> (ein harmloser Auftritt).</p>" + tbl(["Wesen", "Wirkung (bleibt 25 s auf dem Bildschirm)"], [
               ["Tyrael", "Rüstung für Crew und Neutrale bis zum nächsten Meeting: Sie hält einen Angriff auf und zerbricht dann. Der Gerettete liest <em>Your armour stopped an attack. It is broken now.</em> (zuverlässig seit 1.2.0)."],
               ["Castiel", "Gnade für Crew und Neutrale: Schutz vor dem nächsten Rauswurf."],
@@ -7629,7 +7663,7 @@ const HALLOWEEN = {
               ["Mephisto", "Dämon mit Gift: Tod nach 6 s oder beim Meeting, grüne Leiche."],
               ["Cthulhu", "Dämon mit Sturmfeuer wie ein Blitz."],
               ["Shadow Pact", "Eine Seite, die nur Impostoren sehen. Einmal pro Spiel schluckt er einen dämonischen Angriff vor dem nächsten Meeting."]
-            ]) + "<p>Jedes Wesen hat eigene Sprachzeilen und Stinger. Eigene Klänge kannst du nach <code>BepInEx\\config\\UnknownsHalloween\\sounds\\summon_&lt;Wesen&gt;.wav</code> (oder <code>.ogg</code>) legen, um sie zu ersetzen.</p><p><strong>Kill-Szenen (1.1.5).</strong> Wer durch ein Wesen stirbt, sieht dessen eigene Szene, in Blender gerendert (120 Bilder, 1280 x 800, 24 fps): Diablo verbrennt das Opfer mit einem Feuerstrahl, Baals Tentakel und eine Feuersäule, Mephistos Giftnebel, Cthulhus Blitze im Gewitter und der ruhelose Geist, der durch die Wand kommt und durch das Opfer hindurchfährt. Die Szenen laden im Hintergrund; bis sie da sind, läuft die alte Pentagramm-Szene.</p>"
+            ]) + "<p>Jedes Wesen hat eigene Sprachzeilen und Stinger. Eigene Klänge kannst du nach <code>BepInEx\\config\\UnknownsHalloween\\sounds\\summon_&lt;Wesen&gt;.wav</code> (oder <code>.ogg</code>) legen, um sie zu ersetzen.</p><p><strong>Kill-Szenen (neu gezeichnet in 1.4.0).</strong> Wer durch ein Wesen stirbt, sieht dessen eigene Szene, von Hand gezeichnet (120 Bilder, 1280 x 800, 24 fps), mit der eigenen Figur als Opfer: Diablo verbrennt das Opfer mit einem Feuerstrahl, Baals Tentakel und eine Feuersäule, Mephistos Giftnebel, Cthulhus Blitze im Gewitter und der ruhelose Geist, der durch die Wand kommt und durch das Opfer hindurchfährt. Die Szenen laden im Hintergrund; bis sie da sind, läuft die alte Pentagramm-Szene.</p>"
           }
         },
         {
@@ -8111,6 +8145,40 @@ const HALLOWEEN = {
           body: {
             en: "<ul><li><strong>Checksum:</strong> since 1.3.0 every release has a file <code>.dll.sha256</code> next to the DLL. The updater compares it before the new file is swapped in. If you install by hand you only need the DLL; <code>Get-FileHash</code> in PowerShell shows the same value.</li><li><strong>Slow connections:</strong> no time limit any more. A download only stops when nothing arrives for 45 seconds.</li><li><strong>If an update fails,</strong> your previous version stays. After a successful update the old file lies next to the new one as <code>.dll.old</code> until the next start.</li><li><strong>Full versions are found</strong> even if many test versions were published after them. Test versions are only offered when <em>Test versions</em> is switched on in the Mod Manager.</li></ul>",
             de: "<ul><li><strong>Prüfsumme:</strong> Seit 1.3.0 liegt neben der DLL jedes Releases eine Datei <code>.dll.sha256</code>. Der Updater vergleicht sie, bevor die neue Datei getauscht wird. Wer von Hand installiert, braucht nur die DLL; <code>Get-FileHash</code> in der PowerShell zeigt denselben Wert.</li><li><strong>Langsame Leitungen:</strong> keine Zeitgrenze mehr. Ein Download bricht erst ab, wenn 45 Sekunden lang nichts ankommt.</li><li><strong>Schlägt ein Update fehl,</strong> bleibt deine vorige Version stehen. Nach einem gelungenen Update liegt die alte Datei bis zum nächsten Start als <code>.dll.old</code> daneben.</li><li><strong>Vollversionen werden gefunden,</strong> auch wenn danach viele Testversionen erschienen sind. Testversionen gibt es nur mit eingeschaltetem <em>Test versions</em> im Mod Manager.</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      id: "news-140",
+      title: { en: "Changes in 1.4.0", de: "Änderungen in 1.4.0" },
+      intro: {
+        en: "Everything around the summoning circle is drawn by hand now, and you see your own character in the kill scenes.",
+        de: "Alles rund um den Beschwörungskreis ist jetzt von Hand gezeichnet, und in den Kill-Szenen siehst du deine eigene Figur."
+      },
+      entries: [
+        {
+          id: "own-figure-140",
+          title: { en: "You are in the kill scene", de: "Du bist in der Kill-Szene" },
+          summary: {
+            en: "The victim is your real character, with your colour, hat, skin and visor.",
+            de: "Das Opfer ist deine echte Figur, mit deiner Farbe, deinem Hut, Skin und Visier."
+          },
+          body: {
+            en: "<p>This applies to the six scenes of the summoned beings: Diablo, Mephisto, Baal, Cthulhu, the restless ghost and the demon of the candle circle. Before, the scenes showed a rendered figure that only had the right colour. Costume kill scenes stay as they are.</p>",
+            de: "<p>Das gilt für die sechs Szenen der beschworenen Wesen: Diablo, Mephisto, Baal, Cthulhu, der ruhelose Geist und der Dämon des Kerzenkreises. Bisher zeigten die Szenen eine gerenderte Figur, bei der nur die Farbe stimmte. Die Kill-Szenen der Kostüme bleiben, wie sie sind.</p>"
+          }
+        },
+        {
+          id: "drawn-beings-140",
+          title: { en: "Beings and circle redrawn", de: "Wesen und Kreis neu gezeichnet" },
+          summary: {
+            en: "Six kill scenes, all eight beings and the circle on the floor, drawn in the style of the game.",
+            de: "Sechs Kill-Szenen, alle acht Wesen und der Kreis auf dem Boden, gezeichnet im Stil des Spiels."
+          },
+          body: {
+            en: "<ul><li><strong>Beings on Hollowmere Manor:</strong> each with entrance, attack or blessing, and exit.</li><li><strong>Cthulhu's lightning</strong> comes from his hand and hits the victim. The other bolts strike the ring beside him.</li><li><strong>Bodies</strong> turn black when the beam reaches them and start to smoke when it is over.</li><li><strong>The circle</strong> fades out when the candles go out, and the demon of the candle circle stands exactly in its middle, at Ravenhollow Cemetery too.</li></ul><p>Rules, options, sounds and voices are unchanged. After the update, about 120 MB of pictures are loaded once; the main menu shows how much is still missing.</p>",
+            de: "<ul><li><strong>Wesen auf Hollowmere Manor:</strong> jedes mit Auftritt, Angriff oder Segen und Abgang.</li><li><strong>Cthulhus Blitz</strong> kommt aus seiner Hand und trifft das Opfer. Die übrigen Blitze schlagen neben ihm in den Ring.</li><li><strong>Leichen</strong> werden schwarz, wenn der Strahl sie erreicht, und rauchen erst, wenn er vorbei ist.</li><li><strong>Der Kreis</strong> verglüht, wenn die Kerzen ausgehen, und der Dämon des Kerzenkreises steht genau in der Mitte, auch auf Ravenhollow Cemetery.</li></ul><p>Regeln, Optionen, Klänge und Stimmen sind unverändert. Nach dem Update werden einmal rund 120 MB Bilder geladen; das Hauptmenü zeigt, wie viel noch fehlt.</p>"
           }
         }
       ]
