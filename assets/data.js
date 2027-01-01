@@ -554,7 +554,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "2.0.0",
+  version: "2.0.1",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/FF-rust",
   download: "https://github.com/DaUnknown-0/FF-rust/releases/latest",
