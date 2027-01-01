@@ -8309,7 +8309,7 @@ const COLDCASE = {
   key: "coldcase",
   name: "Unknown's Cold Case",
   fullName: { en: "Unknown's Cold Case: winter maps, Christmas Cookies and December lobbies", de: "Unknown's Cold Case: Winterkarten, Christmas Cookies und Dezember-Lobbys" },
-  version: "2.0.0",
+  version: "2.0.1",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/ColdCase-rust",
   download: "https://github.com/DaUnknown-0/ColdCase-rust/releases/latest",
@@ -8939,6 +8939,19 @@ const COLDCASE = {
           body: {
             en: "<p>The rockets become more towards midnight. Ten seconds before it everything goes quiet, a countdown runs (clock of your own computer), and a sparkler writes \"Happy New Year!\". In the lobby everybody sees the same rockets. In trains and houses there are none, a meeting hides them, and in a round they are quiet enough that you still hear steps and vents. \"Reduce flashing\" calms them down. Main menu, all outdoor maps and the winners since 2.0.0.</p>" + tbl(["Option", "ID", "Default"], [["New Year Fireworks", "2246", "On"]]),
             de: "<p>Gegen Mitternacht werden die Raketen mehr. Zehn Sekunden vorher wird alles still, ein Countdown läuft (Uhr des eigenen Rechners), und eine Wunderkerze schreibt „Happy New Year!“. In der Lobby sehen alle dieselben Raketen. In Zügen und Häusern gibt es keine, ein Meeting blendet sie aus, und in der Runde sind sie so leise, dass man Schritte und Vents weiter hört. „Reduce flashing“ macht sie ruhiger. Hauptmenü, alle Karten im Freien und die Gewinner seit 2.0.0.</p>" + tbl(["Option", "ID", "Standard"], [["New Year Fireworks", "2246", "On"]])
+          }
+        },
+        {
+          id: "vip-fireworks",
+          title: { en: "Fireworks when a VIP dies", de: "Feuerwerk beim Tod eines VIP" },
+          badges: [{ en: "since 2.0.1", de: "seit 2.0.1" }],
+          summary: {
+            en: "A crown and rockets take the place of the flat flash of The Other Roles, in the same colour and in the same moment.",
+            de: "Eine Krone und Raketen ersetzen den flachen Blitz von The Other Roles, in derselben Farbe und im selben Moment."
+          },
+          body: {
+            en: "<p>The crown opens in the middle of the screen, a big burst left and right of it, more rockets follow for about five seconds. Everybody sees them at the same time and in the same place of the own screen, so they tell as much as the flash did and not where it happened. With \"Show Team Color\" of The Other Roles they are white for a Crewmate, red for an Impostor and blue for a neutral role, without it golden. Like the flash they only come with a kill, not with a vote or a guess. The King of Unknown's Collection gets golden ones while he wears his crown (\"King Is Always The VIP\"). A meeting sends them away. They work the whole year.</p>" + tbl(["Option", "ID", "Default"], [["Fireworks When A VIP Dies", "2248", "On"]]) + "<p class='note'>The option belongs to the host. Switched off, everybody gets the flash of The Other Roles. The stream window of Unknown's Smokescreen shows the fireworks.</p>",
+            de: "<p>Die Krone geht in der Bildmitte auf, links und rechts davon je eine große Kugel, danach folgen etwa fünf Sekunden lang weitere Raketen. Alle sehen sie gleichzeitig und an derselben Stelle des eigenen Bildschirms, sie verraten also so viel wie der Blitz und nicht, wo es passiert ist. Mit „Show Team Color“ von The Other Roles sind sie weiß für Crewmates, rot für Impostors und blau für neutrale Rollen, ohne die Option gold. Wie den Blitz gibt es sie nur bei einem Kill, nicht bei einer Abstimmung oder einem Guess. Der King aus Unknown's Collection bekommt goldenes, solange er seine Krone trägt („King Is Always The VIP“). Ein Meeting räumt es ab. Das Feuerwerk läuft das ganze Jahr.</p>" + tbl(["Option", "ID", "Standard"], [["Fireworks When A VIP Dies", "2248", "On"]]) + "<p class='note'>Die Option gehört dem Host. Ist sie aus, bekommen alle den Blitz von The Other Roles. Das Stream-Fenster von Unknown's Smokescreen zeigt das Feuerwerk.</p>"
           }
         },
         {
