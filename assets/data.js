@@ -554,7 +554,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "2.0.2",
+  version: "2.0.3",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/FF-rust",
   download: "https://github.com/DaUnknown-0/FF-rust/releases/latest",
@@ -2121,6 +2121,19 @@ const USEFUL = {
           }
         },
         {
+          id: "tor-choice",
+          title: { en: "The Other Roles in C# or in Rust", de: "The Other Roles in C# oder in Rust" },
+          badges: [{ en: "since 2.0.3", de: "seit 2.0.3" }],
+          summary: {
+            en: "A button in the Mod Manager chooses between the original of its team and our Rust version. Everybody in a lobby needs the same one.",
+            de: "Ein Knopf im Mod Manager wählt zwischen dem Original seines Teams und unserer Rust-Fassung. In einer Lobby brauchen alle dasselbe."
+          },
+          body: {
+            en: "<p>The button <strong>Use C#</strong> or <strong>Use Rust</strong> is on the card of The Other Roles in the Mod Manager. It asks first, then the game restarts by itself. All other mods stay as they are, they run in Rust with both.</p><ul><li><strong>Everybody in a lobby needs the same one.</strong> The normal The Other Roles without our mods is always C#. Otherwise the host can not start (\"has a modified version of TOR\").</li><li><strong>C#</strong> is exactly the file its team released (4.8.0). If it is missing on your computer, the Mod Manager fetches it first and checks it.</li><li><strong>Without a choice</strong> The Other Roles stays in C# as long as you only have mods that nobody else needs: Host Tools and Unknown's Smokescreen. With any other of our mods it runs in Rust.</li><li>Your choice stays until you change it, also after updates.</li><li>If an installed C# mod needs the original, the button tells you which one.</li></ul>",
+            de: "<p>Der Knopf <strong>Use C#</strong> oder <strong>Use Rust</strong> sitzt im Mod Manager auf der Karte von The Other Roles. Er fragt erst nach, dann startet das Spiel von selbst neu. Alle anderen Mods bleiben, wie sie sind, sie laufen mit beiden Fassungen in Rust.</p><ul><li><strong>In einer Lobby brauchen alle dasselbe.</strong> Das normale The Other Roles ohne unsere Mods ist immer C#. Sonst kann der Host nicht starten („has a modified version of TOR“).</li><li><strong>C#</strong> ist genau die Datei, die sein Team veröffentlicht hat (4.8.0). Fehlt sie auf deinem Rechner, holt der Mod Manager sie vorher und prüft sie.</li><li><strong>Ohne Auswahl</strong> bleibt The Other Roles in C#, solange du nur Mods hast, die sonst niemand braucht: Host Tools und Unknown's Smokescreen. Mit jeder anderen unserer Mods läuft es in Rust.</li><li>Deine Auswahl bleibt, bis du sie änderst, auch nach Updates.</li><li>Braucht eine installierte C#-Mod das Original, sagt der Knopf, welche es ist.</li></ul>"
+          }
+        },
+        {
           id: "rust",
           title: { en: "All mods in Rust", de: "Alle Mods in Rust" },
           badges: [{ en: "since 2.0.0", de: "seit 2.0.0" }],
@@ -2129,8 +2142,8 @@ const USEFUL = {
             de: "Seit 2.0.0 sind unsere Mods in Rust geschrieben. Neue Versionen gibt es nur noch in Rust."
           },
           body: {
-            en: "<p>All our mods and The Other Roles itself have been rebuilt in the programming language Rust, with the same settings and setting codes. The switch <strong>Rust Test Version</strong> in the Mod Manager is gone, there is nothing left to choose.</p><ul><li><strong>Measured</strong> with all mods on one computer: 6.7 instead of 20.8 seconds until the main menu, 459 instead of 375 pictures per second, 704 instead of 915 MB of memory and 710 instead of 2,330 MB on the graphics card in a round.</li><li><strong>The change goes by itself.</strong> The last C# versions fetch the Rust versions of all installed mods in the background, a message in the main menu asks for a restart, and the next start uses them. Your settings stay.</li><li><strong>Nothing can get lost.</strong> Every file is checked by size and checksum first, and the C# mods are only set aside. If a start does not reach the main menu, they are back at the next one. The same version is then not tried again by itself, a newer one is.</li><li><strong>Every mod has its own repository and its own releases</strong>, for example <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. The Mod Manager looks there and updates each mod by itself.</li><li><strong>Playing together:</strong> every mod you both have needs the same version, and a mod in Rust only fits the same mod in Rust. Different mods may have different numbers. When something does not fit, the host sees the player, the mod and both versions and can not start, and the player gets a minute to fetch the version of the host in the lobby.</li><li>Pictures and sounds of The Other Roles are taken from your own copy, so the original stays installed.</li><li>Nightfall in Rust still is a test version.</li><li>The Rust versions are for the 32-bit game (Steam, itch.io). In the 64-bit game (Epic Games, Microsoft Store) the last C# versions stay.</li></ul>",
-            de: "<p>Alle unsere Mods und The Other Roles selbst sind in der Programmiersprache Rust neu gebaut, mit denselben Einstellungen und Einstellungscodes. Der Schalter <strong>Rust-Testversion</strong> im Mod Manager ist weg, es gibt nichts mehr auszuwählen.</p><ul><li><strong>Gemessen</strong> mit allen Mods auf einem Rechner: 6,7 statt 20,8 Sekunden bis ins Hauptmenü, 459 statt 375 Bilder pro Sekunde, 704 statt 915 MB Speicher und 710 statt 2.330 MB auf der Grafikkarte in der Runde.</li><li><strong>Der Umstieg geht von selbst.</strong> Die letzten C#-Versionen holen im Hintergrund die Rust-Fassungen aller installierten Mods, eine Meldung im Hauptmenü bittet um einen Neustart, und der nächste Start nimmt sie. Deine Einstellungen bleiben.</li><li><strong>Nichts geht verloren.</strong> Jede Datei wird vorher nach Größe und Prüfsumme geprüft, und die C#-Mods werden nur beiseitegelegt. Erreicht ein Start das Hauptmenü nicht, sind sie beim nächsten wieder da. Dieselbe Version wird dann nicht von selbst noch einmal versucht, eine neuere schon.</li><li><strong>Jede Mod hat ihr eigenes Repository und eigene Releases</strong>, zum Beispiel <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. Dort schaut der Mod Manager nach und aktualisiert jede Mod einzeln.</li><li><strong>Zusammen spielen:</strong> Jede Mod, die ihr beide habt, braucht dieselbe Version, und eine Mod in Rust passt nur zu derselben Mod in Rust. Verschiedene Mods dürfen verschiedene Nummern haben. Passt etwas nicht, sieht der Host Spieler, Mod und beide Versionen und kann nicht starten, und der Spieler hat in der Lobby eine Minute, um die Version des Hosts zu holen.</li><li>Bilder und Klänge von The Other Roles kommen aus deiner eigenen Kopie, das Original bleibt also installiert.</li><li>Nightfall ist in Rust noch eine Testversion.</li><li>Die Rust-Fassungen sind für das 32-Bit-Spiel (Steam, itch.io). Im 64-Bit-Spiel (Epic Games, Microsoft Store) bleiben die letzten C#-Versionen.</li></ul>"
+            en: "<p>All our mods and The Other Roles itself have been rebuilt in the programming language Rust, with the same settings and setting codes. The switch <strong>Rust Test Version</strong> in the Mod Manager is gone. What can be chosen is <strong>The Other Roles in C# or in Rust</strong>, see above.</p><ul><li><strong>Measured</strong> with all mods on one computer: 6.7 instead of 20.8 seconds until the main menu, 459 instead of 375 pictures per second, 704 instead of 915 MB of memory and 710 instead of 2,330 MB on the graphics card in a round.</li><li><strong>The change goes by itself.</strong> The last C# versions fetch the Rust versions of all installed mods in the background, a message in the main menu asks for a restart, and the next start uses them. Your settings stay.</li><li><strong>Nothing can get lost.</strong> Every file is checked by size and checksum first, and the C# mods are only set aside. If a start does not reach the main menu, they are back at the next one. The same version is then not tried again by itself, a newer one is.</li><li><strong>Every mod has its own repository and its own releases</strong>, for example <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. The Mod Manager looks there and updates each mod by itself.</li><li><strong>Playing together:</strong> every mod you both have needs the same version, and a mod in Rust only fits the same mod in Rust. Different mods may have different numbers. When something does not fit, the host sees the player, the mod and both versions and can not start, and the player gets a minute to fetch the version of the host in the lobby.</li><li>Pictures and sounds of The Other Roles are taken from your own copy, so the original stays installed.</li><li>Nightfall in Rust still is a test version.</li><li>The Rust versions are for the 32-bit game (Steam, itch.io). In the 64-bit game (Epic Games, Microsoft Store) the last C# versions stay.</li></ul>",
+            de: "<p>Alle unsere Mods und The Other Roles selbst sind in der Programmiersprache Rust neu gebaut, mit denselben Einstellungen und Einstellungscodes. Der Schalter <strong>Rust-Testversion</strong> im Mod Manager ist weg. Auswählen lässt sich nur noch <strong>The Other Roles in C# oder in Rust</strong>, siehe oben.</p><ul><li><strong>Gemessen</strong> mit allen Mods auf einem Rechner: 6,7 statt 20,8 Sekunden bis ins Hauptmenü, 459 statt 375 Bilder pro Sekunde, 704 statt 915 MB Speicher und 710 statt 2.330 MB auf der Grafikkarte in der Runde.</li><li><strong>Der Umstieg geht von selbst.</strong> Die letzten C#-Versionen holen im Hintergrund die Rust-Fassungen aller installierten Mods, eine Meldung im Hauptmenü bittet um einen Neustart, und der nächste Start nimmt sie. Deine Einstellungen bleiben.</li><li><strong>Nichts geht verloren.</strong> Jede Datei wird vorher nach Größe und Prüfsumme geprüft, und die C#-Mods werden nur beiseitegelegt. Erreicht ein Start das Hauptmenü nicht, sind sie beim nächsten wieder da. Dieselbe Version wird dann nicht von selbst noch einmal versucht, eine neuere schon.</li><li><strong>Jede Mod hat ihr eigenes Repository und eigene Releases</strong>, zum Beispiel <a href='https://github.com/DaUnknown-0/FF-rust'>FF-rust</a>. Dort schaut der Mod Manager nach und aktualisiert jede Mod einzeln.</li><li><strong>Zusammen spielen:</strong> Jede Mod, die ihr beide habt, braucht dieselbe Version, und eine Mod in Rust passt nur zu derselben Mod in Rust. Verschiedene Mods dürfen verschiedene Nummern haben. Passt etwas nicht, sieht der Host Spieler, Mod und beide Versionen und kann nicht starten, und der Spieler hat in der Lobby eine Minute, um die Version des Hosts zu holen.</li><li>Bilder und Klänge von The Other Roles kommen aus deiner eigenen Kopie, das Original bleibt also installiert.</li><li>Nightfall ist in Rust noch eine Testversion.</li><li>Die Rust-Fassungen sind für das 32-Bit-Spiel (Steam, itch.io). Im 64-Bit-Spiel (Epic Games, Microsoft Store) bleiben die letzten C#-Versionen.</li></ul>"
           }
         },
         {
@@ -9064,7 +9077,7 @@ const HOSTTOOLS = {
   key: "hosttools",
   name: "Host Tools",
   fullName: { en: "TOR - Host Tools", de: "TOR - Host Tools" },
-  version: "2.0.0",
+  version: "2.0.1",
   allClients: false,
   repo: "https://github.com/DaUnknown-0/HostTools-rust",
   download: "https://github.com/DaUnknown-0/HostTools-rust/releases/latest",
@@ -9139,6 +9152,19 @@ const HOSTTOOLS = {
           body: {
             en: "<p>An evil host was missing from the Snitch list in the meeting, because the host's room reached every client before TOR's reset. The host now sends the room again after the meeting starts. Config: <code>[Fixes] SnitchHostRoom</code> (on by default).</p>",
             de: "<p>Ein böser Host fehlte in der Snitch-Liste im Meeting, weil sein Raum bei jedem Client vor TORs Reset ankam. Der Host schickt seinen Raum jetzt nach dem Meeting-Start erneut. Config: <code>[Fixes] SnitchHostRoom</code> (standardmäßig an).</p>"
+          }
+        },
+        {
+          id: "original-tor",
+          title: { en: "Playing with friends who only have The Other Roles", de: "Mit Leuten spielen, die nur The Other Roles haben" },
+          badges: [{ en: "since 2.0.1", de: "seit 2.0.1" }],
+          summary: {
+            en: "The host's The Other Roles stays the original, so the round can start.",
+            de: "The Other Roles bleibt beim Host das Original, damit die Runde starten kann."
+          },
+          body: {
+            en: "<p>Only the host needs Host Tools. With 2.0.0 the host's The Other Roles was changed to Rust as well, and the start was blocked with \"has a modified version of TOR\". Since 2.0.1 it stays in C# as long as only Host Tools and Unknown's Smokescreen are installed. Whoever was changed over already gets the original back with the first start after the update.</p>",
+            de: "<p>Host Tools braucht nur der Host. Mit 2.0.0 wurde beim Host auch The Other Roles auf Rust umgestellt, und der Start war mit „has a modified version of TOR“ gesperrt. Seit 2.0.1 bleibt es in C#, solange nur Host Tools und Unknown's Smokescreen installiert sind. Wer schon umgestellt war, bekommt das Original mit dem ersten Start nach dem Update zurück.</p>"
           }
         },
         {
