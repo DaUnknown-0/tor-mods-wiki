@@ -554,7 +554,7 @@ const USEFUL = {
   key: "useful",
   name: "Forgotten Fixes",
   fullName: { en: "TOR - Forgotten Fixes", de: "TOR - Forgotten Fixes" },
-  version: "2.0.1",
+  version: "2.0.2",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/FF-rust",
   download: "https://github.com/DaUnknown-0/FF-rust/releases/latest",
@@ -2105,6 +2105,19 @@ const USEFUL = {
           body: {
             en: "<p>An in-game UI listing the installed companion mods, their versions, update status, and per-mod enable/disable toggles. Asset-cached, so repeatedly opening it or toggling no longer leaks textures, sprites, or materials.</p><p>Since 1.1.0 it also has an <strong>Update All</strong> header button (sequential, with a summary line) and shows each updatable mod's <strong>release notes</strong> in its entry — both from the already-fetched GitHub JSON (no extra API calls), and both degrade gracefully for older installed updaters that lack the new hooks.</p>",
             de: "<p>Eine In-Game-UI, die die installierten Begleit-Mods, ihre Versionen, den Update-Status und Per-Mod-Enable/Disable-Toggles auflistet. Asset-gecacht, sodass wiederholtes Öffnen oder Umschalten keine Texturen, Sprites oder Materialien mehr leakt.</p><p>Seit 1.1.0 gibt es zudem einen <strong>Update-All</strong>-Header-Button (sequentiell, mit Zusammenfassungs-Zeile) und die Anzeige der <strong>Release Notes</strong> jedes aktualisierbaren Mods in seinem Eintrag — beides aus dem bereits geladenen GitHub-JSON (keine zusätzlichen API-Calls) und beides degradiert sauber für ältere installierte Updater ohne die neuen Hooks.</p>"
+          }
+        },
+        {
+          id: "vanilla",
+          title: { en: "Enable Vanilla: the normal The Other Roles in one click", de: "Enable Vanilla: das normale The Other Roles mit einem Klick" },
+          badges: [{ en: "since 2.0.2", de: "seit 2.0.2" }],
+          summary: {
+            en: "Switches every mod off and plays the normal The Other Roles. Only the Mod Manager stays, in the main menu. Another click brings everything back.",
+            de: "Schaltet alle Mods aus und spielt das normale The Other Roles. Nur der Mod Manager bleibt, im Hauptmenü. Ein weiterer Klick bringt alles zurück."
+          },
+          body: {
+            en: "<p>The button <strong>Enable Vanilla</strong> is at the top of the Mod Manager. It asks first, then the game restarts by itself. What runs then is only The Other Roles 4.8.0, exactly the file its team released, with the two helpers that come with it. All our mods are off, and mods from other people as well. Forgotten Fixes is nothing but the Mod Manager in the main menu then: no fixes, no options and no Mod Sync in the lobby or in the round.</p><ul><li><strong>Nothing is deleted.</strong> The mods wait in <code>BepInEx/rust/aside</code> and <code>BepInEx/rust/original</code>. <strong>Disable Vanilla</strong> puts all of them back, with the same settings.</li><li><strong>It stays on</strong> until you switch it off, also after closing the game.</li><li><strong>A way out:</strong> if the game does not reach the main menu twice in a row, all mods come back by themselves.</li><li>If the normal The Other Roles is missing on your computer, the Mod Manager fetches it from the release of its team first and checks that it is exactly that file.</li></ul>",
+            de: "<p>Der Knopf <strong>Enable Vanilla</strong> sitzt oben im Mod Manager. Er fragt erst nach, dann startet das Spiel von selbst neu. Danach läuft nur The Other Roles 4.8.0, genau die Datei, die sein Team veröffentlicht hat, mit den zwei Helfern, die dazugehören. Alle unsere Mods sind aus, Mods von anderen ebenfalls. Forgotten Fixes ist dann nur noch der Mod Manager im Hauptmenü: keine Fixes, keine Optionen und kein Mod-Abgleich in Lobby oder Runde.</p><ul><li><strong>Es wird nichts gelöscht.</strong> Die Mods warten in <code>BepInEx/rust/aside</code> und <code>BepInEx/rust/original</code>. <strong>Disable Vanilla</strong> legt alle zurück, mit denselben Einstellungen.</li><li><strong>Es bleibt an</strong>, bis du es ausschaltest, auch nach dem Schließen des Spiels.</li><li><strong>Ein Ausweg:</strong> Erreicht das Spiel zweimal hintereinander das Hauptmenü nicht, kommen alle Mods von selbst zurück.</li><li>Fehlt das normale The Other Roles auf deinem Rechner, holt der Mod Manager es vorher aus dem Release seines Teams und prüft, dass es genau diese Datei ist.</li></ul>"
           }
         },
         {
@@ -8309,7 +8322,7 @@ const COLDCASE = {
   key: "coldcase",
   name: "Unknown's Cold Case",
   fullName: { en: "Unknown's Cold Case: winter maps, Christmas Cookies and December lobbies", de: "Unknown's Cold Case: Winterkarten, Christmas Cookies und Dezember-Lobbys" },
-  version: "2.0.1",
+  version: "2.0.2",
   allClients: true,
   repo: "https://github.com/DaUnknown-0/ColdCase-rust",
   download: "https://github.com/DaUnknown-0/ColdCase-rust/releases/latest",
